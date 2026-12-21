@@ -7,7 +7,10 @@ This package turns the Blockchain Olympiad white paper *"Solving Technology Proj
 - the experiments, raw results and figure scripts behind every number in the article;
 - the submission documents: cover letter, journal guide, highlights and graphical abstract.
 
-Authors: Labib Ibn Muzahid and Sami Ibn Shafi, Department of Computer Science and Engineering, International University of Business Agriculture and Technology (IUBAT), Dhaka, Bangladesh.
+Authors:
+
+- Labib Ibn Muzahid, Rhodes College, Memphis, TN, USA
+- Abdullah Al Junayed, Department of Mechanical Engineering, International University of Business Agriculture and Technology (IUBAT), Dhaka, Bangladesh
 
 ## 1. Contents
 

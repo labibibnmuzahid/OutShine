@@ -1,6 +1,6 @@
 # Where to publish OutShine: journal and submission guide
 
-Prepared on 21 December 2026 for Labib Ibn Muzahid and Sami Ibn Shafi (IUBAT).
+Prepared on 21 December 2026 for Labib Ibn Muzahid (Rhodes College, Memphis, TN, USA) and Abdullah Al Junayed (IUBAT, Dhaka, Bangladesh).
 
 **Check every fee and metric before you submit.** Publishers change article processing charges (APCs) every year, and Clarivate publishes new impact factors each June. The figures below come from publisher pages and journal indexes found in web searches on 21 December 2026. IEEE's own websites (ieeeaccess.ieee.org, open.ieee.org) could not be opened from the build environment, so the IEEE figures are taken from search results. Where sources disagree, this guide says so.
 
@@ -16,12 +16,12 @@ The white paper does not name a target journal. IEEE Access was chosen because t
 | APC | US$2,075 according to IEEE's open-access site (page undated); a third-party page reported US$2,160 in October 2026. Confirm the 2027 price in IEEE's APC list. | [open.ieee.org](https://open.ieee.org/publishing-options/ieee-access/), [IEEE APC list, 30 Jul 2026](https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/2026-07-30-IEEE-Article-Processing-Charges-List.pdf), [manusights](https://manusights.com/blog/ieee-access-apc-open-access) |
 | Journal Impact Factor | 3.6 (2024 JCR, released June 2025). The 2025 JCR figure (released June 2026) was not found. | [IEEE Access bibliometrics](https://ieeeaccess.ieee.org/about/bibliometrics/) |
 | CiteScore / SJR | 9.0 (2024) / 0.849 | same page; [open.ieee.org](https://open.ieee.org/publishing-options/ieee-access/) |
-| Fee discount for Bangladesh | IEEE's Low and Lower-Middle Income Country program gives 25%–50% off the APC, depending on the country, **if all authors are located in eligible countries**. Bangladesh is a lower-middle-income economy in the World Bank classification that IEEE uses. Check its exact group in IEEE's 2026 country list. | [IEEE LMIC program](https://open.ieee.org/for-authors/ieee-low-and-lower-middle-income-country-open-access-discount-program/) |
+| Fee discount | None for this author list. IEEE's Low and Lower-Middle Income Country program gives 25%–50% off the APC, depending on the country, **only if all authors are located in eligible countries**; a paper with any author in a non-eligible country gets no discount. With one author at Rhodes College in the United States, this manuscript does not qualify. | [IEEE LMIC program](https://open.ieee.org/for-authors/ieee-low-and-lower-middle-income-country-open-access-discount-program/) |
 
 ### Submission checklist for IEEE Access
 
 1. **Read the whole manuscript and confirm every claim.** Large parts of the text, the software and the experiments were produced with AI assistance. The authors are responsible for all of it.
-2. **Check the affiliation.** The manuscript lists both authors at the Department of Computer Science and Engineering, IUBAT. The department was assumed. Correct it if it is wrong.
+2. **Check the affiliations and names.** The manuscript lists Labib Ibn Muzahid at Rhodes College, Memphis, TN, USA, without a department, and Abdullah Al Junayed at the Department of Mechanical Engineering, IUBAT. Add a department for Rhodes College if one applies. The running head and reference [21] use "Muzahid" and "Junayed" as surnames; change them if a surname is longer, for example "Al Junayed".
 3. **Complete the biographies and photos.** The two biographies at the end are short placeholders without photos. IEEE Access articles normally end with a biography and a photo of every author. Each biography should give degrees, the current program and research interests.
 4. **Add ORCID iDs** for both authors in the submission system.
 5. **Create a public code repository** (GitHub or Zenodo). Put its URL in the "Data and Code Availability" section, and archive a release with a DOI if you can.
@@ -33,6 +33,7 @@ The white paper does not name a target journal. IEEE Access was chosen because t
    - the supplementary archive with code and results.
 7. **Disclose prior work and AI use.**
    - The cover letter and reference [21] disclose the Blockchain Olympiad white paper. Confirm that it was never published in proceedings.
+   - Reference [21] names Abdullah Al Junayed as the white paper's co-author, but the September 2024 PDF of the white paper shows a different co-author name. If an editor or reviewer might see that PDF, make the two agree or explain the difference.
    - The Acknowledgment discloses the AI use, as IEEE's policy on AI-generated content requires. Do not remove it.
 8. **Suggested reviewers, if the system asks.** Choose researchers who work on blockchain timestamping or registries, code-clone detection, or perceptual hashing. Do not suggest anyone with whom either author has a conflict of interest.
 9. **Before uploading:**
@@ -79,14 +80,16 @@ A conference paper can bring early feedback and visibility. If you publish one f
 
 ---
 
-## 4. Fees: waivers and discounts for authors in Bangladesh
+## 4. Fees: waivers and discounts
+
+The authors are in two countries: the United States (Rhodes College) and Bangladesh (IUBAT). Some publishers judge eligibility by the corresponding author's country and others by every author's, so check the rule before you choose a journal.
 
 - **LDC status continues until 2029.** On 29 October 2026 the UN General Assembly postponed Bangladesh's graduation from Least Developed Country status by three years, to 24 November 2029. Fee-waiver programs tied to LDC status or to Research4Life eligibility should therefore stay available until then. Check each publisher's current list. Sources: [Prothom Alo](https://en.prothomalo.com/bangladesh/addcsizr3s), [The Financial Express](https://thefinancialexpress.com.bd/economy/bangladeshs-ldc-graduation-deferred-by-three-years).
-- **IEEE:** 25%–50% APC discount when all authors are in eligible lower-middle-income countries (see Section 1).
-- **Wiley (including IET journals):** automatic waivers for corresponding authors from listed countries; Bangladesh is on the list.
-- **ACM:** discounted APCs for authors from listed lower-middle-income countries; Bangladesh is on the list.
+- **IEEE:** no discount, because one author is in the United States. The discount applies only when every author is in an eligible country (see Section 1).
+- **Wiley (including IET journals):** automatic waivers for corresponding authors from listed countries; Bangladesh is on the list. Eligibility follows the corresponding author, who is currently Labib Ibn Muzahid at Rhodes College.
+- **ACM:** discounted APCs for authors from listed lower-middle-income countries; Bangladesh is on the list. Ask ACM whether the discount applies when only one author is in such a country.
 - **Elsevier, MDPI, Frontiers and PeerJ:** each has its own waiver or discount policy. Ask the journal before you submit.
-- **IUBAT:** ask the library whether the university has a read-and-publish agreement with any of these publishers. Such an agreement can cover the whole APC.
+- **Rhodes College and IUBAT:** ask each library whether the institution has a read-and-publish agreement with any of these publishers, which can cover the whole APC, or a fund that pays open-access fees.
 
 ---
 

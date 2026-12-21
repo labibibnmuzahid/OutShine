@@ -20,10 +20,10 @@ Declarations
 - Funding and competing interests. This research received no specific funding, and the authors declare no competing interests.
 - Data and code. The source code, tests, experiment scripts and raw results are provided as supplementary material and will be released in a public repository upon publication. All datasets used are publicly available.
 
-Correspondence about the manuscript should be addressed to Labib Ibn Muzahid (labibibnmuzahid@gmail.com).
+Correspondence about the manuscript should be addressed to the corresponding author, Labib Ibn Muzahid, at labibibnmuzahid@gmail.com.
 
 Thank you for considering our submission.
 
 Sincerely,
-Labib Ibn Muzahid and Sami Ibn Shafi
-Department of Computer Science and Engineering, International University of Business Agriculture and Technology (IUBAT), Dhaka, Bangladesh
+Labib Ibn Muzahid, Rhodes College, Memphis, TN, USA
+Abdullah Al Junayed, Department of Mechanical Engineering, International University of Business Agriculture and Technology (IUBAT), Dhaka, Bangladesh
