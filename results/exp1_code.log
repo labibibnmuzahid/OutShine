@@ -1,0 +1,42 @@
+{'k': 12, 'w': 8, 'lambda': 32.0, 'max_df': 0.05, 'n_registry': 313, 'n_originals': 200, 'n_plagiarised_queries': 2400, 'n_independent_queries': 1000, 'valid_python_queries': 2400, 'query_generation_s': 24.411714485999255, 'registry_lines_total': 178145, 'registry_lines_median': 381.0, 'independent_lines_total': 509236}
+raw_sha256         AUC=0.5417 thr=0.000 testFPR=0.000  T0=1.00/1.00 T1a=0.00/0.00 T1b=0.00/0.00 T2a=0.00/0.00 T2b=0.00/0.00 T3a=0.00/0.00 T3b=0.00/0.00 T3c=0.00/0.00 T3d=0.00/0.00 Ppar=0.00/0.00 Ppar=0.00/0.00 Ppad=0.00/0.00
+canon_sha256       AUC=0.5925 thr=0.000 testFPR=0.000  T0=1.00/1.00 T1a=1.00/1.00 T1b=0.07/0.07 T2a=0.07/0.07 T2b=0.07/0.07 T3a=0.01/0.01 T3b=0.01/0.01 T3c=0.01/0.01 T3d=0.00/0.00 Ppar=0.00/0.00 Ppar=0.00/0.00 Ppad=0.00/0.00
+outshine           AUC=0.9752 thr=0.168 testFPR=0.002  T0=0.98/0.98 T1a=0.98/0.98 T1b=0.98/0.98 T2a=0.98/0.98 T2b=0.98/0.98 T3a=0.97/0.97 T3b=0.98/0.98 T3c=0.98/0.98 T3d=0.97/0.96 Ppar=0.77/0.76 Ppar=0.46/0.45 Ppad=0.98/0.98
+jaccard            AUC=0.9791 thr=0.109 testFPR=0.008  T0=1.00/0.99 T1a=1.00/0.99 T1b=1.00/0.99 T2a=1.00/0.99 T2b=1.00/0.99 T3a=0.99/0.99 T3b=0.99/0.99 T3c=1.00/0.99 T3d=0.99/0.98 Ppar=0.66/0.65 Ppar=0.35/0.34 Ppad=0.94/0.94
+overlap_unreg      AUC=0.9504 thr=1.000 testFPR=0.000  T0=0.00/0.00 T1a=0.00/0.00 T1b=0.00/0.00 T2a=0.00/0.00 T2b=0.00/0.00 T3a=0.00/0.00 T3b=0.00/0.00 T3c=0.00/0.00 T3d=0.00/0.00 Ppar=0.00/0.00 Ppar=0.00/0.00 Ppad=0.00/0.00
+overlap_df_l0      AUC=0.9709 thr=0.455 testFPR=0.006  T0=0.99/0.99 T1a=0.99/0.99 T1b=0.98/0.98 T2a=0.98/0.98 T2b=0.98/0.98 T3a=0.97/0.97 T3b=0.98/0.98 T3c=0.98/0.98 T3d=0.95/0.95 Ppar=0.45/0.45 Ppar=0.28/0.28 Ppad=0.98/0.98
+overlap_df_l8      AUC=0.9738 thr=0.294 testFPR=0.004  T0=0.99/0.99 T1a=0.99/0.99 T1b=0.98/0.98 T2a=0.98/0.98 T2b=0.98/0.98 T3a=0.97/0.97 T3b=0.98/0.98 T3c=0.98/0.98 T3d=0.97/0.97 Ppar=0.61/0.61 Ppar=0.38/0.38 Ppad=0.98/0.98
+overlap_df_l16     AUC=0.9745 thr=0.219 testFPR=0.004  T0=0.99/0.99 T1a=0.99/0.99 T1b=0.98/0.98 T2a=0.98/0.98 T2b=0.98/0.98 T3a=0.98/0.98 T3b=0.98/0.98 T3c=0.98/0.98 T3d=0.98/0.98 Ppar=0.69/0.69 Ppar=0.43/0.43 Ppad=0.98/0.98
+overlap_df_l64     AUC=0.9753 thr=0.144 testFPR=0.002  T0=0.97/0.97 T1a=0.97/0.97 T1b=0.97/0.97 T2a=0.97/0.97 T2b=0.97/0.97 T3a=0.97/0.97 T3b=0.97/0.97 T3c=0.97/0.97 T3d=0.96/0.96 Ppar=0.72/0.72 Ppar=0.43/0.43 Ppad=0.97/0.97
+raw_token_overlap  AUC=0.9759 thr=0.235 testFPR=0.002  T0=1.00/1.00 T1a=1.00/1.00 T1b=0.97/0.97 T2a=0.70/0.70 T2b=0.00/0.00 T3a=0.97/0.97 T3b=0.97/0.97 T3c=0.97/0.97 T3d=0.00/0.00 Ppar=0.61/0.61 Ppar=0.41/0.40 Ppad=0.63/0.63
+fused              AUC=0.9926 thr=0.990 testFPR=0.002  T0=1.00/1.00 T1a=1.00/1.00 T1b=0.99/0.99 T2a=0.99/0.99 T2b=0.98/0.98 T3a=0.99/0.99 T3b=0.99/0.99 T3c=0.99/0.99 T3d=0.97/0.96 Ppar=0.79/0.78 Ppar=0.50/0.49 Ppad=0.99/0.99
+outshine_code      AUC=0.9927 thr=0.990 testFPR=0.002  T0=1.00/1.00 T1a=1.00/1.00 T1b=0.99/0.99 T2a=0.99/0.99 T2b=0.98/0.98 T3a=0.99/0.99 T3b=0.99/0.99 T3c=0.99/0.99 T3d=0.97/0.96 Ppar=0.79/0.78 Ppar=0.50/0.49 Ppad=0.99/0.99
+{'fingerprint_ms_per_file': 3.260310658147798, 'lookup_ms_per_query': 0.48678812735006965, 'stop_fingerprints': 657, 'registry_fingerprints': 142653}
+top indep (outshine): [{'file': 'joblib/externals/loky/backend/stdlib_py314_resource_tracker.py', 'score': 0.8762376237623762, 'attributed_to': 'multiprocessing/resource_tracker.py'}, {'file': 'joblib/externals/loky/backend/spawn.py', 'score': 0.39316239316239315, 'attributed_to': 'multiprocessing/spawn.py'}, {'file': 'fontTools/misc/etree.py', 'score': 0.35402298850574715, 'attributed_to': 'xml/etree/ElementTree.py'}, {'file': 'joblib/externals/loky/backend/resource_tracker.py', 'score': 0.29411764705882354, 'attributed_to': 'multiprocessing/resource_tracker.py'}, {'file': 'joblib/externals/loky/backend/popen_loky_posix.py', 'score': 0.2711864406779661, 'attributed_to': 'multiprocessing/popen_fork.py'}]
+top indep (unreg): [{'file': 'nltk/classify/weka.py', 'score': 1.0}, {'file': 'scipy/linalg/lapack.py', 'score': 1.0}, {'file': 'pandas/core/interchange/utils.py', 'score': 1.0}, {'file': 'sklearn/externals/_packaging/version.py', 'score': 1.0}, {'file': 'eth/vm/opcode_values.py', 'score': 1.0}]
+b16_r8 0.5 {'T0_exact': 1.0, 'T1a_comments': 1.0, 'T1b_relayout': 0.89, 'T2a_rename': 0.89, 'T2b_rename_literals': 0.89, 'T3a_insert': 0.16, 'T3b_delete': 0.47, 'T3c_reorder': 0.69, 'T3d_heavy': 0.07, 'P_partial40': 0.03, 'P_partial15': 0.01, 'P_padding': 0.24}
+b32_r4 0.9 {'T0_exact': 1.0, 'T1a_comments': 1.0, 'T1b_relayout': 0.99, 'T2a_rename': 0.99, 'T2b_rename_literals': 0.99, 'T3a_insert': 0.9, 'T3b_delete': 0.97, 'T3c_reorder': 0.99, 'T3d_heavy': 0.78, 'P_partial40': 0.17, 'P_partial15': 0.1, 'P_padding': 0.64}
+b64_r2 4.9 {'T0_exact': 1.0, 'T1a_comments': 1.0, 'T1b_relayout': 1.0, 'T2a_rename': 1.0, 'T2b_rename_literals': 1.0, 'T3a_insert': 1.0, 'T3b_delete': 0.99, 'T3c_reorder': 1.0, 'T3d_heavy': 0.99, 'P_partial40': 0.62, 'P_partial15': 0.4, 'P_padding': 0.93}
+k5_w4 0.9303 0.802 0.004
+k5_w8 0.9148 0.748 0.004
+k5_w16 0.8645 0.678 0.012
+k8_w4 0.9654 0.889 0.002
+k8_w8 0.962 0.865 0.0
+k8_w16 0.9519 0.862 0.0
+k12_w4 0.975 0.913 0.004
+k12_w8 0.9752 0.918 0.002
+k12_w16 0.9737 0.903 0.002
+k16_w4 0.9831 0.92 0.004
+k16_w8 0.9789 0.913 0.0
+k16_w16 0.9779 0.905 0.0
+k24_w4 0.9872 0.903 0.0
+k24_w8 0.9835 0.923 0.0
+k24_w16 0.987 0.912 0.0
+maxdf_None 0.9729 0.894 0.006
+maxdf_0.02 0.9751 0.909 0.002
+maxdf_0.1 0.9778 0.915 0.002
+
+real	6m30.731s
+user	6m28.519s
+sys	0m0.703s
+EXIT 0

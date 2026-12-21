@@ -1,0 +1,41 @@
+{
+  "language": "Solidity",
+  "sources": {
+    "OutShineRegistry.sol": {
+      "urls": [
+        "OutShineRegistry.sol"
+      ]
+    },
+    "test/NaiveRegistry.sol": {
+      "urls": [
+        "test/NaiveRegistry.sol"
+      ]
+    },
+    "test/SameBlockReveal.sol": {
+      "urls": [
+        "test/SameBlockReveal.sol"
+      ]
+    }
+  },
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "viaIR": false,
+    "evmVersion": "cancun",
+    "remappings": [
+      "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/"
+    ],
+    "outputSelection": {
+      "*": {
+        "*": [
+          "abi",
+          "evm.bytecode.object",
+          "evm.deployedBytecode.object",
+          "evm.gasEstimates"
+        ]
+      }
+    }
+  }
+}

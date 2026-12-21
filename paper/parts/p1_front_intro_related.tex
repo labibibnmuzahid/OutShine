@@ -1,0 +1,139 @@
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{pifont}
+\usepackage{xcolor}
+% ieeeaccess.cls redefines \year as a macro; PGF needs the TeX primitive while it loads.
+\let\IEEEAccessYear\year
+\ExplSyntaxOn\cs_gset_eq:NN \year \tex_year:D\ExplSyntaxOff
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.misc,shadows}
+\let\year\IEEEAccessYear
+% PGF replaces the page resources that spotcolor.sty registers for the IEEE Access blue (PANTONE 3015 C);
+% re-register the spot colour space with PGF so the title and headings are not dropped.
+\makeatletter\ifdefined\PANTONE\pgfutil@addpdfresource@colorspaces{\the\PANTONE}\fi\makeatother
+\usepackage{url}
+
+% ieeeaccess.cls sets \xfigwd only inside its \Figure macro; standard figure environments need a default.
+\gdef\xfigwd{0pt}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\newcommand{\Hs}{\mathsf{H}}
+\newcommand{\MTH}{\mathsf{MTH}}
+\newcommand{\sk}{\mathsf{sk}}
+\newcommand{\ovl}{\mathrm{ovl}}
+\newcommand{\cov}{\mathrm{cov}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\definecolor{osblue}{HTML}{257DE0}
+\definecolor{osblueL}{HTML}{E3EFFC}
+\definecolor{osorange}{HTML}{F47230}
+\definecolor{osgreen}{HTML}{00B894}
+\definecolor{osgrey}{HTML}{666666}
+\definecolor{osgreyL}{HTML}{F2F2F2}
+
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2017.DOI}
+
+\title{OutShine: A Similarity-Aware Blockchain Framework for Verifiable Originality and Ownership of Technology Project Portfolios}
+
+\author{\uppercase{Labib Ibn Muzahid}\authorrefmark{1} and \uppercase{Sami Ibn Shafi}\authorrefmark{1}}
+\address[1]{Department of Computer Science and Engineering, International University of Business Agriculture and Technology (IUBAT), 4 Embankment Drive Road, Sector-10, Uttara Model Town, Dhaka 1230, Bangladesh (e-mail: labibibnmuzahid@gmail.com; getsamionweb@gmail.com)}
+\tfootnote{This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.}
+
+\markboth
+{Muzahid and Shafi: OutShine: A Similarity-Aware Blockchain Framework for Project Originality}
+{Muzahid and Shafi: OutShine: A Similarity-Aware Blockchain Framework for Project Originality}
+
+\corresp{Corresponding author: Labib Ibn Muzahid (e-mail: labibibnmuzahid@gmail.com).}
+
+\begin{abstract}
+Students and early-career engineers increasingly compete through public project portfolios, yet little prevents someone from copying another person's repository, design or report, making superficial changes and presenting the result as original work. Registries that store only a file's cryptographic hash, as earlier blockchain timestamping and copyright systems do, recognize only byte-identical copies. This article presents OutShine, a framework that couples a similarity-aware verification oracle with threshold committee attestations and a non-transferable ownership token on an Ethereum-compatible ledger. A project is committed as a SHA-256 Merkle tree over its files and described by modality-specific sketches: winnowed fingerprints of normalized source code, word shingles for documents and a crop- and mirror-robust perceptual fingerprint for images. Creators register through a salted commit--reveal protocol, and the registry contract accepts a work only with a quorum of committee signatures over its originality verdict. We implemented the system in Python and Solidity, with 56 automated tests, and evaluated it on 3,400 source-code, 3,189 document and 7,600 image queries, calibrating decision thresholds on held-out independent works. At a measured false-positive rate of 0.2\%, the code detector flagged 97\%--100\% of reformatted, renamed and edited copies, whereas exact hashing flagged only verbatim copies. A front-running adversary captured all 200 registrations on a hash-only baseline and none on OutShine. Registration costs about 355,000 gas, and a simulated 31-validator Byzantine fault-tolerant network spanning six regions finalized blocks with a median latency below 0.5 seconds. We also report limitations, notably template-based designs and works stolen before their author registers them.
+\end{abstract}
+
+\begin{keywords}
+Blockchain, Byzantine fault tolerance, commit--reveal scheme, copy detection, Merkle tree, plagiarism detection, smart contracts, soulbound token.
+\end{keywords}
+
+\titlepgskip=-15pt
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+\PARstart{P}{roject} portfolios have become a currency of early careers in computing. Applicants to universities, scholarships, hackathons, internships and jobs are asked for links to source-code repositories, design files, technical reports and demonstration videos, and evaluators treat these artifacts as evidence of ability. Interviews with developers and hiring managers show that recruiters read activity traces on code-hosting platforms as quick signals of skill and commitment~\cite{marlow2013activity}. Signals that are cheap to read are also cheap to counterfeit. Deliberate r\'esum\'e deception is common enough that organizational psychologists have built validated instruments to measure it~\cite{henle2019resume}; a measurement study of GitHub identified about six million suspected fake ``stars'' bought to inflate the apparent popularity of repositories~\cite{he2026fakestars}; and plagiarism of source code and written work is a persistent problem in education~\cite{novak2019source,foltynek2019academic}. When a copied project is renamed, reformatted or lightly edited before it is published, neither the hosting platform nor the person reading the portfolio has a dependable way to establish who produced the work first.
+
+Blockchains provide append-only records that are maintained and verified by parties that do not trust one another~\cite{nakamoto2008bitcoin,wood2014ethereum,bonneau2015sok}. They have been used for trusted timestamping of documents~\cite{gipp2015decentralized,hepp2018originstamp}, for academic credentials~\cite{turkanovic2018eductx,grech2017blockchain,rustemi2023systematic,alammary2019blockchain}, and for copyright registration and licensing~\cite{savelyev2018copyright,finck2019copyright,bodo2018blockchain,xiao2020blockchain,jing2021blockchain,chen2020dcdchain}. In a white paper prepared for the Blockchain Olympiad~\cite{muzahid2024outshine}, our team proposed \emph{OutShine}, a platform on which a student registers the SHA-256 hash of a project on a ledger (Polygon, with files pinned to IPFS) and receives an ERC-721 non-fungible token (NFT) as a certificate of ownership. That design shares a weakness with hash-based timestamping in general. A cryptographic hash identifies exact bytes, so renaming one variable or re-encoding one image produces an unrelated digest, and the altered copy registers as a new ``original''. A hash-only registry also exposes the hash in a pending transaction, where a front-running adversary can copy it into a registration of its own~\cite{daian2020flash,eskandari2019sok}. Finally, it leaves unspecified who decides that a work is original, how that decision is made accountable, and how mistakes are corrected.
+
+This article develops the white-paper concept into a complete system and evaluates it end to end. The registry does not decide authorship in the legal sense; in most jurisdictions copyright arises on creation without any registration~\cite{berne1886,bdcopyright2023}. What OutShine provides is tamper-evident evidence that any relying party can check independently: what a project contained, when it was committed, whether an accountable committee found it substantially similar to previously registered work, and which account controls the resulting credential. Achieving this requires answers to four technical questions. How should a multi-file project be committed so that individual files can later be proven part of it? How can near-duplicates of code, text and images be recognized at a controlled false-positive rate? How can registration resist front-running and a minority of dishonest verifiers? And what do these mechanisms cost in gas, latency and network resources?
+
+\subsection{Contributions}
+The main contributions of this work are the following.
+\begin{enumerate}
+\item \textbf{System and threat model.} We define the entities, trust assumptions and adversaries of a portfolio-originality registry, including plagiarists, front-runners, colluding verifiers, tamperers, griefers and key loss (Section~\ref{sec:model}).
+\item \textbf{Cryptographic registration protocol.} We combine an RFC~9162 Merkle commitment over a project's files, a salted commit--reveal scheme bound to the creator's address, EIP-712 typed $t$-of-$m$ committee attestations, a soulbound ERC-721/ERC-5192 credential, staked disputes whose resolutions cannot be replayed, and committee-authorized recovery after key loss. We state the security properties as propositions with proof sketches (Sections~\ref{sec:protocol} and~\ref{sec:security}).
+\item \textbf{Similarity-aware verification oracle.} We design modality-specific fingerprints (winnowing over normalized code tokens, word shingles over canonical text, and a symmetric, region-based perceptual fingerprint for images), an inverted index with document-frequency filtering and a regularized overlap score, and a project-level decision rule that distinguishes original, declared-derivative and duplicate works (Section~\ref{sec:oracle}).
+\item \textbf{Implementation and evaluation.} We release a Python and Solidity implementation and evaluate it with a calibrated protocol on code clones of Types~1--3, obfuscated documents and 16 image attacks; on gas costs and a front-running experiment on a local Ethereum Virtual Machine (EVM); on committee capture probabilities; on a discrete-event simulation of a gossip-mesh and PBFT validator network; and on an end-to-end pipeline over real open-source packages (Sections~\ref{sec:impl} and~\ref{sec:eval}).
+\item \textbf{Limitations and research agenda.} We document where the approach fails, namely template-based designs, geometric image attacks, semantic paraphrase, and works that were stolen before their author registered them, and we outline how to address these failures (Sections~\ref{sec:discussion} and~\ref{sec:future}).
+\end{enumerate}
+
+The rest of the article is organized as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:model} presents the system and threat model. Section~\ref{sec:protocol} describes the architecture and protocols, Section~\ref{sec:oracle} the verification oracle and Section~\ref{sec:network} the validator network. Section~\ref{sec:security} analyzes security, Section~\ref{sec:impl} describes the implementation and Section~\ref{sec:eval} reports the experiments. Section~\ref{sec:discussion} discusses limitations, Section~\ref{sec:future} outlines future work, and Section~\ref{sec:conclusion} concludes.
+
+%======================================================================
+\section{Background and Related Work}
+\label{sec:related}
+%======================================================================
+\subsection{Hashing, Merkle Trees and Trusted Timestamping}
+SHA-256 is a member of the SHA-2 family standardized in FIPS~180-4~\cite{fips1804}. Its collision and second-preimage resistance~\cite{rogaway2004cryptographic} make a digest a compact, binding identifier of a byte string; the generic birthday bound makes collisions among $2^{128}$ digests unlikely, and Grover's algorithm~\cite{grover1996fast} reduces preimage security only to about $2^{128}$ operations. Merkle trees~\cite{merkle1988digital} commit to a sequence of values with a single root and allow a logarithmic-size proof that a value belongs to the sequence. Certificate Transparency standardized the tree construction, the domain separation of leaves and inner nodes, and the proof formats in RFC~6962 and RFC~9162~\cite{rfc6962,rfc9162}; tamper-evident logs based on such trees are well studied~\cite{crosby2009efficient}. Haber and Stornetta introduced linked timestamping of digital documents~\cite{haber1991time}, and Bayer \emph{et al.}\ showed how to aggregate many documents into one timestamp with a tree~\cite{bayer1993improving}. Blockchain timestamping services embed such digests in Bitcoin transactions~\cite{gipp2015decentralized,hepp2018originstamp}. These systems prove that a particular byte string existed at a particular time; by design they say nothing about a modified copy of it.
+
+\subsection{Blockchains, Consensus and Smart Contracts}
+Bitcoin~\cite{nakamoto2008bitcoin} and Ethereum~\cite{wood2014ethereum,buterin2014ethereum} replicate a ledger among nodes that need not trust one another, and Ethereum adds a virtual machine on which smart contracts~\cite{szabo1997formalizing} execute deterministically. Surveys cover their architectures, consensus protocols and design trade-offs~\cite{zheng2017overview,belotti2019vademecum,wang2019consensus,dinh2018untangling,xu2017taxonomy}. Permissioned deployments with a known set of validators usually rely on Byzantine fault-tolerant (BFT) replication~\cite{lamport1982byzantine,vukolic2016quest}: PBFT~\cite{castro1999pbft} tolerates $f$ faulty replicas among $n\geq 3f+1$ under partial synchrony~\cite{dwork1988consensus}, which circumvents the impossibility of deterministic asynchronous consensus~\cite{fischer1985impossibility}. Later protocols such as Tendermint~\cite{buchman2018tendermint} and HotStuff~\cite{yin2019hotstuff} reduce communication or simplify leader changes, and Hyperledger Fabric~\cite{androulaki2018fabric} separates execution from ordering. Block and transaction propagation over peer-to-peer overlays strongly affects latency and security~\cite{decker2013propagation,gervais2016security}; epidemic and gossip protocols~\cite{demers1987epidemic,karp2000randomized} and the GossipSub mesh~\cite{vyzovitis2020gossipsub} trade redundant messages for robustness and speed, while eclipse and Sybil attacks~\cite{heilman2015eclipse,douceur2002sybil} target the overlay itself. Benchmarks and scaling studies~\cite{dinh2017blockbench,croman2016scaling} quantify the throughput--latency envelope of these designs. Wüst and Gervais~\cite{wust2018need} give criteria for when a blockchain is warranted at all; we revisit them in Section~\ref{sec:discussion}.
+
+Smart contracts have their own failure modes. Transaction-ordering dependence, reentrancy and related bugs are documented in~\cite{atzei2017survey,luu2016making} and can be detected statically~\cite{feist2019slither}. Because pending transactions are public, an adversary who controls or bribes block ordering can copy or pre-empt them, a family of attacks known as front-running or maximal extractable value (MEV)~\cite{daian2020flash,eskandari2019sok}; commit--reveal schemes~\cite{blum1983coin} are a standard mitigation. Contracts cannot read off-chain data themselves and therefore depend on oracles, whose trust assumptions are surveyed in~\cite{albreiki2020trustworthy,eskandari2021oracles}; Town Crier uses trusted hardware for authenticated feeds~\cite{zhang2016towncrier}. Expensive computation and bulky data are normally kept off-chain with only commitments on-chain~\cite{eberhardt2017off}, or moved to rollups~\cite{kalodner2018arbitrum}. Content-addressed storage such as IPFS~\cite{benet2014ipfs,trautwein2022ipfs}, built on a Kademlia distributed hash table~\cite{maymounkov2002kademlia}, is the usual companion for off-chain data.
+
+\subsection{Tokens, Credentials and Identity}
+ERC-721~\cite{eip721} defines non-fungible tokens (NFTs), and EIP-712~\cite{eip712} defines typed structured data that wallets can sign in a human-readable way, with a domain separator that binds a signature to one chain and one contract. NFT markets suffer from counterfeit and plagiarized tokens because minting checks neither authorship nor uniqueness of the underlying content~\cite{wang2021nft,das2022understanding}. Soulbound tokens, proposed as non-transferable records of credentials and affiliations~\cite{weyl2022decentralized}, are standardized minimally by ERC-5192~\cite{erc5192}; ERC-6551~\cite{erc6551} lets a token own an account, which could hold a portfolio of related artifacts. In education, blockchain credential platforms such as EduCTX~\cite{turkanovic2018eductx} and Blockcerts~\cite{blockcerts2016} have been surveyed extensively~\cite{grech2017blockchain,alammary2019blockchain,rustemi2023systematic,smolenski2021blockchain}, and the W3C Verifiable Credentials Data Model~2.0~\cite{w3c2025vc} and Decentralized Identifiers~\cite{w3c2022did} standardize portable, issuer-signed claims. Credential systems certify statements made by an issuer; they do not test whether a submitted artifact is original.
+
+\subsection{Blockchain-Based Copyright and Provenance}
+Legal scholarship has examined what blockchains can and cannot do for copyright. Savelyev~\cite{savelyev2018copyright}, Finck and Moscon~\cite{finck2019copyright} and Bod\'o \emph{et al.}~\cite{bodo2018blockchain} note that a ledger can record claims, licences and payments but cannot by itself establish that a claimant is the author, and that immutable personal data on a ledger conflicts with data-protection law~\cite{finck2018blockchains,gdpr2016}. Technical systems differ in what they check. Xiao \emph{et al.}~\cite{xiao2020blockchain} embed traceable copyright information in blockchain-based IP trading using a distributed random embedding mechanism. Jing \emph{et al.}~\cite{jing2021blockchain} verify the originality of source code with a syntax-tree model before recording a 256-bit digest on a blockchain, which is the closest prior work to ours for the code modality. DCDChain~\cite{chen2020dcdchain} proposes an architecture for credible digital copyright detection in which a smart contract arbitrates disputes by verifying the correctness of detection results. Software provenance projects pursue related goals for code: Software Heritage archives public source code under intrinsic identifiers~\cite{dicosmo2017software} that are now standardized as SWHIDs in ISO/IEC~18670~\cite{swhid2025}, Sigstore makes artifact signing and transparency logging routine~\cite{newman2022sigstore}, in-toto attests each step of a supply chain~\cite{torresarias2019intoto}, and the C2PA specification attaches signed provenance manifests to media files~\cite{c2pa2025}. Provenance systems record who signed or produced an artifact; they do not compare it with other artifacts.
+
+\subsection{Near-Duplicate and Plagiarism Detection}
+\emph{Source code.} Clone research classifies copies as Type~1 (layout and comments changed), Type~2 (identifiers and literals changed) and Type~3 (statements added, removed or reordered)~\cite{roy2007survey,roy2009comparison}, and compares detectors on reference corpora~\cite{bellon2007comparison,svajlenko2014towards}. Token-based detectors such as CCFinder~\cite{kamiya2002ccfinder} and SourcererCC~\cite{sajnani2016sourcerercc} normalize identifiers before matching. Plagiarism tools for education, including MOSS, which is based on winnowing~\cite{schleimer2003winnowing}, JPlag~\cite{prechelt2002jplag} and Dolos~\cite{maertens2022dolos}, compare all pairs within one assignment; reviews of the field are given in~\cite{novak2019source}. Learned code representations~\cite{feng2020codebert,guo2021graphcodebert} target semantic clones that share little syntax.
+\emph{Text.} Broder's resemblance and containment of shingle sets~\cite{broder1997resemblance,broder1997syntactic} and the MinHash and locality-sensitive hashing (LSH) schemes built on them~\cite{indyk1998approximate,gionis1999similarity,leskovec2020mining} remain the basis of scalable near-duplicate detection; SimHash~\cite{charikar2002similarity} is used for web-scale de-duplication~\cite{manku2007detecting}. The PAN evaluation framework~\cite{potthast2010evaluation} introduced artificial obfuscation (synonym replacement, shuffling, insertion and deletion) that we adopt, and~\cite{foltynek2019academic} surveys academic plagiarism detection, including paraphrase and cross-language cases that defeat lexical methods. Paraphrasing by large language models evades many detectors, although retrieval over a database of known texts remains effective~\cite{krishna2023paraphrasing}.
+\emph{Images.} Perceptual hashes map visually similar images to nearby bit strings: average and difference hashes~\cite{krawetz2011looks,krawetz2013kind}, the discrete cosine transform (DCT) hash~\cite{zauner2010implementation}, and feature-point or randomized constructions~\cite{venkatesan2000robust,monga2006perceptual,swaminathan2006robust}. Copy-detection benchmarks such as Copydays~\cite{douze2009evaluation} and the 2021 Image Similarity Challenge~\cite{douze2021isc} include crops, rotations, overlays and screenshots, and self-supervised descriptors now lead these benchmarks~\cite{pizzi2022self}. Learned and classical perceptual hashes alike can be evaded or forced to collide by adversarial optimization~\cite{struppek2022learning,prokos2023squint}. Large-scale search over such descriptors uses approximate nearest-neighbor indexes~\cite{johnson2021billion,malkov2020efficient}.
+
+\subsection{Positioning}
+Table~\ref{tab:positioning} contrasts OutShine with the main classes of prior systems. The distinguishing combination is that OutShine (i) tests registrations for near-duplicates of code, text and images against the whole registry before accepting them, (ii) makes the acceptance decision accountable through a threshold of identifiable verifiers and an on-chain dispute process, (iii) protects pending registrations against front-running, and (iv) supports file-level proofs against the registered project. To our knowledge, prior blockchain copyright systems have not reported a calibrated false-positive rate together with an adversarial evaluation of the registration protocol.
+
+\begin{table*}[!t]
+\caption{Positioning of OutShine Relative to Classes of Prior Systems (Entries Describe Each Class's Primary Purpose as Reported in the Cited Work)}
+\label{tab:positioning}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{3.5cm}p{1.9cm}p{2.2cm}p{2.5cm}p{2.6cm}p{3.5cm}@{}}
+\toprule
+\textbf{System class} & \textbf{Proves existence at a time} & \textbf{Detects modified copies} & \textbf{Who vouches for a record} & \textbf{Ownership representation} & \textbf{Main limitation for portfolios}\\
+\midrule
+Hash timestamping~\cite{gipp2015decentralized,hepp2018originstamp}; OutShine white paper~\cite{muzahid2024outshine} & \cmark & \xmark{} (exact bytes only) & Nobody (self-asserted) & None, or transferable NFT & Any edit evades it; front-running\\
+Credential registries~\cite{turkanovic2018eductx,blockcerts2016,w3c2025vc} & \cmark & Not in scope & Issuing institution & Holder-bound credential & Certifies issuer claims, not originality\\
+Software provenance~\cite{dicosmo2017software,newman2022sigstore,torresarias2019intoto,c2pa2025} & \cmark & Not in scope & Signer identity / archive & Signature, intrinsic ID & No comparison across artifacts\\
+Similarity-based copyright systems~\cite{jing2021blockchain,chen2020dcdchain} & \cmark & \cmark{} (one modality) & Operator; contract arbitration in~\cite{chen2020dcdchain} & Copyright record & Single modality; no calibrated error rates or front-running analysis reported\\
+\textbf{OutShine (this work)} & \cmark & \cmark{} (code, text, images) & $t$-of-$m$ committee and staked disputes & Soulbound token with recovery & Template designs, geometric attacks, prior theft (Section~\ref{sec:discussion})\\
+\bottomrule
+\end{tabular}
+\end{table*}
+

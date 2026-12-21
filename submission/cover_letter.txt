@@ -1,0 +1,29 @@
+Dear Editor,
+
+We submit the manuscript "OutShine: A Similarity-Aware Blockchain Framework for Verifiable Originality and Ownership of Technology Project Portfolios" for consideration as a research article in IEEE Access.
+
+Students and early-career engineers are increasingly judged by public portfolios of software, designs and reports, and such work is easy to copy and present as one's own after superficial changes. Blockchain registries proposed for this purpose store only a cryptographic hash of each file, so they recognize only byte-identical copies, and their registration transactions can be front-run by anyone who observes them before they are included in a block. The manuscript addresses both problems. Its contributions are:
+
+1. A registration protocol that combines a SHA-256 Merkle commitment over all files of a project, a salted commit-reveal scheme bound to the creator's address, threshold EIP-712 attestations from a verification committee and a non-transferable (ERC-5192) ownership token, with disputes, revocation and key recovery.
+2. A similarity-aware verification oracle for source code (winnowing over normalized tokens), documents (word shingles) and images (a crop- and mirror-robust perceptual fingerprint), whose decision thresholds are calibrated on held-out independent works and reported with confidence intervals.
+3. Security arguments for binding, hiding, front-running resistance, committee capture and replay protection, together with a quantitative analysis of committee size and threshold.
+4. An implementation in Python and Solidity with 56 automated tests, evaluated on 14,189 detection queries, with gas costs measured on the Ethereum Virtual Machine and a simulated 31-validator Byzantine fault-tolerant network spanning six regions.
+
+At a measured false-positive rate of 0.2%, the code detector flagged 97%-100% of reformatted, renamed and edited copies, whereas exact hashing flagged only verbatim copies. A front-running adversary captured all 200 registrations on a hash-only baseline and none on OutShine. A registration costs about 355,000 gas. The manuscript also reports the system's limitations, notably template-based designs and works that are stolen before their author registers them.
+
+We consider IEEE Access a suitable venue because the work spans applied cryptography, distributed ledgers, smart contracts and similarity detection, and because it reports a working system together with reproducible measurements.
+
+Declarations
+- Prior work. The manuscript extends a four-page white paper that we wrote as Team NFT Hunters for the Blockchain Olympiad in September 2024, cited as reference [21]. The white paper proposed registering technology projects as NFTs; it was not published in a journal or in conference proceedings. The registration protocol, the verification oracle, the security analysis, the implementation and all experiments are new in this manuscript.
+- Originality. The manuscript has not been published and is not under consideration by any other journal or conference.
+- Use of artificial intelligence. As disclosed in the Acknowledgment, the AI system Claude (Anthropic) was used to write and test the software, run the experiments, produce the figures and tables, search and check the literature, and draft and edit the text. We have reviewed the entire manuscript and take full responsibility for its content.
+- Funding and competing interests. This research received no specific funding, and the authors declare no competing interests.
+- Data and code. The source code, tests, experiment scripts and raw results are provided as supplementary material and will be released in a public repository upon publication. All datasets used are publicly available.
+
+Correspondence about the manuscript should be addressed to Labib Ibn Muzahid (labibibnmuzahid@gmail.com).
+
+Thank you for considering our submission.
+
+Sincerely,
+Labib Ibn Muzahid and Sami Ibn Shafi
+Department of Computer Science and Engineering, International University of Business Agriculture and Technology (IUBAT), Dhaka, Bangladesh

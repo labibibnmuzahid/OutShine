@@ -1,0 +1,976 @@
+\documentclass{ieeeaccess}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{pifont}
+\usepackage{xcolor}
+% ieeeaccess.cls redefines \year as a macro; PGF needs the TeX primitive while it loads.
+\let\IEEEAccessYear\year
+\ExplSyntaxOn\cs_gset_eq:NN \year \tex_year:D\ExplSyntaxOff
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.misc,shadows}
+\let\year\IEEEAccessYear
+% PGF replaces the page resources that spotcolor.sty registers for the IEEE Access blue (PANTONE 3015 C);
+% re-register the spot colour space with PGF so the title and headings are not dropped.
+\makeatletter\ifdefined\PANTONE\pgfutil@addpdfresource@colorspaces{\the\PANTONE}\fi\makeatother
+\usepackage{url}
+
+% ieeeaccess.cls sets \xfigwd only inside its \Figure macro; standard figure environments need a default.
+\gdef\xfigwd{0pt}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\newcommand{\Hs}{\mathsf{H}}
+\newcommand{\MTH}{\mathsf{MTH}}
+\newcommand{\sk}{\mathsf{sk}}
+\newcommand{\ovl}{\mathrm{ovl}}
+\newcommand{\cov}{\mathrm{cov}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\definecolor{osblue}{HTML}{257DE0}
+\definecolor{osblueL}{HTML}{E3EFFC}
+\definecolor{osorange}{HTML}{F47230}
+\definecolor{osgreen}{HTML}{00B894}
+\definecolor{osgrey}{HTML}{666666}
+\definecolor{osgreyL}{HTML}{F2F2F2}
+
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2017.DOI}
+
+\title{OutShine: A Similarity-Aware Blockchain Framework for Verifiable Originality and Ownership of Technology Project Portfolios}
+
+\author{\uppercase{Labib Ibn Muzahid}\authorrefmark{1} and \uppercase{Sami Ibn Shafi}\authorrefmark{1}}
+\address[1]{Department of Computer Science and Engineering, International University of Business Agriculture and Technology (IUBAT), 4 Embankment Drive Road, Sector-10, Uttara Model Town, Dhaka 1230, Bangladesh (e-mail: labibibnmuzahid@gmail.com; getsamionweb@gmail.com)}
+\tfootnote{This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.}
+
+\markboth
+{Muzahid and Shafi: OutShine: A Similarity-Aware Blockchain Framework for Project Originality}
+{Muzahid and Shafi: OutShine: A Similarity-Aware Blockchain Framework for Project Originality}
+
+\corresp{Corresponding author: Labib Ibn Muzahid (e-mail: labibibnmuzahid@gmail.com).}
+
+\begin{abstract}
+Students and early-career engineers increasingly compete through public project portfolios, yet little prevents someone from copying another person's repository, design or report, making superficial changes and presenting the result as original work. Registries that store only a file's cryptographic hash, as earlier blockchain timestamping and copyright systems do, recognize only byte-identical copies. This article presents OutShine, a framework that couples a similarity-aware verification oracle with threshold committee attestations and a non-transferable ownership token on an Ethereum-compatible ledger. A project is committed as a SHA-256 Merkle tree over its files and described by modality-specific sketches: winnowed fingerprints of normalized source code, word shingles for documents and a crop- and mirror-robust perceptual fingerprint for images. Creators register through a salted commit--reveal protocol, and the registry contract accepts a work only with a quorum of committee signatures over its originality verdict. We implemented the system in Python and Solidity, with 56 automated tests, and evaluated it on 3,400 source-code, 3,189 document and 7,600 image queries, calibrating decision thresholds on held-out independent works. At a measured false-positive rate of 0.2\%, the code detector flagged 97\%--100\% of reformatted, renamed and edited copies, whereas exact hashing flagged only verbatim copies. A front-running adversary captured all 200 registrations on a hash-only baseline and none on OutShine. Registration costs about 355,000 gas, and a simulated 31-validator Byzantine fault-tolerant network spanning six regions finalized blocks with a median latency below 0.5 seconds. We also report limitations, notably template-based designs and works stolen before their author registers them.
+\end{abstract}
+
+\begin{keywords}
+Blockchain, Byzantine fault tolerance, commit--reveal scheme, copy detection, Merkle tree, plagiarism detection, smart contracts, soulbound token.
+\end{keywords}
+
+\titlepgskip=-15pt
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+\PARstart{P}{roject} portfolios have become a currency of early careers in computing. Applicants to universities, scholarships, hackathons, internships and jobs are asked for links to source-code repositories, design files, technical reports and demonstration videos, and evaluators treat these artifacts as evidence of ability. Interviews with developers and hiring managers show that recruiters read activity traces on code-hosting platforms as quick signals of skill and commitment~\cite{marlow2013activity}. Signals that are cheap to read are also cheap to counterfeit. Deliberate r\'esum\'e deception is common enough that organizational psychologists have built validated instruments to measure it~\cite{henle2019resume}; a measurement study of GitHub identified about six million suspected fake ``stars'' bought to inflate the apparent popularity of repositories~\cite{he2026fakestars}; and plagiarism of source code and written work is a persistent problem in education~\cite{novak2019source,foltynek2019academic}. When a copied project is renamed, reformatted or lightly edited before it is published, neither the hosting platform nor the person reading the portfolio has a dependable way to establish who produced the work first.
+
+Blockchains provide append-only records that are maintained and verified by parties that do not trust one another~\cite{nakamoto2008bitcoin,wood2014ethereum,bonneau2015sok}. They have been used for trusted timestamping of documents~\cite{gipp2015decentralized,hepp2018originstamp}, for academic credentials~\cite{turkanovic2018eductx,grech2017blockchain,rustemi2023systematic,alammary2019blockchain}, and for copyright registration and licensing~\cite{savelyev2018copyright,finck2019copyright,bodo2018blockchain,xiao2020blockchain,jing2021blockchain,chen2020dcdchain}. In a white paper prepared for the Blockchain Olympiad~\cite{muzahid2024outshine}, our team proposed \emph{OutShine}, a platform on which a student registers the SHA-256 hash of a project on a ledger (Polygon, with files pinned to IPFS) and receives an ERC-721 non-fungible token (NFT) as a certificate of ownership. That design shares a weakness with hash-based timestamping in general. A cryptographic hash identifies exact bytes, so renaming one variable or re-encoding one image produces an unrelated digest, and the altered copy registers as a new ``original''. A hash-only registry also exposes the hash in a pending transaction, where a front-running adversary can copy it into a registration of its own~\cite{daian2020flash,eskandari2019sok}. Finally, it leaves unspecified who decides that a work is original, how that decision is made accountable, and how mistakes are corrected.
+
+This article develops the white-paper concept into a complete system and evaluates it end to end. The registry does not decide authorship in the legal sense; in most jurisdictions copyright arises on creation without any registration~\cite{berne1886,bdcopyright2023}. What OutShine provides is tamper-evident evidence that any relying party can check independently: what a project contained, when it was committed, whether an accountable committee found it substantially similar to previously registered work, and which account controls the resulting credential. Achieving this requires answers to four technical questions. How should a multi-file project be committed so that individual files can later be proven part of it? How can near-duplicates of code, text and images be recognized at a controlled false-positive rate? How can registration resist front-running and a minority of dishonest verifiers? And what do these mechanisms cost in gas, latency and network resources?
+
+\subsection{Contributions}
+The main contributions of this work are the following.
+\begin{enumerate}
+\item \textbf{System and threat model.} We define the entities, trust assumptions and adversaries of a portfolio-originality registry, including plagiarists, front-runners, colluding verifiers, tamperers, griefers and key loss (Section~\ref{sec:model}).
+\item \textbf{Cryptographic registration protocol.} We combine an RFC~9162 Merkle commitment over a project's files, a salted commit--reveal scheme bound to the creator's address, EIP-712 typed $t$-of-$m$ committee attestations, a soulbound ERC-721/ERC-5192 credential, staked disputes whose resolutions cannot be replayed, and committee-authorized recovery after key loss. We state the security properties as propositions with proof sketches (Sections~\ref{sec:protocol} and~\ref{sec:security}).
+\item \textbf{Similarity-aware verification oracle.} We design modality-specific fingerprints (winnowing over normalized code tokens, word shingles over canonical text, and a symmetric, region-based perceptual fingerprint for images), an inverted index with document-frequency filtering and a regularized overlap score, and a project-level decision rule that distinguishes original, declared-derivative and duplicate works (Section~\ref{sec:oracle}).
+\item \textbf{Implementation and evaluation.} We release a Python and Solidity implementation and evaluate it with a calibrated protocol on code clones of Types~1--3, obfuscated documents and 16 image attacks; on gas costs and a front-running experiment on a local Ethereum Virtual Machine (EVM); on committee capture probabilities; on a discrete-event simulation of a gossip-mesh and PBFT validator network; and on an end-to-end pipeline over real open-source packages (Sections~\ref{sec:impl} and~\ref{sec:eval}).
+\item \textbf{Limitations and research agenda.} We document where the approach fails, namely template-based designs, geometric image attacks, semantic paraphrase, and works that were stolen before their author registered them, and we outline how to address these failures (Sections~\ref{sec:discussion} and~\ref{sec:future}).
+\end{enumerate}
+
+The rest of the article is organized as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:model} presents the system and threat model. Section~\ref{sec:protocol} describes the architecture and protocols, Section~\ref{sec:oracle} the verification oracle and Section~\ref{sec:network} the validator network. Section~\ref{sec:security} analyzes security, Section~\ref{sec:impl} describes the implementation and Section~\ref{sec:eval} reports the experiments. Section~\ref{sec:discussion} discusses limitations, Section~\ref{sec:future} outlines future work, and Section~\ref{sec:conclusion} concludes.
+
+%======================================================================
+\section{Background and Related Work}
+\label{sec:related}
+%======================================================================
+\subsection{Hashing, Merkle Trees and Trusted Timestamping}
+SHA-256 is a member of the SHA-2 family standardized in FIPS~180-4~\cite{fips1804}. Its collision and second-preimage resistance~\cite{rogaway2004cryptographic} make a digest a compact, binding identifier of a byte string; the generic birthday bound makes collisions among $2^{128}$ digests unlikely, and Grover's algorithm~\cite{grover1996fast} reduces preimage security only to about $2^{128}$ operations. Merkle trees~\cite{merkle1988digital} commit to a sequence of values with a single root and allow a logarithmic-size proof that a value belongs to the sequence. Certificate Transparency standardized the tree construction, the domain separation of leaves and inner nodes, and the proof formats in RFC~6962 and RFC~9162~\cite{rfc6962,rfc9162}; tamper-evident logs based on such trees are well studied~\cite{crosby2009efficient}. Haber and Stornetta introduced linked timestamping of digital documents~\cite{haber1991time}, and Bayer \emph{et al.}\ showed how to aggregate many documents into one timestamp with a tree~\cite{bayer1993improving}. Blockchain timestamping services embed such digests in Bitcoin transactions~\cite{gipp2015decentralized,hepp2018originstamp}. These systems prove that a particular byte string existed at a particular time; by design they say nothing about a modified copy of it.
+
+\subsection{Blockchains, Consensus and Smart Contracts}
+Bitcoin~\cite{nakamoto2008bitcoin} and Ethereum~\cite{wood2014ethereum,buterin2014ethereum} replicate a ledger among nodes that need not trust one another, and Ethereum adds a virtual machine on which smart contracts~\cite{szabo1997formalizing} execute deterministically. Surveys cover their architectures, consensus protocols and design trade-offs~\cite{zheng2017overview,belotti2019vademecum,wang2019consensus,dinh2018untangling,xu2017taxonomy}. Permissioned deployments with a known set of validators usually rely on Byzantine fault-tolerant (BFT) replication~\cite{lamport1982byzantine,vukolic2016quest}: PBFT~\cite{castro1999pbft} tolerates $f$ faulty replicas among $n\geq 3f+1$ under partial synchrony~\cite{dwork1988consensus}, which circumvents the impossibility of deterministic asynchronous consensus~\cite{fischer1985impossibility}. Later protocols such as Tendermint~\cite{buchman2018tendermint} and HotStuff~\cite{yin2019hotstuff} reduce communication or simplify leader changes, and Hyperledger Fabric~\cite{androulaki2018fabric} separates execution from ordering. Block and transaction propagation over peer-to-peer overlays strongly affects latency and security~\cite{decker2013propagation,gervais2016security}; epidemic and gossip protocols~\cite{demers1987epidemic,karp2000randomized} and the GossipSub mesh~\cite{vyzovitis2020gossipsub} trade redundant messages for robustness and speed, while eclipse and Sybil attacks~\cite{heilman2015eclipse,douceur2002sybil} target the overlay itself. Benchmarks and scaling studies~\cite{dinh2017blockbench,croman2016scaling} quantify the throughput--latency envelope of these designs. Wüst and Gervais~\cite{wust2018need} give criteria for when a blockchain is warranted at all; we revisit them in Section~\ref{sec:discussion}.
+
+Smart contracts have their own failure modes. Transaction-ordering dependence, reentrancy and related bugs are documented in~\cite{atzei2017survey,luu2016making} and can be detected statically~\cite{feist2019slither}. Because pending transactions are public, an adversary who controls or bribes block ordering can copy or pre-empt them, a family of attacks known as front-running or maximal extractable value (MEV)~\cite{daian2020flash,eskandari2019sok}; commit--reveal schemes~\cite{blum1983coin} are a standard mitigation. Contracts cannot read off-chain data themselves and therefore depend on oracles, whose trust assumptions are surveyed in~\cite{albreiki2020trustworthy,eskandari2021oracles}; Town Crier uses trusted hardware for authenticated feeds~\cite{zhang2016towncrier}. Expensive computation and bulky data are normally kept off-chain with only commitments on-chain~\cite{eberhardt2017off}, or moved to rollups~\cite{kalodner2018arbitrum}. Content-addressed storage such as IPFS~\cite{benet2014ipfs,trautwein2022ipfs}, built on a Kademlia distributed hash table~\cite{maymounkov2002kademlia}, is the usual companion for off-chain data.
+
+\subsection{Tokens, Credentials and Identity}
+ERC-721~\cite{eip721} defines non-fungible tokens (NFTs), and EIP-712~\cite{eip712} defines typed structured data that wallets can sign in a human-readable way, with a domain separator that binds a signature to one chain and one contract. NFT markets suffer from counterfeit and plagiarized tokens because minting checks neither authorship nor uniqueness of the underlying content~\cite{wang2021nft,das2022understanding}. Soulbound tokens, proposed as non-transferable records of credentials and affiliations~\cite{weyl2022decentralized}, are standardized minimally by ERC-5192~\cite{erc5192}; ERC-6551~\cite{erc6551} lets a token own an account, which could hold a portfolio of related artifacts. In education, blockchain credential platforms such as EduCTX~\cite{turkanovic2018eductx} and Blockcerts~\cite{blockcerts2016} have been surveyed extensively~\cite{grech2017blockchain,alammary2019blockchain,rustemi2023systematic,smolenski2021blockchain}, and the W3C Verifiable Credentials Data Model~2.0~\cite{w3c2025vc} and Decentralized Identifiers~\cite{w3c2022did} standardize portable, issuer-signed claims. Credential systems certify statements made by an issuer; they do not test whether a submitted artifact is original.
+
+\subsection{Blockchain-Based Copyright and Provenance}
+Legal scholarship has examined what blockchains can and cannot do for copyright. Savelyev~\cite{savelyev2018copyright}, Finck and Moscon~\cite{finck2019copyright} and Bod\'o \emph{et al.}~\cite{bodo2018blockchain} note that a ledger can record claims, licences and payments but cannot by itself establish that a claimant is the author, and that immutable personal data on a ledger conflicts with data-protection law~\cite{finck2018blockchains,gdpr2016}. Technical systems differ in what they check. Xiao \emph{et al.}~\cite{xiao2020blockchain} embed traceable copyright information in blockchain-based IP trading using a distributed random embedding mechanism. Jing \emph{et al.}~\cite{jing2021blockchain} verify the originality of source code with a syntax-tree model before recording a 256-bit digest on a blockchain, which is the closest prior work to ours for the code modality. DCDChain~\cite{chen2020dcdchain} proposes an architecture for credible digital copyright detection in which a smart contract arbitrates disputes by verifying the correctness of detection results. Software provenance projects pursue related goals for code: Software Heritage archives public source code under intrinsic identifiers~\cite{dicosmo2017software} that are now standardized as SWHIDs in ISO/IEC~18670~\cite{swhid2025}, Sigstore makes artifact signing and transparency logging routine~\cite{newman2022sigstore}, in-toto attests each step of a supply chain~\cite{torresarias2019intoto}, and the C2PA specification attaches signed provenance manifests to media files~\cite{c2pa2025}. Provenance systems record who signed or produced an artifact; they do not compare it with other artifacts.
+
+\subsection{Near-Duplicate and Plagiarism Detection}
+\emph{Source code.} Clone research classifies copies as Type~1 (layout and comments changed), Type~2 (identifiers and literals changed) and Type~3 (statements added, removed or reordered)~\cite{roy2007survey,roy2009comparison}, and compares detectors on reference corpora~\cite{bellon2007comparison,svajlenko2014towards}. Token-based detectors such as CCFinder~\cite{kamiya2002ccfinder} and SourcererCC~\cite{sajnani2016sourcerercc} normalize identifiers before matching. Plagiarism tools for education, including MOSS, which is based on winnowing~\cite{schleimer2003winnowing}, JPlag~\cite{prechelt2002jplag} and Dolos~\cite{maertens2022dolos}, compare all pairs within one assignment; reviews of the field are given in~\cite{novak2019source}. Learned code representations~\cite{feng2020codebert,guo2021graphcodebert} target semantic clones that share little syntax.
+\emph{Text.} Broder's resemblance and containment of shingle sets~\cite{broder1997resemblance,broder1997syntactic} and the MinHash and locality-sensitive hashing (LSH) schemes built on them~\cite{indyk1998approximate,gionis1999similarity,leskovec2020mining} remain the basis of scalable near-duplicate detection; SimHash~\cite{charikar2002similarity} is used for web-scale de-duplication~\cite{manku2007detecting}. The PAN evaluation framework~\cite{potthast2010evaluation} introduced artificial obfuscation (synonym replacement, shuffling, insertion and deletion) that we adopt, and~\cite{foltynek2019academic} surveys academic plagiarism detection, including paraphrase and cross-language cases that defeat lexical methods. Paraphrasing by large language models evades many detectors, although retrieval over a database of known texts remains effective~\cite{krishna2023paraphrasing}.
+\emph{Images.} Perceptual hashes map visually similar images to nearby bit strings: average and difference hashes~\cite{krawetz2011looks,krawetz2013kind}, the discrete cosine transform (DCT) hash~\cite{zauner2010implementation}, and feature-point or randomized constructions~\cite{venkatesan2000robust,monga2006perceptual,swaminathan2006robust}. Copy-detection benchmarks such as Copydays~\cite{douze2009evaluation} and the 2021 Image Similarity Challenge~\cite{douze2021isc} include crops, rotations, overlays and screenshots, and self-supervised descriptors now lead these benchmarks~\cite{pizzi2022self}. Learned and classical perceptual hashes alike can be evaded or forced to collide by adversarial optimization~\cite{struppek2022learning,prokos2023squint}. Large-scale search over such descriptors uses approximate nearest-neighbor indexes~\cite{johnson2021billion,malkov2020efficient}.
+
+\subsection{Positioning}
+Table~\ref{tab:positioning} contrasts OutShine with the main classes of prior systems. The distinguishing combination is that OutShine (i) tests registrations for near-duplicates of code, text and images against the whole registry before accepting them, (ii) makes the acceptance decision accountable through a threshold of identifiable verifiers and an on-chain dispute process, (iii) protects pending registrations against front-running, and (iv) supports file-level proofs against the registered project. To our knowledge, prior blockchain copyright systems have not reported a calibrated false-positive rate together with an adversarial evaluation of the registration protocol.
+
+\begin{table*}[!t]
+\caption{Positioning of OutShine Relative to Classes of Prior Systems (Entries Describe Each Class's Primary Purpose as Reported in the Cited Work)}
+\label{tab:positioning}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{3.5cm}p{1.9cm}p{2.2cm}p{2.5cm}p{2.6cm}p{3.5cm}@{}}
+\toprule
+\textbf{System class} & \textbf{Proves existence at a time} & \textbf{Detects modified copies} & \textbf{Who vouches for a record} & \textbf{Ownership representation} & \textbf{Main limitation for portfolios}\\
+\midrule
+Hash timestamping~\cite{gipp2015decentralized,hepp2018originstamp}; OutShine white paper~\cite{muzahid2024outshine} & \cmark & \xmark{} (exact bytes only) & Nobody (self-asserted) & None, or transferable NFT & Any edit evades it; front-running\\
+Credential registries~\cite{turkanovic2018eductx,blockcerts2016,w3c2025vc} & \cmark & Not in scope & Issuing institution & Holder-bound credential & Certifies issuer claims, not originality\\
+Software provenance~\cite{dicosmo2017software,newman2022sigstore,torresarias2019intoto,c2pa2025} & \cmark & Not in scope & Signer identity / archive & Signature, intrinsic ID & No comparison across artifacts\\
+Similarity-based copyright systems~\cite{jing2021blockchain,chen2020dcdchain} & \cmark & \cmark{} (one modality) & Operator; contract arbitration in~\cite{chen2020dcdchain} & Copyright record & Single modality; no calibrated error rates or front-running analysis reported\\
+\textbf{OutShine (this work)} & \cmark & \cmark{} (code, text, images) & $t$-of-$m$ committee and staked disputes & Soulbound token with recovery & Template designs, geometric attacks, prior theft (Section~\ref{sec:discussion})\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+%======================================================================
+\section{System Model, Threat Model and Design Goals}
+\label{sec:model}
+%======================================================================
+\subsection{Entities and Trust Assumptions}
+OutShine involves six kinds of participants (Fig.~\ref{fig:arch}).
+\begin{itemize}
+\item A \emph{creator} is a student or engineer who registers a project from a client application that holds the creator's signing key (an Ethereum account $a_C$), builds the project commitment and computes similarity sketches locally.
+\item The \emph{verification committee} $\mathcal{V}=\{V_1,\dots,V_m\}$ consists of identifiable institutions, for example university departments, hackathon organizers or professional societies. Each verifier holds a signing key whose address is registered in the contract, runs the verification oracle (Section~\ref{sec:oracle}) and signs attestations. A registration requires signatures from at least $t$ distinct verifiers.
+\item The \emph{registry contract} executes on an EVM-compatible ledger. It stores commitments and registrations, enforces the protocol of Section~\ref{sec:protocol} and mints a non-transferable credential for each accepted project.
+\item The \emph{ledger} is maintained either by a public blockchain or rollup, as in the original white paper~\cite{muzahid2024outshine}, or by a consortium of institutional validators running a BFT protocol (Section~\ref{sec:network}).
+\item \emph{Content-addressed storage} (IPFS~\cite{benet2014ipfs}) holds the metadata record of each registration and, optionally, encrypted sketches.
+\item A \emph{relying party}, such as a recruiter, an admissions officer or a hackathon judge, checks a credential and the inclusion of individual files in a registered project.
+\end{itemize}
+A \emph{governance} account, which should be a multi-signature wallet controlled by the consortium, adds and removes verifiers and sets the threshold $t$ and the dispute stake. We assume that SHA-256 behaves as a collision-resistant hash function and, for the hiding property only, as a random oracle~\cite{bellare1993random}; that ECDSA over secp256k1 is existentially unforgeable under chosen-message attack (EUF-CMA)~\cite{johnson2001ecdsa}; that fewer than $t$ verifiers are corrupt; and that the ledger provides the usual safety and liveness guarantees (fewer than one third of validators Byzantine in the consortium setting~\cite{castro1999pbft}). Creators and relying parties are not trusted.
+
+\subsection{Data Model}
+Table~\ref{tab:notation} summarizes the notation. A project is a set of files $P=\{(p_i,b_i)\}_{i=1}^{n}$ with relative paths $p_i$ and contents $b_i$. Its \emph{commitment} is the Merkle root $R$ of the sorted file leaves (Section~\ref{sec:protocol}-B). Its \emph{similarity sketch} $S(P)$ collects the per-file fingerprint sets of Section~\ref{sec:oracle}, and $s=\Hs(S(P))$ is the sketch digest. A \emph{metadata record} $M$ (title, description, license, file count and links) is a JSON document stored on IPFS with digest $h_M=\Hs(M)$. The contract stores, for every token, the root, the sketch digest, the block of the commitment, the registration time, the number of files, the verdict (\textsc{Original} or \textsc{Derivative}), the status (\textsc{Active}, \textsc{Challenged} or \textsc{Revoked}) and, for derivatives, the parent token.
+
+\begin{table}[!t]
+\caption{Notation}
+\label{tab:notation}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.25cm}p{5.95cm}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning}\\
+\midrule
+$\Hs(\cdot)$ & SHA-256~\cite{fips1804}; $\|$ denotes concatenation\\
+$P=\{(p_i,b_i)\}$ & project with $n$ files, paths $p_i$ and contents $b_i$\\
+$\ell_i$ & leaf data $\mathrm{u16}(|p_i|)\,\|\,p_i\,\|\,\Hs(b_i)$\\
+$R$ & RFC~9162 Merkle root $\MTH(\ell_1,\dots,\ell_n)$ of the sorted leaves\\
+$S(P)$, $s$ & similarity sketch and its digest $\Hs(S(P))$\\
+$M$, $h_M$ & metadata record and its digest $\Hs(M)$\\
+$a_C$, $\rho$ & creator address and 256-bit random salt\\
+$c$ & commitment $\Hs(R\,\|\,h_M\,\|\,a_C\,\|\,\rho)$\\
+$\mathcal{V}$, $m$, $t$ & committee, its size and its signature threshold\\
+$A$, $\sigma_j$ & attestation and the EIP-712 signature of $V_j$ on it\\
+$k$, $w$ & $k$-gram length and winnowing window\\
+$\lambda$, $\delta_{\max}$ & overlap regularizer and document-frequency cap\\
+$v$, $\pi$, $T$ & verdict, parent token (0 if none) and attestation deadline\\
+$\tau_{\mathrm{file}}$, $\tau_{\mathrm{der}}$, $\tau_{\mathrm{dup}}$ & file-level and project-level decision thresholds\\
+$\beta$ & fraction of corrupt verifiers in the candidate pool\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Threat Model}
+Table~\ref{tab:threats} lists the adversaries we consider, their capabilities and the mechanisms that counter them. The plagiarist (A1) is the adversary that motivates the system: it obtains a registered work, which is often publicly visible, transforms it to evade detection and attempts to register the result as its own. The front-runner (A2) observes pending transactions and can have its own transactions ordered first, as a block producer or by paying higher fees~\cite{daian2020flash,eskandari2019sok}. Colluding verifiers (A3) may sign false attestations or refuse to sign, up to $t-1$ of them in the safety analysis. We do not attempt to decide legal authorship. When a work was copied before its true author registered it, OutShine cannot detect the theft automatically; it records priority evidence and provides a dispute procedure (Section~\ref{sec:protocol}-D), and we treat this case as a limitation in Section~\ref{sec:discussion}. Attacks on the consensus layer beyond its stated fault threshold, network-level deanonymization and side channels on client devices are out of scope.
+
+\begin{table*}[!t]
+\caption{Adversaries, Capabilities and Countermeasures}
+\label{tab:threats}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.5cm}p{2.7cm}p{6.0cm}p{6.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Adversary} & \textbf{Capability} & \textbf{Countermeasure (section)}\\
+\midrule
+A1 & Plagiarist & Copies a registered project and applies Type-1--3 code edits, paraphrase or image edits before registering it & Similarity-aware oracle with calibrated thresholds and project-level coverage (\ref{sec:oracle}); disputes (\ref{sec:protocol}-D)\\
+A2 & Front-runner & Reads pending transactions and orders its own transactions first; replays observed data & Salted commitment bound to $a_C$; attestations bound to $a_C$ under EIP-712 (\ref{sec:protocol}-C, Prop.~\ref{prop:frontrun})\\
+A3 & Colluding verifiers & Up to $t-1$ committee members sign false attestations or withhold signatures & Threshold $t$, attributable signatures, committee sampling and dispute review (Prop.~\ref{prop:committee})\\
+A4 & Tamperer & Alters a stored record or a file after registration & Merkle commitment on an append-only ledger; file-level inclusion proofs (Prop.~\ref{prop:binding})\\
+A5 & Sybil or spammer & Creates many accounts or floods the registry with junk works & Committee review of every registration; transaction fees; off-chain rate limits per verified identity\\
+A6 & Griefer & Files frivolous disputes to suspend honest credentials & Dispute stake forfeited on dismissal; resolution bound to one dispute round (Prop.~\ref{prop:replay})\\
+A7 & Key loss or theft & Creator loses the account key, or the key is stolen & Committee-authorized rebinding with a nonce; soulbound token otherwise non-transferable\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Design Goals}
+\begin{enumerate}
+\item[G1] \emph{Similarity-aware uniqueness}: a registration that substantially reproduces an already registered work is rejected, or accepted as a declared derivative, at a false-positive rate that is measured and controlled.
+\item[G2] \emph{Binding and tamper evidence}: a registration binds to the exact files of the project, and any single file can later be proven part of it.
+\item[G3] \emph{Front-running resistance}: observing a pending registration gives an adversary no advantage in registering the same work.
+\item[G4] \emph{Accountability and contestability}: every acceptance is signed by identifiable verifiers, and any registration can be challenged and revoked through an on-chain procedure.
+\item[G5] \emph{Non-transferability with recovery}: credentials cannot be sold or transferred, yet a creator who loses a key can recover the credential.
+\item[G6] \emph{Data minimization}: only fixed-length digests are written on-chain, and project files never leave the creator unless the creator chooses to publish them.
+\item[G7] \emph{Low cost and scalability}: registration and verification are cheap enough for students, and the oracle and ledger scale to large registries.
+\end{enumerate}
+
+%======================================================================
+\section{Architecture and Registration Protocol}
+\label{sec:protocol}
+%======================================================================
+\subsection{Overview}
+Fig.~\ref{fig:arch} shows the components and the messages exchanged during registration and verification. The creator client commits to the project, computes its sketch and submits both to the committee over an authenticated channel (steps 1--2). Verifiers evaluate the submission against the registry index and, if it is original or a declared derivative, sign an attestation. The creator then registers in two transactions, a hiding commitment and a reveal that carries the attestation signatures (steps 3--4), and pins the metadata record to IPFS (step 5). Verifiers update their index replicas from the contract's events (step 6). A relying party verifies a credential and individual files against the registered root (steps 7--8).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=osblue, fill=osblueL, rounded corners=2pt, align=center, inner sep=3pt, line width=0.6pt},
+  sbox/.style={draw=osgrey, fill=osgreyL, rounded corners=2pt, align=center, inner sep=3pt, line width=0.5pt},
+  arr/.style={-{Stealth[length=4pt]}, line width=0.6pt, draw=osgrey!80!black},
+  num/.style={circle, fill=osorange, text=white, inner sep=0.7pt, font=\tiny\bfseries, minimum size=8pt},
+  lab/.style={font=\tiny, align=center, fill=white, inner sep=1pt}
+]
+\node[box, minimum width=2.7cm, minimum height=1.25cm] (cr) at (0,0) {\textbf{Creator client}\\[1pt] Merkle builder, fingerprinter,\\ wallet ($a_C$)};
+\node[box, minimum width=2.9cm, minimum height=1.25cm] (vc) at (5.25,0) {\textbf{Verification committee}\\[1pt] $m$ verifiers, threshold $t$;\\ oracle and registry index};
+\node[box, text width=7.74cm, minimum height=0.85cm, fill=white] (sc) at (2.625,-2.35) {\textbf{OutShineRegistry contract}: ERC-721 + ERC-5192 soulbound token, EIP-712 quorum check, commitments, registrations, disputes, rebinding, \texttt{verifyFile}};
+\node[sbox, minimum width=7.95cm, minimum height=0.42cm, anchor=north] (ln) at ([yshift=-0.08cm]sc.south) {Ledger: consortium PBFT network (Section~\ref{sec:network}) or public L1/L2};
+\node[sbox, minimum width=2.7cm, minimum height=0.95cm] (ip) at (0,-4.45) {\textbf{IPFS}\\ metadata $M$ (CIDv1),\\ optional encrypted sketch};
+\node[box, minimum width=2.9cm, minimum height=0.95cm] (rp) at (5.25,-4.45) {\textbf{Relying party}\\ recruiter, admissions,\\ hackathon judge};
+% 1, 2: creator <-> committee
+\draw[arr] ([yshift=0.28cm]cr.east) -- node[lab, above=1pt]{$P$, $S(P)$, $M$, $a_C$} node[num, pos=0.13]{1} ([yshift=0.28cm]vc.west);
+\draw[arr] ([yshift=-0.28cm]vc.west) -- node[lab, below=1pt]{$A$, $\sigma_1,\dots,\sigma_t$} node[num, pos=0.13]{2} ([yshift=-0.28cm]cr.east);
+% 3, 4: creator -> contract
+\draw[arr] ([xshift=0.55cm]cr.south) -- node[lab, right=1pt, pos=0.48]{\texttt{commit}$(c)$;\\ \texttt{reveal}$(A,\rho,\sigma)$} node[num, pos=0.2]{3} ([xshift=0.55cm]cr.south |- sc.north);
+% 5: creator -> ipfs
+\draw[arr] ([xshift=-1.05cm]cr.south) -- node[num, pos=0.1]{5} node[lab, pos=0.22, right=2pt]{pin $M$} ([xshift=-1.05cm]cr.south |- ip.north);
+% 6: contract -> committee
+\draw[arr] ([xshift=0.25cm]vc.south |- sc.north) -- node[lab, right=1pt, pos=0.5]{events;\\ disputes} node[num, pos=0.8]{6} ([xshift=0.25cm]vc.south);
+% 7: rp -> contract
+\draw[arr] ([xshift=0.25cm]rp.north) -- node[num, pos=0.25]{7} node[lab, right=2pt, pos=0.55]{\texttt{verifyFile}} ([xshift=0.25cm]rp.north |- ln.south);
+% 8: rp -> ipfs
+\draw[arr] (rp.west) -- node[lab, above=1pt]{fetch $M$} node[num, pos=0.15]{8} (ip.east);
+\end{tikzpicture}
+\caption{OutShine architecture. Numbered arrows show the registration flow (1--6) and verification by a relying party (7--8). Only fixed-length digests are written to the ledger; project files remain with the creator.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Project Commitment}
+The client sorts the files by path and forms one leaf per file, $\ell_i=\mathrm{u16}(|p_i|)\,\|\,p_i\,\|\,\Hs(b_i)$, where $\mathrm{u16}$ is a two-byte big-endian length that makes the encoding of the path unambiguous. The root is the RFC~9162 Merkle tree hash~\cite{rfc9162}
+\begin{align}
+\MTH(\{\}) &= \Hs(\,), \qquad \MTH(\{\ell\}) = \Hs(\mathtt{0x00}\,\|\,\ell),\nonumber\\
+\MTH(D_n) &= \Hs\big(\mathtt{0x01}\,\|\,\MTH(D[0{:}k])\,\|\,\MTH(D[k{:}n])\big),\label{eq:mth}
+\end{align}
+where $D_n$ is the list of $n>1$ leaves and $k$ is the largest power of two smaller than $n$. The prefixes $\mathtt{0x00}$ and $\mathtt{0x01}$ separate leaf hashes from inner hashes, which prevents second-preimage attacks that reinterpret an inner node as a leaf~\cite{rfc6962}. An inclusion proof for file $i$ consists of $\lceil\log_2 n\rceil$ sibling hashes. Because the path is part of the leaf, a proof shows both that a file with a given digest is part of the project and where it lies in the project tree.
+
+\subsection{Registration: Commit, Attest and Reveal}
+Registration proceeds in four steps, shown with the two front-running attacks of Section~\ref{sec:security} in Fig.~\ref{fig:seq}.
+
+\emph{1) Commit.} The client draws a 256-bit salt $\rho$ and submits the commitment
+\begin{equation}
+c=\Hs(R\,\|\,h_M\,\|\,a_C\,\|\,\rho).
+\label{eq:commit}
+\end{equation}
+The contract records the block number $b_c$ at which $c$ was first seen. The commitment hides $R$ (Proposition~\ref{prop:hiding}) and later serves as priority evidence that the creator possessed the project at block $b_c$.
+
+\emph{2) Attest.} The creator sends $P$ (or, in a privacy-preserving deployment, only $R$, $S(P)$ and $M$), together with $a_C$, to the verifiers over an authenticated channel. Each verifier runs the oracle of Section~\ref{sec:oracle}. If the verdict is \textsc{Original}, or \textsc{Derivative} with a correctly declared parent, the verifier records $R\mapsto a_C$ as a pending lock, so that it will not attest the same root for a different creator, and signs the EIP-712~\cite{eip712} typed message
+\begin{equation}
+A=\mathsf{Attestation}(R, s, h_M, a_C, v, \pi, n, T),
+\label{eq:att}
+\end{equation}
+where $v$ is the verdict, $\pi$ the parent token of a derivative (0 for an original work) and $T$ a deadline after which the attestation expires. The signed digest is
+\begin{equation*}
+d=\mathsf{keccak256}\big(\mathtt{0x19}\,\|\,\mathtt{0x01}\,\|\,\mathit{DS}\,\|\,\mathsf{hashStruct}(A)\big),
+\end{equation*}
+where the domain separator $\mathit{DS}$ fixes the contract name, version, chain identifier and contract address, so a signature cannot be replayed on another chain or another registry. A \textsc{Duplicate} verdict is returned to the creator with the matching registered works as evidence, and nothing is signed.
+
+\emph{3) Reveal.} At least one block after the commitment, and before it expires, the creator calls \texttt{reveal} with $(R,s,h_M,\rho,n,v,\pi,T,\mathit{uri})$ and the signatures. The contract recomputes $c$ from the caller's address, so the reveal succeeds only for the account that made the commitment, and it checks the conditions of Algorithm~\ref{alg:reveal}. Signatures must be supplied in strictly increasing order of signer address, which makes duplicate counting impossible without storage writes; signature malleability is excluded because OpenZeppelin's ECDSA library rejects high-$s$ signatures~\cite{openzeppelin5}.
+
+\emph{4) Mint.} The contract mints an ERC-721 token~\cite{eip721} to $a_C$ and emits the ERC-5192 \texttt{Locked} event~\cite{erc5192}; all transfers revert except the committee-authorized rebinding described below. The token URI points to $M$ on IPFS by its content identifier (CIDv1), which makes the metadata self-certifying.
+
+\begin{algorithm}[!t]
+\caption{Reveal Validation in the Registry Contract}
+\label{alg:reveal}
+\begin{algorithmic}[1]
+\REQUIRE caller $a_C$; arguments $(R,s,h_M,\rho,n,v,\pi,T,\mathit{uri})$; signatures $\sigma_1,\dots,\sigma_q$; block number $\mathit{bn}$; time $\mathit{ts}$
+\ENSURE new token identifier $\mathit{id}$, or a revert with the named error
+\STATE $c \leftarrow \Hs(R\,\|\,h_M\,\|\,a_C\,\|\,\rho)$;\; $b_c \leftarrow \mathit{commitments}[c]$
+\STATE \textbf{require} $b_c\neq 0$ \hfill(\textsc{UnknownCommitment})
+\STATE \textbf{require} $\mathit{bn}\geq b_c+1$ \hfill(\textsc{RevealTooEarly})
+\STATE \textbf{require} $\mathit{bn}\leq b_c+7200$ \hfill(\textsc{CommitmentExpired})
+\STATE \textbf{require} $\mathit{tokenOfRoot}[R]=0$ \hfill(\textsc{DuplicateRoot})
+\STATE \textbf{require} $n>0$ \hfill(\textsc{EmptyProject})
+\STATE \textbf{require} $v\neq\textsc{None}$ \hfill(\textsc{BadVerdict})
+\STATE \textbf{require} $\pi=0$ \textbf{if} $v=\textsc{Original}$ \hfill(\textsc{BadParent})
+\STATE \textbf{require} $\pi$ \textsc{Active} \textbf{if} $v=\textsc{Derivative}$ \hfill(\textsc{BadParent})
+\STATE \textbf{require} $\mathit{ts}\leq T$ \hfill(\textsc{AttestationExpired})
+\STATE $d \leftarrow \mathsf{EIP712}(\mathsf{Attestation}(R,s,h_M,a_C,v,\pi,n,T))$
+\STATE $\mathit{valid}\leftarrow 0$;\; $\mathit{last}\leftarrow 0$
+\FOR{$i=1$ \TO $q$}
+  \STATE $x \leftarrow \mathsf{ecrecover}(d,\sigma_i)$
+  \IF{$x > \mathit{last}$}
+    \STATE $\mathit{last}\leftarrow x$;\; \textbf{if} $\mathit{isVerifier}[x]$ \textbf{then} $\mathit{valid}\leftarrow\mathit{valid}+1$
+  \ENDIF
+\ENDFOR
+\STATE \textbf{require} $\mathit{valid}\geq t$ \hfill(\textsc{InsufficientSignatures})
+\STATE delete $\mathit{commitments}[c]$;\; $\mathit{id}\leftarrow\mathit{nextId}$
+\STATE $\mathit{nextId}\leftarrow\mathit{id}+1$;\; $\mathit{tokenOfRoot}[R]\leftarrow\mathit{id}$
+\STATE store $(R,s,b_c,\mathit{ts},n,v,\textsc{Active},\pi)$
+\STATE mint $\mathit{id}$ to $a_C$;\; emit \textsc{Locked}$(\mathit{id})$ and \textsc{Registered}
+\RETURN $\mathit{id}$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  head/.style={draw=osblue, fill=osblueL, rounded corners=2pt, minimum width=1.55cm, minimum height=0.5cm, align=center, inner sep=2pt},
+  ahead/.style={draw=osorange, fill=osorange!12, rounded corners=2pt, minimum width=1.55cm, minimum height=0.5cm, align=center, inner sep=2pt},
+  msg/.style={-{Stealth[length=4pt]}, line width=0.6pt},
+  amsg/.style={-{Stealth[length=4pt]}, line width=0.6pt, draw=osorange},
+  note/.style={font=\tiny, align=center, fill=white, inner sep=1pt},
+  self/.style={font=\tiny, align=left, draw=osgrey, fill=osgreyL, inner sep=2pt, rounded corners=1pt}
+]
+\def\xa{0}\def\xb{2.3}\def\xc{4.6}\def\xd{6.9}
+\node[head] (h1) at (\xa,0) {Creator};
+\node[head] (h2) at (\xb,0) {Committee};
+\node[head] (h3) at (\xc,0) {Registry};
+\node[ahead] (h4) at (\xd,0) {Adversary};
+\foreach \x/\n in {\xa/h1,\xb/h2,\xc/h3} {\draw[osgrey, dashed] (\n.south) -- (\x,-6.55);}
+\draw[osorange, dashed] (h4.south) -- (\xd,-6.55);
+\node[self, anchor=west] at (\xa-0.75,-0.65) {build $R$, $S$, $M$; draw $\rho$};
+\draw[msg] (\xa,-1.15) -- node[note, above, pos=0.62]{\texttt{commit}$(c)$, $c=\Hs(R\|h_M\|a_C\|\rho)$} (\xc,-1.15);
+\draw[msg] (\xa,-1.75) -- node[note, above]{$P$ or $(R,S,M)$, $a_C$} (\xb,-1.75);
+\node[self, anchor=west] at (\xb-0.75,-2.3) {Algorithm~\ref{alg:verdict}; lock $R\mapsto a_C$};
+\draw[msg] (\xb,-2.85) -- node[note, above]{$A$, $\sigma_1,\dots,\sigma_t$} (\xa,-2.85);
+\draw[msg, dashed] (\xa,-3.45) -- node[note, above, pos=0.62]{\texttt{reveal}$(A,\rho,\sigma)$ (pending)} (\xc,-3.45);
+\draw[amsg, dotted] (\xc,-3.62) -- node[note, below]{observes $R,\rho,\sigma$} (\xd,-3.62);
+\draw[amsg] (\xd,-4.4) -- node[note, above]{replay \texttt{reveal}$(A,\rho,\sigma)$, ordered first} (\xc,-4.4);
+\node[font=\tiny\bfseries, text=osorange, anchor=east] at (\xc-0.08,-4.62) {$\times$ \textsc{UnknownCommitment}};
+\draw[amsg] (\xd,-5.15) -- node[note, above]{\texttt{commit}$(c')$; \texttt{reveal}$(A,\rho,\sigma)$} (\xc,-5.15);
+\node[font=\tiny\bfseries, text=osorange, anchor=east] at (\xc-0.08,-5.37) {$\times$ \textsc{InsufficientSignatures}};
+\node[self, anchor=west, draw=osgreen, fill=osgreen!10] at (\xc-1.55,-6.05) {Algorithm~\ref{alg:reveal} passes;\\ soulbound token minted to $a_C$};
+\end{tikzpicture}
+\caption{Registration protocol with the two front-running attacks evaluated in Section~\ref{sec:eval}. The adversary copies the creator's pending reveal; the replay fails because the commitment is recomputed from the caller's address, and a fresh commitment fails because the signatures cover $a_C$.}
+\label{fig:seq}
+\end{figure}
+
+\subsection{Disputes and Revocation}
+Detection cannot be perfect, and the first account to register a work is not necessarily its author. Any account may therefore challenge an \textsc{Active} registration by depositing a fixed stake and the digest of an evidence bundle, for example earlier version-control history, an earlier timestamp proof~\cite{gipp2015decentralized}, a Software Heritage identifier~\cite{swhid2025}, or the commitment block $b_c$ of a competing registration. The status becomes \textsc{Challenged}, during which file verification fails. The committee resolves the dispute with a $t$-of-$m$ quorum on
+\begin{equation}
+\mathsf{Resolution}(\mathit{tokenId}, \mathit{upheld}, \mathit{evidence}, \mathit{round}, \mathit{deadline}),
+\label{eq:resolution}
+\end{equation}
+where $\mathit{round}$ is a per-token counter that the contract increments at each resolution, so a signed resolution cannot be replayed in a later dispute over the same token (Proposition~\ref{prop:replay}). If the challenge is upheld, the registration becomes \textsc{Revoked}, the record is kept for auditability, the root is released so that the rightful author can register it, and the stake is returned. If it is dismissed, the registration returns to \textsc{Active} and the stake is forfeited to the governance treasury, which discourages griefing (A6).
+
+\subsection{Key Recovery}
+Soulbound tokens cannot be moved by their holder, so a creator who loses a key needs another route. After verifying the creator's identity out of band, a quorum of verifiers can sign a $\mathsf{Rebind}$ message over the token identifier, the new owner, a nonce and a deadline; the contract checks the quorum, increments the nonce and moves the token. This is the only path through which a token changes owner.
+
+\subsection{File-Level Verification}
+A relying party who receives a file and a token identifier calls \texttt{verifyFile} with the path, the file digest, the leaf index and the inclusion proof. The contract recomputes the leaf hash with the SHA-256 precompile, folds the proof according to RFC~9162 and returns \textsc{True} only if the result equals the registered root and the registration is \textsc{Active}. The call is a view function and is free when executed locally; Section~\ref{sec:eval} reports its gas cost when it is executed inside a transaction.
+
+\subsection{Storage, Privacy and Data Protection}
+The ledger stores only 32-byte digests, a file count, timestamps and the creator's address (G6). Project files stay with the creator, and the metadata record contains only what the creator chooses to publish. Similarity sketches consist of hashes of normalized $k$-grams. They do not allow the files to be reconstructed directly, but short $k$-grams of common code can be guessed, so a deployment that handles confidential work should keep sketches with the committee or store them encrypted. Because ledger entries cannot be erased, personal data should not be written on-chain~\cite{finck2018blockchains,gdpr2016}; in OutShine personal details live only in the off-chain metadata, whose IPFS pin can be removed, while the on-chain record remains a pseudonymous digest.
+
+%======================================================================
+\section{Similarity-Aware Verification Oracle}
+\label{sec:oracle}
+%======================================================================
+The oracle decides whether a submission substantially reproduces a registered work. It processes each file with a modality-specific fingerprint, looks the fingerprints up in an index over all registered files, aggregates the file-level evidence into a project-level coverage and applies the decision rule of Algorithm~\ref{alg:verdict}. All decision thresholds are calibrated on works that are known to be independent (Section~\ref{sec:oracle}-H).
+
+\subsection{Exact-Match Cascade}
+Before any similarity computation, the oracle compares three exact digests with those already registered: the Merkle root $R$, the SHA-256 digest of each file and a canonical digest of each file, computed over the normalized token stream for code, over the canonical text for documents and over the decoded pixel array for images. Exact matches cost one hash-table lookup and catch verbatim copies, re-encoded images and reformatted documents without any threshold.
+
+\subsection{Source Code Fingerprints}
+\emph{Normalization.} Source files are tokenized with the language's lexer (Python's \texttt{tokenize} module in our prototype, with a generic lexer for C-like languages). Comments and layout are removed, keywords and operators are kept, every identifier is replaced by \texttt{V}, numeric literals by \texttt{N} and string literals by \texttt{S}, and block structure is kept as explicit delimiter tokens. The normalized stream is therefore invariant to Type-1 and Type-2 clone edits~\cite{roy2009comparison}, as in token-based clone detectors~\cite{kamiya2002ccfinder,sajnani2016sourcerercc}.
+
+\emph{Winnowing.} Let $x_1,\dots,x_L$ be the normalized tokens and $g_i=h(x_i\cdots x_{i+k-1})$ the 64-bit hash of the $i$th $k$-gram, computed with a Karp--Rabin rolling hash followed by a SplitMix64 finalizer. Winnowing~\cite{schleimer2003winnowing} selects, in every window of $w$ consecutive $k$-gram hashes, the minimum (the rightmost one on ties):
+\begin{equation}
+F=\big\{g_{j(r)} : j(r)=\operatorname*{arg\,min}_{r\leq i\leq r+w-1} g_i,\ 1\leq r\leq L-k-w+2\big\}.
+\label{eq:winnow}
+\end{equation}
+Winnowing guarantees that any token run of length at least $w+k-1$ shared by two files produces at least one shared fingerprint, and it ignores matches shorter than $k$ tokens~\cite{schleimer2003winnowing}. The expected density of selected fingerprints is about $2/(w+1)$. We use $k=12$ and $w=8$, so every shared run of 19 or more normalized tokens is detected; Section~\ref{sec:eval} reports the sensitivity to both parameters.
+
+\subsection{Inverted Index and Regularized Overlap}
+All registered fingerprint sets are stored in an inverted index (a sorted array of fingerprints with their owner file), which returns $|A\cap B_j|$ for a query set $A$ and \emph{every} registered set $B_j$ in one vectorized pass. Two refinements make the maximum over the registry robust. First, fingerprints that occur in more than a fraction $\delta_{\max}$ of the registered files are treated as boilerplate (license headers, import blocks, common idioms) and removed from both the query and the index, in the spirit of MOSS and Dolos~\cite{schleimer2003winnowing,maertens2022dolos}. Second, we score with a regularized overlap coefficient
+\begin{equation}
+\ovl_{\lambda}(A,B)=\frac{|A\cap B|}{\min(|A|,|B|)+\lambda},
+\label{eq:ovl}
+\end{equation}
+which, unlike Jaccard resemblance~\cite{broder1997resemblance}, retains containment evidence when a stolen module is embedded in a larger file or only an excerpt is copied, while the constant $\lambda$ prevents files with only a handful of fingerprints from reaching a score of one. We use $\delta_{\max}=0.05$ and $\lambda=32$.
+
+\subsection{Score Fusion for Code}
+Normalization removes the identifiers that distinguish otherwise similar idiomatic code, and some short files keep too few fingerprints after the boilerplate filter. We therefore add a second, un-normalized view: the regularized overlap of word 5-shingles of the raw source, computed with the same index and filter. The two scores live on different scales, so each is mapped through its empirical cumulative distribution function (ECDF) $\hat{F}$ over the independent works of the calibration set, and the fused score is
+\begin{equation}
+s_{\mathrm{code}}(q)=\max\big(\hat{F}_{\mathrm{ovl}}(\ovl_\lambda(q)),\; \hat{F}_{\mathrm{raw}}(\mathrm{raw}_\lambda(q))\big),
+\label{eq:fusion}
+\end{equation}
+that is, the larger of the two calibrated ranks among independent works. An exact-digest match overrides the fused score. The ECDFs use only the calibration half of the independent works, so the test half that we use to report false positives remains unseen.
+
+\subsection{Documents}
+Documents are converted to a canonical text (Unicode NFKC normalization, case folding, removal of punctuation and collapsing of white space), split into words and represented by the set of 64-bit hashes of all contiguous word 3-shingles~\cite{broder1997resemblance}. The index, boilerplate filter and $\ovl_{32}$ score are the same as for code. SimHash~\cite{charikar2002similarity,manku2007detecting} serves as a baseline.
+
+\subsection{Images}
+Perceptual hashes such as pHash~\cite{zauner2010implementation} are robust to compression, resizing and color changes but fail under cropping, framing and mirroring, because these operations move or flip the low-frequency content that the hash summarizes. OutShine's \emph{robust perceptual fingerprint} (RPF) computes a 256-bit DCT hash $G(\cdot)$, namely the signs of the $16\times16$ lowest DCT coefficients of a $64\times64$ grey-scale rendering relative to their median, of the whole image $I$, of its mirror image $\bar{I}$, and of eleven sub-regions $\mathcal{R}(I)$ cut from a thumbnail whose longer side is 256 pixels: a 90\% central crop, a $3\times3$ grid of 80\% crops and a 60\% central crop. The distance between a query $Q$ and a registered image $X$ checks containment in both directions:
+\begin{align}
+d_{\rightarrow}(Q,X)&=\min_{u\in\{G(Q),\,G(\bar{Q})\}}\;\min_{y\in\{G(X)\}\cup\mathcal{R}(X)}\mathrm{Ham}(u,y),\nonumber\\
+d_{\leftarrow}(Q,X)&=\min_{u\in\mathcal{R}(Q)}\mathrm{Ham}\big(u,G(X)\big),\nonumber\\
+d(Q,X)&=\min\{d_{\rightarrow}(Q,X),\,d_{\leftarrow}(Q,X)\},\label{eq:rpf}
+\end{align}
+where $d_{\rightarrow}$ matches a query that is a crop or mirror image of a registered image and $d_{\leftarrow}$ matches a query in which a registered image was framed, padded or captured in a screenshot. A smaller distance means a closer match; the decision threshold is calibrated in the same way as for the other modalities.
+
+\subsection{Candidate Generation at Scale}
+The inverted index evaluates every registered file exactly and was fast at the scale of our experiments (Section~\ref{sec:eval}). For registries with millions of works, candidates can first be retrieved with MinHash~\cite{broder1997resemblance} and banded LSH~\cite{indyk1998approximate,gionis1999similarity,leskovec2020mining}. With $b$ bands of $r$ rows, a pair with Jaccard resemblance $J$ becomes a candidate with probability
+\begin{equation}
+\Pr[\text{candidate}]=1-\big(1-J^{\,r}\big)^{b},
+\label{eq:lsh}
+\end{equation}
+which rises steeply around $J\approx(1/b)^{1/r}$. We use 128 permutations modulo the Mersenne prime $2^{31}-1$ and evaluate $(b,r)\in\{(16,8),(32,4),(64,2)\}$. Images can be indexed with multi-index hashing over Hamming space or with approximate nearest-neighbor indexes over learned descriptors~\cite{johnson2021billion,malkov2020efficient}.
+
+\subsection{Project-Level Verdict and Threshold Calibration}
+A project is a set of files, and a plagiarist may copy only some of them, add files of its own or combine several sources. For each file $f$ of a submission, the oracle finds the best-matching registered file and its score $s(f)$. If $s(f)\geq\tau_{\mathrm{file}}$, the file's share of the submission's tokens is credited to the registered project $j(f)$ that owns the match:
+\begin{equation}
+\cov_j(P)=\frac{\sum_{f\in P:\, s(f)\geq\tau_{\mathrm{file}},\, j(f)=j} |f|}{\sum_{f\in P}|f|},
+\label{eq:cov}
+\end{equation}
+where $|f|$ is the number of tokens of $f$. Algorithm~\ref{alg:verdict} turns the largest coverage into a verdict. Coverage below $\tau_{\mathrm{der}}$ is treated as incidental overlap, coverage of at least $\tau_{\mathrm{dup}}$ as a duplicate, and coverage in between as a derivative, which is accepted only if the creator declared the matched project as its parent, as a fork with a compatible license would.
+
+\begin{algorithm}[!t]
+\caption{Project-Level Verdict of the Oracle}
+\label{alg:verdict}
+\begin{algorithmic}[1]
+\REQUIRE submission $P$; declared parent $\pi$ (optional); registry index $\mathcal{I}$; registered roots $\mathcal{R}_{\mathrm{reg}}$
+\ENSURE verdict and evidence (matched project and coverage)
+\STATE $R\leftarrow\MTH(P)$; \textbf{if} $R\in\mathcal{R}_{\mathrm{reg}}$ \textbf{then return} (\textsc{Duplicate}, owner of $R$)
+\STATE $\cov[\cdot]\leftarrow 0$;\; $L\leftarrow\sum_{f\in P}|f|$
+\FOR{each file $f\in P$}
+  \STATE $F_f\leftarrow$ fingerprint of $f$; remove stop-fingerprints
+  \STATE $(j^\star,s^\star)\leftarrow$ best registered file and score in $\mathcal{I}$ (exact digest $\Rightarrow s^\star=1$)
+  \IF{$s^\star\geq\tau_{\mathrm{file}}$}
+    \STATE $\cov[\mathrm{project}(j^\star)]\leftarrow\cov[\mathrm{project}(j^\star)]+|f|/L$
+  \ENDIF
+\ENDFOR
+\STATE $j\leftarrow\arg\max_{j'}\cov[j']$;\; $x\leftarrow\cov[j]$
+\IF{$x\geq\tau_{\mathrm{dup}}$}
+  \RETURN (\textsc{Duplicate}, $j$, $x$)
+\ELSIF{$x\geq\tau_{\mathrm{der}}$ \textbf{and} $\pi=j$}
+  \RETURN (\textsc{Derivative}, $j$, $x$)
+\ELSIF{$x\geq\tau_{\mathrm{der}}$}
+  \RETURN (\textsc{Duplicate}, $j$, $x$)\quad\{undeclared derivative\}
+\ENDIF
+\RETURN (\textsc{Original}, $j$, $x$)
+\end{algorithmic}
+\end{algorithm}
+
+\emph{Calibration.} Registration decisions must have a known false-positive rate, because rejecting an original work harms an honest creator. For each modality we collect independent works that are known not to derive from the registry and compute, for each of them, the maximum score over the whole registry, which is the quantity the oracle compares with its threshold. These scores are split at random into a calibration half and a test half. The threshold $\tau_\alpha$ for a target rate $\alpha$ is the smallest value that at most a fraction $\alpha$ of the calibration scores reach, and the rate reported is the fraction of test scores that reach $\tau_\alpha$, with a 95\% Wilson score interval~\cite{wilson1927probable,agresti1998approximate}
+\begin{equation}
+\frac{\hat{p}+\frac{z^2}{2N}\pm z\sqrt{\frac{\hat{p}(1-\hat{p})}{N}+\frac{z^2}{4N^2}}}{1+\frac{z^2}{N}},\qquad z=1.96,
+\label{eq:wilson}
+\end{equation}
+for an observed proportion $\hat{p}$ over $N$ test works. We also report the area under the ROC curve (AUC), computed with the Mann--Whitney statistic~\cite{mann1947test,hanley1982meaning,fawcett2006introduction}, as a threshold-free summary. Because independent works can genuinely share code, for example vendored copies of libraries, the measured false-positive rate is an upper bound on the rate of wrong accusations.
+
+%======================================================================
+\section{Validator Network}
+\label{sec:network}
+%======================================================================
+\subsection{Deployment Options}
+The registry contract runs unchanged on any EVM-compatible ledger. The original white paper targeted Polygon~\cite{muzahid2024outshine}. A public chain or rollup offers open verifiability and inherits the security of a large validator set; the cost is a per-transaction fee that fluctuates with demand (Section~\ref{sec:eval}). Alternatively, the institutions that already form the verification committee can operate a permissioned consortium ledger with a BFT protocol of the PBFT family~\cite{castro1999pbft,buchman2018tendermint,yin2019hotstuff}. Such a ledger gives deterministic finality, with $n\geq 3f+1$ validators tolerating $f$ Byzantine ones, and needs no native token, but its integrity rests on the consortium. Both options can be combined by periodically anchoring the consortium's latest block hash on a public chain, so that rewriting the consortium's history would also require rewriting the public chain. We model the consortium option because its performance depends on design choices that we control: the number of validators, their geography and the way blocks are disseminated.
+
+\subsection{Gossip-Mesh Dissemination}
+In the normal case of PBFT the leader sends the block to all other validators (pre-prepare), and every validator then broadcasts a small vote in each of the prepare and commit phases, for $2n(n-1)$ messages per block in total. Sending a large block directly to $n-1$ peers serializes $n-1$ copies on the leader's uplink, which becomes the bottleneck as $n$ grows. We therefore also evaluate dissemination of the block over a GossipSub-style mesh~\cite{vyzovitis2020gossipsub}: every validator keeps $D$ mesh peers in a random $D$-regular overlay and forwards a block to all of them except the sender the first time it receives it. Each node then uploads about $D-1$ copies regardless of $n$, at the price of about $D-2$ redundant receptions per node; epidemic dissemination of this kind reaches all nodes in $O(\log n)$ rounds with high probability~\cite{demers1987epidemic,karp2000randomized}. Votes remain direct messages because they are small.
+
+\subsection{Simulation Model}
+We wrote a discrete-event simulator of the PBFT normal case, crash faults and leader replacement through a view change. Validators are assigned in turn to six regions (Table~\ref{tab:rtt}) and then shuffled. The one-way delay between two validators is half the round-trip time between their regions, multiplied by a log-normal jitter factor ($\sigma=0.10$). Every validator owns two first-in-first-out resources: an uplink that serializes outgoing messages at the link rate (100\,Mb/s unless stated otherwise) and a CPU that verifies and signs votes at the Ed25519 costs measured in Section~\ref{sec:eval} (131\,\textmu s and 41\,\textmu s) and checks the transactions of a block at 1\,\textmu s each on four cores. A transaction is 320 bytes, a block header 256 bytes, a vote 160 bytes and a view-change message 600 bytes. A validator commits a block when it holds $2f+1$ matching commit votes. We report the median, over ten random seeds, of the time at which $2f+1$ correct validators have committed the block, which is when the block becomes final, and the throughput $B/\text{latency}$ for blocks of $B=500$ transactions without pipelining. The \emph{regional} scenario places validators in the first three regions of Table~\ref{tab:rtt} and the \emph{global} scenario in all six.
+
+\begin{table}[!t]
+\caption{Inter-Region Round-Trip Times (ms) Assumed in the Network Simulation (Representative Values of the Order Reported by Public Cloud Latency Monitors)}
+\label{tab:rtt}
+\centering
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \textbf{DAC} & \textbf{BOM} & \textbf{SIN} & \textbf{NRT} & \textbf{FRA} & \textbf{IAD}\\
+\midrule
+Dhaka (DAC) & 5 & 50 & 60 & 120 & 165 & 240\\
+Mumbai (BOM) & 50 & 2 & 60 & 125 & 115 & 190\\
+Singapore (SIN) & 60 & 60 & 2 & 70 & 160 & 220\\
+Tokyo (NRT) & 120 & 125 & 70 & 2 & 230 & 150\\
+Frankfurt (FRA) & 165 & 115 & 160 & 230 & 2 & 90\\
+Virginia (IAD) & 240 & 190 & 220 & 150 & 90 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+%======================================================================
+\section{Security Analysis}
+\label{sec:security}
+%======================================================================
+We state the main security properties as propositions with proof sketches under the assumptions of Section~\ref{sec:model}. Section~\ref{sec:eval} complements them with experiments.
+
+\begin{proposition}[Binding and tamper evidence]
+\label{prop:binding}
+If SHA-256 is collision resistant, no efficient adversary can find two different projects with the same root $R$, or a valid inclusion proof against $R=\MTH(P)$ for a pair (path, content) that is not in $P$, except with negligible probability.
+\end{proposition}
+\noindent\emph{Proof sketch.} The leaf encoding $\mathrm{u16}(|p|)\,\|\,p\,\|\,\Hs(b)$ is injective in $(p,\Hs(b))$, and the prefixes in \eqref{eq:mth} make leaf and inner-node inputs disjoint. If two different leaf lists hash to the same root, following both trees from the root down to the first node at which their inputs differ yields two different inputs with the same SHA-256 output, that is, a collision. A forged inclusion proof yields the same kind of collision on the path from the forged leaf to the root~\cite{merkle1988digital,rfc9162,crosby2009efficient}. Consequently, editing, renaming, adding or removing any file changes $R$, and the stored root cannot be altered without rewriting the ledger, whose blocks are themselves chained by hashes. $\square$
+
+\begin{proposition}[Hiding of the commitment]
+\label{prop:hiding}
+Model SHA-256 as a random oracle. An adversary that sees $c=\Hs(R\,\|\,h_M\,\|\,a_C\,\|\,\rho)$, with $\rho$ uniform in $\{0,1\}^{256}$, and makes $q$ oracle queries learns which of two candidate roots was committed with advantage at most $q/2^{256}$.
+\end{proposition}
+\noindent\emph{Proof sketch.} Unless the adversary queries the oracle on an input that contains the secret $\rho$, the value $c$ is a uniformly random string independent of $R$. Each query contains $\rho$ with probability $2^{-256}$. $\square$
+
+The salt matters in practice: a project that is already public, for example on a code-hosting site, has a root that anyone can compute, and without $\rho$ the commitment would reveal which public project is about to be registered.
+
+\begin{proposition}[Front-running resistance]
+\label{prop:frontrun}
+Assume that fewer than $t$ verifiers are corrupt, that honest verifiers attest a given root for at most one creator address, that ECDSA is EUF-CMA secure and that the EIP-712 domain separator binds signatures to the registry. Then an adversary with address $a_\mathcal{A}\neq a_C$ that observes all of the creator's messages to the contract, including the reveal with $\rho$ and the signatures, and that can order its own transactions first, obtains a token for $R$ only with negligible probability.
+\end{proposition}
+\noindent\emph{Proof sketch.} To mint a token for $R$, the adversary must call \texttt{reveal} from some address $a_\mathcal{A}$ for which a commitment $\Hs(R\,\|\,h\,\|\,a_\mathcal{A}\,\|\,\rho')$ is stored, together with $t$ valid signatures on an attestation that names $a_\mathcal{A}$ (line~8 of Algorithm~\ref{alg:reveal}). Replaying the creator's reveal fails at line~2, because the commitment is recomputed from the caller's address. The creator's signatures cover $a_C$; under a different message, \textsf{ecrecover} returns addresses that are, except with negligible probability, not registered verifiers, so they count for nothing. Fresh signatures naming $a_\mathcal{A}$ can come only from corrupt verifiers, who are fewer than $t$; from honest verifiers, who refuse because $R$ is locked to $a_C$ (or already registered); or from forgery, which EUF-CMA excludes. Front-running the creator's \texttt{commit} with the same value $c$ does not help either, because $c$ encodes $a_C$ and can only ever be revealed by the creator. $\square$
+
+The proposition does not cover an adversary who obtains a project before its creator commits to it, for example from a public repository; this is the prior-theft case that Section~\ref{sec:discussion} discusses.
+
+\begin{proposition}[Committee capture]
+\label{prop:committee}
+Suppose the $m$ committee members are drawn uniformly without replacement from a pool of $N$ candidates, $K=\beta N$ of whom are corrupt, and let $X$ be the number of corrupt members, so that $\Pr[X=x]=\binom{K}{x}\binom{N-K}{m-x}/\binom{N}{m}$. The corrupt members can forge an attestation with probability $p_{\mathrm{forge}}=\Pr[X\geq t]$ and can block every quorum with probability $p_{\mathrm{censor}}=\Pr[X\geq m-t+1]$.
+\end{proposition}
+\noindent\emph{Proof sketch.} A forgery needs $t$ signatures, and a quorum is impossible when fewer than $t$ honest members remain, that is, when $X>m-t$. $\square$
+
+Raising $t$ lowers $p_{\mathrm{forge}}$ and raises $p_{\mathrm{censor}}$; Section~\ref{sec:eval} quantifies the trade-off. The prototype contract uses a fixed verifier set chosen by governance. Sampling a fresh committee for each registration would require verifiable randomness, for example from a verifiable random function~\cite{micali1999vrf,gilad2017algorand}, which we leave to future work (Section~\ref{sec:future}).
+
+\begin{proposition}[Non-replayable resolutions and rebinding]
+\label{prop:replay}
+A set of resolution signatures is accepted for at most one call to \texttt{resolve}, and a set of rebinding signatures for at most one call to \texttt{rebind}.
+\end{proposition}
+\noindent\emph{Proof sketch.} The signed message \eqref{eq:resolution} contains the token identifier and the dispute round, and the contract reads the round from a per-token counter that it increments before checking the quorum. A resolution signed for round $r$ therefore matches only the call that consumes round $r$, so the signatures from one dispute cannot settle a later dispute over the same token. Rebinding uses a per-token nonce in the same way, and both messages carry a deadline after which they expire. $\square$
+
+\emph{Other attacks.} Signature malleability and double counting are excluded as described in Section~\ref{sec:protocol}-C, and the EIP-712 domain separator prevents replay on other chains or other deployments of the contract. The minimum reveal delay of one block ensures that a commitment is included before its reveal, so a reveal can never be created and consumed inside one block by whoever orders that block. Sybil registrations (A5) cost transaction fees and require committee approval, and verifiers can rate-limit submissions per verified identity~\cite{douceur2002sybil}. A dispute suspends verification of the challenged credential; griefing (A6) therefore costs the forfeited stake, but a committee that never resolves a dispute could keep a credential suspended, and a production contract should restore \textsc{Active} status after a timeout. Collisions of the 64-bit similarity fingerprints are harmless: the birthday bound gives a probability of 0.027 for one accidental collision among $10^9$ random fingerprints, but a single shared fingerprint contributes $1/(\min(|A|,|B|)+\lambda)$ to the overlap score and cannot by itself cross a threshold. For 256-bit digests the probability of any collision among $10^{12}$ works is about $4.3\times10^{-54}$. Adaptive adversaries can optimize perturbations against a known perceptual hash~\cite{struppek2022learning,prokos2023squint}; Section~\ref{sec:discussion} discusses mitigations. Grover's algorithm leaves SHA-256 with about 128 bits of preimage security~\cite{grover1996fast}, whereas ECDSA would be broken by a large quantum computer, which motivates the migration path to post-quantum signatures in Section~\ref{sec:future}.
+
+%======================================================================
+\section{Implementation}
+\label{sec:impl}
+%======================================================================
+We implemented OutShine as a Python package and a Solidity contract.
+\begin{itemize}
+\item \emph{Fingerprinting} (\code{outshine.fingerprint}): SHA-256 digests and the RFC~9162 Merkle tree with inclusion proofs; code normalization and winnowing; canonical text and word shingles; aHash, dHash, pHash and the RPF; MinHash and banded LSH; a Hamming index; and the vectorized inverted index with the document-frequency filter and the scores of Section~\ref{sec:oracle}.
+\item \emph{Oracle} (\code{outshine.oracle}): the verdict rule of Algorithm~\ref{alg:verdict}, a committee abstraction that signs EIP-712 attestations, resolutions and rebinding messages with \code{eth-account}, and computation of IPFS CIDv1 content identifiers (raw codec, SHA-256 multihash) for metadata records.
+\item \emph{Ledger} (\code{outshine.ledger}): a minimal permissioned ledger with Ed25519-signed registration transactions, RFC~6962 transaction roots, SHA-256-chained block headers and quorum certificates, together with a full auditor; and the discrete-event network simulator of Section~\ref{sec:network}.
+\item \emph{Contract}: \code{OutShineRegistry} (347 lines of Solidity) builds on OpenZeppelin Contracts~5.6.1~\cite{openzeppelin5} (ERC-721, EIP-712 and ECDSA) and adds the ERC-5192 interface, commitments, quorum checks, disputes, rebinding and RFC~9162 inclusion verification with the SHA-256 precompile. It is compiled with solc~0.8.30~\cite{solidity0830} (EVM version Cancun, optimizer with 200 runs) into 13,071 bytes of runtime code, below the 24,576-byte contract size limit.
+\end{itemize}
+The test suite contains 56 automated tests: 8 for the fingerprinting library, including conformance of our Merkle tree with an independent RFC~6962 reference implementation, the winnowing guarantee and agreement of our perceptual hashes with a reference library, and 48 for the contract, including 36 parameterized cases that check the on-chain RFC~9162 verifier against the Python implementation and 12 scenario tests for minting, duplicate roots, quorum rules, front-running, reveal windows, deadlines, derivatives, disputes, rebinding and access control. Contract tests and gas measurements run on py-evm~\cite{pyevm} (Prague rules) through eth-tester and web3.py~8.0.0~\cite{web3py}. All experiments ran on a four-core Intel Xeon processor at 2.30\,GHz with Python~3.13, use fixed random seeds and write their results to JSON files from which every number and figure in this article is generated.
+
+%======================================================================
+\section{Evaluation}
+\label{sec:eval}
+%======================================================================
+\subsection{Research Questions and Setup}
+We address six questions.
+\begin{itemize}
+\item[RQ1] How accurately does the oracle recognize modified copies of code, documents and images at a controlled false-positive rate (G1)?
+\item[RQ2] What do commitments, proofs and ledger audits cost, and is tampering detected (G2)?
+\item[RQ3] Does the protocol resist front-running, and how do committee parameters affect capture (G3, G4)?
+\item[RQ4] What do registration and verification cost on-chain (G7)?
+\item[RQ5] How do finality and dissemination scale with the number of validators (G7)?
+\item[RQ6] Does the complete pipeline reach correct project-level verdicts on real software?
+\end{itemize}
+
+\emph{Datasets.} Table~\ref{tab:datasets} summarizes the detection workloads. For code, the registry consists of 313 modules of the CPython~3.13 standard library with 80--2,500 lines each, after removal of tests and canonical duplicates. We attacked 200 of them with 12 mutation operators that follow the clone taxonomy and mutation-based evaluation of Roy and Cordy~\cite{roy2009comparison}: comment and layout edits (Type~1), consistent renaming and literal changes (Type~2), insertion, deletion and reordering of statements and a combination of all of them (Type~3), and three operators that hide 40\% or 15\% of an original's definitions, or a renamed copy of the whole original, inside an unrelated host module. Host modules are third-party modules that are never registered. The independent works are 1,000 modules from 23 third-party packages. For documents, the registry consists of the 1,408 Reuters-21578 news stories~\cite{lewis1997reuters} of at least 200 words in the ModApte training split, accessed through NLTK~\cite{bird2009nltk}; 300 of them were attacked with PAN-style obfuscation~\cite{potthast2010evaluation}, using WordNet~\cite{miller1995wordnet} synonyms, and the 489 stories of at least 200 words in the test split serve as independent works. For images, the registry consists of 2,000 photographs from the TF Flowers collection~\cite{tfflowers2019} (3,670 CC-BY photographs, of which 19 near-duplicates were removed), and 500 synthetic user-interface designs generated from random layouts, palettes and text, which stand in for design portfolios. We attacked 400 of them (250 photographs and 150 designs) with 16 attacks in the style of Copydays and the Image Similarity Challenge~\cite{douze2009evaluation,douze2021isc}, and 1,200 further images (1,000 photographs and 200 designs) serve as independent works. Each score is the maximum over the whole registry, and thresholds were calibrated on one half of the independent works for a target false-positive rate of 1\% and evaluated on the other half, as described in Section~\ref{sec:oracle}-H.
+
+\begin{table}[!t]
+\caption{Detection Workloads}
+\label{tab:datasets}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{2.05cm}@{}}
+\toprule
+ & \textbf{Code} & \textbf{Documents} & \textbf{Images}\\
+\midrule
+Registry & 313 CPython modules (178,145 lines) & 1,408 Reuters stories (513,906 words) & 2,000 photos, 500 UI designs\\
+Attacked originals & 200 & 300 & 400\\
+Attacks & 12 (Types 1--3, partial, padding) & 9 (PAN-style obfuscation) & 16 (Copydays/ISC-style)\\
+Attack queries & 2,400 & 2,700 & 6,400\\
+Independent works (calib./test) & 1,000 (500/500) & 489 (244/245) & 1,200 (600/600)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ1: Detection Accuracy}
+\emph{Source code.} Table~\ref{tab:code} reports the true-positive rate (TPR) for every attack together with the false-positive rate (FPR) measured on the held-out independent modules. Exact hashing behaves as expected: the raw SHA-256 digest detects only verbatim copies, and the canonical digest of the normalized token stream adds comment and blank-line edits but loses almost every copy that is re-laid out, renamed or edited, because a single changed token changes the digest. The regularized overlap $\ovl_{32}$ alone detects 97\%--98.5\% of whole-file copies of every type at an FPR of 0.2\% and is clearly better than Jaccard resemblance on partial copies (76.5\% against 65.5\% for a 40\% excerpt), because it measures containment rather than resemblance. The raw-token view is strong on unrenamed copies and blind to renaming (0\% on T2b and T3d), which makes it complementary. Their fusion with the exact cascade, which is the configuration OutShine uses, detects 97\%--100\% of all whole-file copies, 99.5\% of padded copies, 79\% of 40\% excerpts and 50\% of 15\% excerpts at the same FPR of 0.2\% (95\% CI 0.04\%--1.1\%), with an AUC of 0.993. Jaccard reaches similar rates on whole-file copies but at four times the measured FPR. In more than 99.8\% of detections the best-matching registered file was the true source. The highest-scoring independent module was a copy of the standard library's \code{multiprocessing} resource tracker vendored inside \code{joblib} (score 0.88), which is genuine reuse rather than a false alarm; such cases bound the lowest FPR that can be certified and explain why the 0.1\% operating point is much less sensitive.
+
+\begin{table}[!t]
+\caption{Source Code: TPR (\%) per Attack at the Threshold Calibrated for 1\% FPR, Measured FPR (\%) With 95\% Wilson CI on 500 Held-Out Independent Modules, and AUC}
+\label{tab:code}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Attack} & \makecell[r]{\textbf{Raw}\\\textbf{SHA}} & \makecell[r]{\textbf{Canon.}\\\textbf{SHA}} & \textbf{Jacc.} & $\boldsymbol{\ovl_{32}}$ & \makecell[r]{\textbf{Raw}\\\textbf{tok.}} & \makecell[r]{\textbf{Out-}\\\textbf{Shine}}\\
+\midrule
+T0 exact copy & 100 & 100 & 100 & 98.5 & 100 & \textbf{100}\\
+T1a comments & 0 & 100 & 100 & 98.5 & 100 & \textbf{100}\\
+T1b re-layout & 0 & 6.5 & 100 & 98.0 & 97.5 & \textbf{99.5}\\
+T2a renaming & 0 & 6.5 & 100 & 98.0 & 70.5 & \textbf{99.5}\\
+T2b + literals & 0 & 6.5 & 100 & 98.0 & 0 & \textbf{98.0}\\
+T3a insert 15\% & 0 & 0.5 & 99.5 & 97.5 & 97.5 & \textbf{99.5}\\
+T3b delete 15\% & 0 & 1.0 & 99.5 & 98.0 & 97.5 & \textbf{99.0}\\
+T3c reorder & 0 & 1.0 & 100 & 98.0 & 97.5 & \textbf{99.5}\\
+T3d heavy & 0 & 0 & 99.5 & 97.0 & 0 & \textbf{97.0}\\
+P40 excerpt 40\% & 0 & 0 & 65.5 & 76.5 & 61.5 & \textbf{79.0}\\
+P15 excerpt 15\% & 0 & 0 & 35.0 & 45.5 & 40.5 & \textbf{50.0}\\
+Pad in host & 0 & 0 & 93.5 & 98.0 & 63.0 & \textbf{99.5}\\
+\midrule
+FPR (\%) & 0.0 & 0.0 & 0.8 & 0.2 & 0.2 & \textbf{0.2}\\
+\quad 95\% CI & 0--0.8 & 0--0.8 & 0.3--2.0 & 0.0--1.1 & 0.0--1.1 & 0.0--1.1\\
+AUC & 0.542 & 0.593 & 0.979 & 0.975 & 0.976 & \textbf{0.993}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Documents.} Table~\ref{tab:text} shows the same comparison for text. OutShine and Jaccard resemblance over word 3-shingles perform almost identically overall (AUC 0.994) and detect all exact, reformatted, lightly paraphrased, shuffled and edited copies and more than 99\% of 40\% excerpts at an FPR of 1.2\% (95\% CI 0.4\%--3.5\%). Containment makes OutShine better on short excerpts (45\% against 27\% for a 15\% excerpt), whereas Jaccard is slightly better under heavy synonym substitution. Both lexical methods fail when 40\% of the content words are replaced (42\%--47\%) or under combined obfuscation (28\%--32\%), which confirms that semantic paraphrase, including paraphrase by language models~\cite{krishna2023paraphrasing}, needs semantic representations (Section~\ref{sec:future}). SimHash, which summarizes a document with one 64-bit vector, loses most edited copies and has an AUC of only 0.731. Shingle length matters: $k=2$ raises the mean TPR over the nine attacks from 79.4\% to 82.3\% at the same FPR, mostly through better robustness to synonyms, and $k=1$ (bag of words) lowers it to 58.4\%. We keep the a-priori choice $k=3$ rather than tuning it on the test attacks.
+
+\begin{table}[!t]
+\caption{Documents: TPR (\%) per Attack at the Threshold Calibrated for 1\% FPR, Measured FPR (\%) on 245 Held-Out Independent Stories, and AUC}
+\label{tab:text}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Attack} & \makecell[r]{\textbf{Raw}\\\textbf{SHA}} & \makecell[r]{\textbf{Canon.}\\\textbf{SHA}} & \makecell[r]{\textbf{Sim-}\\\textbf{Hash}} & \textbf{Jacc.} & \makecell[r]{\textbf{Out-}\\\textbf{Shine}}\\
+\midrule
+X0 exact copy & 100 & 100 & 100 & 100 & \textbf{100}\\
+X1 reformatting & 0 & 72.3 & 100 & 100 & \textbf{100}\\
+X2 synonyms 20\% & 0 & 0 & 18.0 & 100 & \textbf{100}\\
+X3 synonyms 40\% & 0 & 0 & 1.7 & 47.3 & \textbf{42.3}\\
+X4 sentence shuffle & 0 & 0 & 100 & 100 & \textbf{100}\\
+X5 insert/delete 15\% & 0 & 0 & 41.7 & 100 & \textbf{100}\\
+X6 excerpt 40\% & 0 & 0 & 1.3 & 99.7 & \textbf{99.3}\\
+X7 excerpt 15\% & 0 & 0 & 0 & 27.3 & \textbf{45.3}\\
+X8 heavy & 0 & 0 & 3.7 & 32.3 & \textbf{27.7}\\
+\midrule
+FPR (\%) & 0.0 & 0.0 & 2.9 & 1.2 & \textbf{1.2}\\
+\quad 95\% CI & 0--1.5 & 0--1.5 & 1.4--5.8 & 0.4--3.5 & 0.4--3.5\\
+AUC & 0.556 & 0.596 & 0.731 & 0.994 & \textbf{0.994}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Images.} Table~\ref{tab:image} compares perceptual hashes on photographs, each with its own calibrated threshold. A single 64-bit pHash survives compression, rescaling, color changes, noise and watermarks, but it detects only 52\% of 10\% central crops and almost none of the mirrored or screenshotted copies. The RPF repairs these weaknesses: with 256-bit region hashes, OutShine detects 100\% of 14 of the 16 attacks (99.6\% of screenshots) at an FPR of 1.6\% (95\% CI 0.8\%--3.1\%) and raises the AUC from 0.900 to 0.977. The symmetric term of \eqref{eq:rpf} is essential for framed copies: without it (RPF-64 asym.\ in Table~\ref{tab:image}) screenshots are not detected at all. Two geometric attacks remain hard: an off-center crop that keeps 80\% of each side (26\%) and a rotation by $5^\circ$ (62\%). Designs are much harder than photographs. Their calibrated threshold must be strict, 20 bits against 78 bits for photographs, because independent designs generated from the same templates are perceptually almost identical (Fig.~\ref{fig:collisions}); five independent designs even lie at RPF distance zero from a registered one. At that threshold, color changes and watermarks on designs are detected only partly, and the AUC is 0.771. Pooling photographs and designs under one threshold inherits the strict design threshold and lowers the pooled AUC to 0.950, so a deployment should calibrate separate thresholds per content type.
+
+\begin{table*}[!t]
+\caption{Images: TPR (\%) per Attack at the Threshold Calibrated for 1\% FPR. Photograph Columns Use Photograph Negatives Only; the Last Two Columns Show RPF-256 on Designs and on Photographs and Designs Pooled. Measured FPR (\%) With 95\% CI and AUC are Given at the Bottom}
+\label{tab:image}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{6}{c}{\textbf{Photographs} (250 queries per attack, 500 test negatives)} & \textbf{Designs} & \textbf{Pooled}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-8}\cmidrule(l){9-9}
+\textbf{Attack} & \textbf{dHash} & \textbf{pHash-64} & \textbf{pHash-256} & \makecell[r]{\textbf{RPF-64}\\\textbf{asym.}} & \textbf{RPF-64} & \makecell[r]{\textbf{OutShine}\\\textbf{RPF-256}} & \textbf{RPF-256} & \textbf{RPF-256}\\
+\midrule
+I0 exact copy & 100 & 100 & 100 & 100 & 100 & \textbf{100} & 100 & 100\\
+I1 JPEG quality 90 & 100 & 100 & 100 & 100 & 100 & \textbf{100} & 100 & 100\\
+I2 JPEG quality 50 & 100 & 100 & 100 & 100 & 100 & \textbf{100} & 100 & 100\\
+I3 downscale 50\% & 100 & 100 & 100 & 100 & 100 & \textbf{100} & 100 & 100\\
+I4 upscale 200\% & 100 & 100 & 100 & 100 & 100 & \textbf{100} & 100 & 100\\
+I5 central crop 90\% & 30.4 & 52.0 & 74.8 & 100 & 100 & \textbf{100} & 100 & 100\\
+I6 off-center crop 80\% & 1.6 & 0.4 & 0.4 & 25.6 & 13.2 & \textbf{26.0} & 2.0 & 3.5\\
+I7 rotation $\pm5^\circ$ & 43.6 & 51.6 & 81.6 & 28.0 & 12.4 & \textbf{61.6} & 0 & 0\\
+I8 brightness and contrast & 97.2 & 99.6 & 100 & 97.6 & 94.4 & \textbf{100} & 73.3 & 80.8\\
+I9 hue shift & 94.8 & 98.0 & 100 & 96.8 & 88.4 & \textbf{100} & 74.0 & 77.8\\
+I10 grey scale & 100 & 100 & 100 & 100 & 100 & \textbf{100} & 100 & 100\\
+I11 Gaussian noise ($\sigma=12$) & 99.6 & 100 & 100 & 100 & 100 & \textbf{100} & 100 & 100\\
+I12 text watermark & 99.6 & 93.6 & 100 & 88.0 & 79.6 & \textbf{100} & 0.7 & 42.5\\
+I13 mirror & 1.6 & 0.4 & 0.4 & 100 & 100 & \textbf{100} & 100 & 100\\
+I14 screenshot (frame, rescale) & 1.2 & 0.8 & 2.4 & 0.4 & 66.8 & \textbf{99.6} & 0 & 0\\
+I15 crop + rescale + brightness & 27.6 & 53.6 & 73.2 & 100 & 99.6 & \textbf{100} & 99.3 & 99.8\\
+\midrule
+FPR (\%) & 1.6 & 0.6 & 1.4 & 1.0 & 0.6 & \textbf{1.6} & 3.0 & 0.8\\
+\quad 95\% CI & [0.8, 3.1] & [0.2, 1.7] & [0.7, 2.9] & [0.4, 2.3] & [0.2, 1.7] & [0.8, 3.1] & [1.0, 8.5] & [0.4, 1.9]\\
+AUC & 0.899 & 0.900 & 0.904 & 0.947 & 0.974 & \textbf{0.977} & 0.771 & 0.950\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Fig.~\ref{fig:detection} summarizes the three modalities with confidence intervals. Fig.~\ref{fig:sweeps} sweeps attack strength at the strict pooled operating point. RPF-256 tolerates JPEG compression down to quality 5 (96\%) and Gaussian noise up to $\sigma=50$ (99\%), whereas pHash-64 drops to 38\% and 45\%. Rotation and off-center cropping, by contrast, defeat every hash at this operating point beyond $1^\circ$ of rotation (55\% at $1^\circ$, 2\% at $2^\circ$) and beyond 5\% of cropping. Dense registration-based or learned descriptors handle these attacks better~\cite{pizzi2022self,douze2021isc}, and we list them as future work.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_detection}
+\caption{TPR per attack with 95\% Wilson intervals at thresholds calibrated for 1\% FPR on held-out independent works: (a) source code, (b) documents, (c) photographs. OutShine is compared with the strongest similarity baseline (Jaccard for code and documents, pHash-64 for images), a second baseline (canonical SHA-256, SimHash-64 and dHash-64) and the raw SHA-256 digest.}
+\label{fig:detection}
+\end{figure*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_image_sweeps}
+\caption{Detection rate against attack strength for 150 registered images (100 photographs and 50 designs) at the pooled thresholds calibrated for 1\% FPR (20 bits for RPF-256, 2 bits for the 64-bit hashes). Crop and JPEG axes run from weak to strong attacks.}
+\label{fig:sweeps}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.86\columnwidth]{fig_design_collisions}
+\caption{Template collisions among synthetic designs. Each column shows a registered design (top) and an independently generated design (bottom) at RPF-256 distance zero; their structural similarity (SSIM) is only 0.65--0.89. Template-based works are a fundamental limit of perceptual matching.}
+\label{fig:collisions}
+\end{figure}
+
+\emph{Parameter sensitivity.} Table~\ref{tab:sens} varies the winnowing parameters for $\ovl_{32}$. Short $k$-grams match common idioms in unrelated code and lower both AUC and TPR; for $k\geq12$ the mean TPR over the 12 code attacks is stable at 90\%--92\%. Larger $k$ increases AUC slightly, and larger $w$ reduces index size in proportion to the fingerprint density $2/(w+1)$ at a small cost in recall. The default $(k,w)=(12,8)$, chosen before the experiments, lies on this plateau. The document-frequency filter improves the mean TPR from 89.4\% without filtering to 91.8\% and reduces the FPR from 0.6\% to 0.2\%; caps of 0.02--0.10 perform similarly.
+
+\begin{table}[!t]
+\caption{Sensitivity of $\ovl_{32}$ on Code to the $k$-Gram Length and Winnowing Window: AUC / Mean TPR (\%) Over the 12 Attacks at the 1\% FPR Operating Point (Default in Bold)}
+\label{tab:sens}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $w=4$ & $w=8$ & $w=16$\\
+\midrule
+$k=5$ & 0.930 / 80.2 & 0.915 / 74.8 & 0.865 / 67.8\\
+$k=8$ & 0.965 / 88.9 & 0.962 / 86.5 & 0.952 / 86.2\\
+$k=12$ & 0.975 / 91.3 & \textbf{0.975 / 91.8} & 0.974 / 90.3\\
+$k=16$ & 0.983 / 92.0 & 0.979 / 91.3 & 0.978 / 90.5\\
+$k=24$ & 0.987 / 90.3 & 0.984 / 92.3 & 0.987 / 91.2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Lookup cost and candidate generation.} Fingerprinting took 3.3\,ms per code file, 0.65\,ms per document and 20.4\,ms per image (single-core equivalent), and an exact lookup against the whole registry took 0.49\,ms, 0.38\,ms and 3.6\,ms, respectively, on one core. The 313 code files produced 142,653 fingerprints, of which 657 were filtered as boilerplate. For larger registries, MinHash-LSH trades recall for fewer exact comparisons. With $(b,r)=(64,2)$, a code query retrieved on average 4.9 candidates (1.6\% of the registry), and the true source was among them for at least 99\% of all whole-file copies and 93\% of padded copies but only 62\% and 40\% of the 40\% and 15\% excerpts, because MinHash estimates resemblance rather than containment. More selective banding cut the candidates to 0.85 $(32,4)$ or 0.54 $(16,8)$ per query but lost heavily edited copies (78\% and 7.5\% recall on T3d). Containment-oriented queries should therefore use the inverted index, whose posting lists stay short once boilerplate is filtered, and LSH is best used as a pre-filter for whole-work copies.
+
+\subsection{RQ2: Cryptographic Costs and Tamper Evidence}
+Table~\ref{tab:crypto} lists the costs of the cryptographic building blocks on one core. Hashing the installed CPython standard library directory as one project (566 files, 12.5\,MB) and building its Merkle tree took 13.6\,ms, so commitment is never a bottleneck. A tree over $2^{20}$ files is built in 0.62\,s, and its inclusion proofs have 20 hashes (640 bytes) and verify in 19\,\textmu s. In 10,000 trials in which one bit of one of 256 files was flipped, the root changed in every case, and comparing the two trees from the root down located the modified file with $\log_2 256=8$ comparisons. The ledger auditor recomputed every transaction identifier, signature, Merkle root and block hash of a ledger with 40,000 transactions in 4.46\,s, of which signature checks took all but 0.18\,s, and in every trial it reported the exact block in which we had modified a stored transaction.
+
+\begin{table}[!t]
+\caption{Cryptographic Costs on One Core (Python \code{hashlib} and \code{cryptography} With the OpenSSL Back End)}
+\label{tab:crypto}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Operation} & \textbf{Cost}\\
+\midrule
+SHA-256 throughput, 64\,B / 16\,KiB / 16\,MiB & 0.20 / 1.76 / 1.21\,GB/s\\
+Ed25519 sign / verify & 40.5 / 131.2\,\textmu s\\
+ECDSA P-256 sign / verify & 30.3 / 87.3\,\textmu s\\
+ECDSA secp256k1 sign / verify & 458.6 / 420.3\,\textmu s\\
+Merkle tree over $2^{20}$ leaves: build & 0.62\,s\\
+Inclusion proof ($2^{20}$ leaves): size / verify & 640\,B / 19.3\,\textmu s\\
+Standard library, 566 files: hash / tree & 12.8 / 0.83\,ms\\
+One-bit tampering, 256 files: detected / localized & 100\% / 100\%\\
+Ledger append (Ed25519-signed tx) & 7.8k--8.7k tx/s\\
+Audit of 40,000 tx: full / hashes only & 4.46 / 0.18\,s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The secp256k1 figures are high because OpenSSL lacks an optimized implementation of that curve; Ethereum clients use dedicated libraries, and on-chain verification costs are measured in gas below.
+
+\subsection{RQ3: Front-Running and Committee Capture}
+We replayed the attack of Fig.~\ref{fig:seq} 200 times against a deployment with a 3-of-5 committee and, as a baseline, against a naive registry whose \code{register(root)} function mints a token for the first caller, as in a hash-only design. In every trial the adversary saw the victim's transaction and had its own transactions executed first. The adversary obtained all 200 roots from the naive registry. Against OutShine, all 200 replays reverted with \textsc{UnknownCommitment}, all 200 attempts with a fresh commitment and the copied signatures reverted with \textsc{InsufficientSignatures}, and all 200 victims received their tokens.
+
+Fig.~\ref{fig:committee} evaluates Proposition~\ref{prop:committee} for a pool of $N=100$ candidates. With a two-thirds threshold, larger committees reduce both risks: at $\beta=0.2$, $p_{\mathrm{forge}}$ falls from 0.0033 for $(m,t)=(7,5)$ to $3.2\times10^{-6}$ for $(16,11)$ and to zero for $(31,21)$, because the pool then holds fewer corrupt candidates than $t$, while $p_{\mathrm{censor}}$ falls from 0.141 to 0.064 and 0.012. The threshold sets the balance between the two risks: $(16,9)$ yields $4.4\times10^{-4}$ and 0.0032 at $\beta=0.2$, and the majority committee $(7,4)$ makes them equal (0.028). For a registry whose main risk is false acceptance, a two-thirds threshold over 16 or more verifiers keeps forgery negligible up to $\beta=0.3$ ($5.6\times10^{-4}$ for $(16,11)$), at the cost of a censorship risk of one third at that corruption level, which disputes and governance must then address.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_committee}
+\caption{Probability that corrupt verifiers (a) can forge an attestation and (b) can block every quorum, for committees of $m$ members sampled from a pool of 100 candidates containing a fraction $\beta$ of corrupt ones (log scale; exact zeros, which occur when the pool contains fewer than $t$ corrupt candidates, are not drawn).}
+\label{fig:committee}
+\end{figure}
+
+\subsection{RQ4: On-Chain Costs}
+Table~\ref{tab:gas} reports gas measured on the EVM for a committee of seven verifiers. A registration with a 5-of-7 quorum costs 355,256 gas (45,771 for the commitment and 309,485 for the reveal), and every additional signature adds about 8,000 gas for \textsf{ecrecover} and calldata (Fig.~\ref{fig:gas}a). A creator's second registration is 17,117 gas cheaper because the ERC-721 balance slot is already non-zero, and a derivative costs 22,132 gas more because the parent is read and stored. Disputes cost 75,752 gas to open and 87,576--102,394 gas to resolve. Verifying a file inside a transaction costs 29,429 gas plus about 1,428 gas per tree level, or 57,983 gas for a project of one million files (Fig.~\ref{fig:gas}b); as a read-only call it is free. The naive hash registry needs 45,745 gas per registration, so the protections of OutShine multiply the on-chain cost by about 7.8.
+
+\begin{table}[!t]
+\caption{Gas Costs Measured on the EVM (Committee of Seven Verifiers; Registration Uses a 5-of-7 Quorum)}
+\label{tab:gas}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Operation} & \textbf{Gas}\\
+\midrule
+Deploy registry & 3,190,317\\
+\code{commit} & 45,771\\
+\code{reveal} + mint, $t=1$ / 5 / 7 & 277,367 / 309,485 / 325,550\\
+\code{reveal}, returning creator ($t=5$) & 292,368\\
+\code{reveal}, derivative work ($t=5$) & 331,617\\
+Total, \code{commit} + \code{reveal} ($t=5$) & 355,256\\
+\code{challenge} & 75,752\\
+\code{resolve}: dismissed / upheld ($t=5$) & 102,394 / 87,576\\
+\code{rebind} ($t=5$) & 125,465\\
+\code{verifyFile} (tx), depth 0 / 10 / 20 & 29,429 / 43,721 / 57,983\\
+Naive registry: deploy / register & 136,593 / 45,745\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_gas}
+\caption{Gas cost of (a) the reveal transaction as a function of the committee threshold $t$ and (b) on-chain file verification as a function of the Merkle tree depth.}
+\label{fig:gas}
+\end{figure}
+
+Fees are gas multiplied by the gas price and the price of the native token, both of which fluctuate. Table~\ref{tab:fees} converts the registration gas into illustrative fees. On Ethereum mainnet a registration costs between US\$0.53 and US\$10.66 for gas prices of 0.5--10\,gwei at US\$3,000 per ether, which is acceptable for an occasional credential but not for a student registering every assignment. On Polygon PoS, the network chosen in the white paper, the fee is below three cents even at 300\,gwei, and the execution fee on an optimistic rollup is a few cents, to which the rollup's data-availability fee must be added~\cite{eip4844}.
+
+\begin{table}[!t]
+\caption{Illustrative Fee of One Registration (355,256 Gas) in US Dollars; Token Prices are Assumptions, and Rollup Figures Exclude Data-Availability Fees}
+\label{tab:fees}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Network} & \textbf{Token price} & \multicolumn{3}{c}{\textbf{Gas price (gwei) and fee (US\$)}}\\
+\midrule
+Ethereum L1 & \$3,000/ETH & 0.5: 0.53 & 2: 2.13 & 10: 10.66\\
+Polygon PoS & \$0.25/POL & 30: 0.003 & 100: 0.009 & 300: 0.027\\
+Optimistic L2 & \$3,000/ETH & 0.005: 0.005 & 0.02: 0.021 & 0.1: 0.107\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ5: Validator Network}
+\emph{Dissemination.} Fig.~\ref{fig:gossip} shows how long a message from one validator takes to reach all others. For a 1\,KB message, direct broadcast and a gossip mesh with $D=8$ perform similarly up to 256 nodes (152 and 144\,ms), and the mesh is faster at 1,024 nodes (172 against 223\,ms). For a 256\,KB block the picture changes completely: the sender's uplink must serialize every copy, so direct broadcast needs 5.4\,s for 256 nodes and 21.5\,s for 1,024 nodes, whereas the mesh needs 0.48\,s and 0.59\,s. Each node receives $D-2$ redundant copies on average, so the latency gain is paid for with bandwidth.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_gossip}
+\caption{Time until a message from one validator has reached all validators in the global scenario, for direct broadcast and gossip meshes of degree $D$ (median of 20 runs, log scales): (a) 1\,KB vote-sized message, (b) 256\,KB block.}
+\label{fig:gossip}
+\end{figure}
+
+\emph{Finality.} Fig.~\ref{fig:pbft} shows the latency until a 500-transaction block is final. With direct dissemination the latency grows almost linearly with the number of validators because of the leader's uplink: from 114\,ms with 4 validators to 945\,ms with 100 in the regional scenario, and from 142\,ms to 1,098\,ms in the global one. Gossip dissemination adds a few hops for small networks but removes the bottleneck, so the latency grows only to 347\,ms (regional) and 513\,ms (global) with 100 validators; the two curves cross at about 25--30 validators. A 31-validator consortium spread over six regions finalizes a block in 477\,ms with direct dissemination and in 447\,ms with gossip. The price of gossip is traffic: with 100 validators one block generates 115.5\,MB of transmissions instead of 19.0\,MB. Without pipelining, the resulting throughput with 100 validators is 1,442 transactions per second regionally and 975 globally, far above the registration load of any university consortium.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_pbft}
+\caption{Median latency until a 500-transaction block is final in simulated PBFT for (a) validators in three Asian regions and (b) validators in six regions worldwide, with direct and gossip ($D=8$) dissemination of the block (ten runs per point).}
+\label{fig:pbft}
+\end{figure}
+
+\emph{Faults and bandwidth.} Fig.~\ref{fig:faults} shows the effect of crashed backup validators in the global scenario. Latency rises gradually as the quorum must include more distant validators, from 339\,ms to 568\,ms with five of 16 validators crashed and from 485\,ms to 738\,ms with ten of 31 crashed; one more crash than $f$ halts progress, as the bound $n\geq3f+1$ predicts. A crashed leader is replaced through a view change, which adds the view-change timeout to the latency: with timeouts of 0.5, 1 and 2\,s, blocks became final after 0.91, 1.41 and 2.41\,s with 16 validators and after 1.09, 1.59 and 2.59\,s with 31. Bandwidth matters for large blocks: with 2,000-transaction blocks and 64 validators, the median latency was 4.67\,s at 50\,Mb/s, 2.49\,s at 100\,Mb/s and 0.49\,s at 1\,Gb/s.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig_faults}
+\caption{Median latency until a block is final with crashed backup validators (global scenario, direct dissemination, ten runs per point). Beyond $f$ crashes no quorum forms and no block is finalized.}
+\label{fig:faults}
+\end{figure}
+
+\subsection{RQ6: End-to-End Pipeline}
+Finally, we ran the complete pipeline on multi-file software projects. Every submission was committed as a Merkle tree, fingerprinted, compared with all registered files through the inverted index, given a project-level verdict by Algorithm~\ref{alg:verdict} with $\tau_{\mathrm{file}}=0.1685$ (the code threshold of Table~\ref{tab:code} for $\ovl_{32}$), $\tau_{\mathrm{der}}=0.10$ and $\tau_{\mathrm{dup}}=0.90$, attested by a 5-of-7 committee, registered through \code{commit} and \code{reveal} on the EVM, and added to the index. The genesis registry consists of 25 packages of the standard library. The attacks derive whole projects from registered packages: copies in which every file was re-laid out (T1b), renamed (T2a) or heavily edited (T3d); projects that hide 40\% of a registered package's files inside an unregistered host package; and forks in which 30\% of the files were heavily edited and two new files were added, with or without declaring the parent. Forty third-party packages serve as independent projects.
+
+Table~\ref{tab:pipeline} shows that all 25 genesis packages were registered, and all 40 copies and undeclared forks were rejected as duplicates, while all eight declared forks were accepted as derivatives with their parents linked on-chain. Six of the eight partial copies were rejected; the other two contributed only 3.7\% and 4.1\% of the tokens of their large host packages, below $\tau_{\mathrm{der}}$. Five of the 40 independent packages were flagged. Two of these flags were correct in substance: \code{sklearn}'s vendored copy of the \code{array\_api\_compat} NumPy wrapper is identical to the copy inside SciPy that had been registered earlier (coverage 1.0), and one py-evm fork package duplicates code of another fork package (coverage 0.70). The other three had coverage of only 0.12--0.13, just above $\tau_{\mathrm{der}}$, caused by deprecation shims and short shared fragments. A median project of seven files was fingerprinted in 17.4\,ms and looked up in 2.0\,ms, the five attestation signatures took 13.6\,ms, and the 70 registrations cost on average 45,770 gas for the commitment and 296,868 gas for the reveal. Every registered file verified on-chain, and every tampered file was rejected.
+
+\begin{table}[!t]
+\caption{End-to-End Pipeline Verdicts on Multi-File Python Projects}
+\label{tab:pipeline}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrll@{}}
+\toprule
+\textbf{Submission} & $\boldsymbol{n}$ & \textbf{Expected} & \textbf{Verdicts}\\
+\midrule
+Genesis (standard library) & 25 & Original & 25 Original\\
+Copy, re-layout (T1b) & 8 & Duplicate & 8 Duplicate\\
+Copy, renaming (T2a) & 8 & Duplicate & 8 Duplicate\\
+Copy, heavy edits (T3d) & 8 & Duplicate & 8 Duplicate\\
+Fork, parent declared & 8 & Derivative & 8 Derivative\\
+Fork, parent not declared & 8 & Duplicate & 8 Duplicate\\
+40\% of a package in a host & 8 & Duplicate & 6 Duplicate, 2 Original\\
+Independent package & 40 & Original & 35 Original, 5 Duplicate\\
+\midrule
+Total & 113 & & 106 as expected (93.8\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A pilot run exposed a more fundamental issue. Its genesis set inadvertently included a second installation directory that contained other copies of popular open-source libraries. Of these 247 genesis packages, 74 were flagged, and so were 10 of the 40 independent packages, almost all because the same library code had already been registered under another path, with coverage up to 1.0. The verdicts were right about the reuse, but a registry that accepts whichever copy arrives first attributes widely shared open-source code to whoever registers it first. Section~\ref{sec:discussion} returns to this observation. The pilot's log is part of the released results.
+
+
+%======================================================================
+\section{Discussion}
+\label{sec:discussion}
+%======================================================================
+\subsection{Is a Blockchain Needed?}
+Wüst and Gervais~\cite{wust2018need} argue that a blockchain is warranted when several mutually distrusting parties write shared state and no trusted third party is available or acceptable. Both conditions hold for a cross-institutional portfolio registry: creators and verifiers from many universities, competitions and employers write to it, and no single operator is accepted by all of them as the arbiter of originality. A transparency log in the style of Certificate Transparency~\cite{rfc9162,crosby2009efficient}, run by one operator and audited by others, would provide tamper evidence more cheaply, but it would not enforce the acceptance rule: whoever controls the log decides which registrations enter it. The contract makes that rule public and mechanical, since an entry exists only with a quorum of attributable signatures, a valid commitment and a passed duplicate check, and it makes disputes and their outcomes auditable. The similarity analysis itself does not need a blockchain and runs off-chain. A consortium that does not need public verifiability could run the same contract on a permissioned ledger and anchor it periodically on a public chain (Section~\ref{sec:network}).
+
+\subsection{What a Registration Proves}
+An OutShine registration is evidence, not a legal title. Under the Berne Convention, copyright protection is not subject to formalities~\cite{berne1886}, and this is also the position in Bangladesh, where the Copyright Act~2023 applies~\cite{bdcopyright2023}. A registration shows that a specific set of files existed no later than the commitment block, that a named committee found no substantially similar registered work under a stated procedure and threshold, and that a specific account holds the credential. These facts are useful to a recruiter or a hackathon judge, and they can support a legal claim, but they do not decide one~\cite{savelyev2018copyright,finck2019copyright,bodo2018blockchain}.
+
+\subsection{Limitations}
+\emph{First to register is not first to create.} If a work is copied before its author registers it, the copy is registered as original and the author's later submission is flagged as a duplicate. Our pilot run shows that this is not hypothetical: with two installations of popular libraries in the genesis set, the copy that happened to be registered first claimed the code. Commitments with block timestamps, staked disputes and the release of revoked roots, which we added after observing this behavior, give the true author a remedy but require evidence and committee effort. A deployment should also seed the index with large public corpora such as Software Heritage~\cite{dicosmo2017software}, so that well-known public code cannot be claimed by anyone, and should exclude declared third-party dependencies from coverage.
+
+\emph{Template-based and functional works.} Designs derived from the same template and code whose form is dictated by an API can be legitimately similar. Fig.~\ref{fig:collisions} shows independent designs at distance zero, and three of the five independent packages flagged in the pipeline shared only boilerplate. Matches near the thresholds should therefore lead to human review, with the matching works shown as evidence, rather than to automatic rejection, and thresholds should be calibrated per content type.
+
+\emph{Robustness.} Geometric image attacks, semantic paraphrase, cross-language translation of code and Type-4 clones defeat lexical and perceptual fingerprints, and adversaries who know the fingerprint can search for evasive edits~\cite{struppek2022learning,prokos2023squint}. Partial copies hidden in large projects are diluted by the coverage normalization (two misses in Table~\ref{tab:pipeline}); a two-sided rule that also measures which fraction of the \emph{registered} project reappears would catch them.
+
+\emph{Trust in the committee.} The committee is trusted for liveness and, below the threshold, for safety. It also runs the oracle off-chain, so a lazy or biased verifier can sign without checking. Attributable signatures, published sketches and disputes make such behavior detectable after the fact but do not prevent it, and the prototype contract has no timeout for unresolved disputes.
+
+\emph{Evaluation scope.} Our attacks are synthetic, although they follow established taxonomies~\cite{roy2009comparison,potthast2010evaluation,douze2021isc}; the code experiments use Python only; the designs are generated; and the network results come from a simulator with assumed round-trip times rather than from a deployment. We have not yet run a user study. Fees depend on volatile gas and token prices.
+
+\subsection{Ethical and Legal Considerations}
+A false accusation of plagiarism can harm a student. OutShine therefore reports a calibrated false-positive rate, attaches the matching registered works to every rejection, accepts declared derivatives and offers an appeal through disputes. Its output should be one input to a human decision, never the sole basis of an academic-misconduct finding~\cite{foltynek2019academic}. Only digests and a pseudonymous address are written on-chain, personal data stays in removable off-chain records~\cite{finck2018blockchains,gdpr2016}, and creators decide whether their files and sketches are published at all.
+
+%======================================================================
+\section{Future Work}
+\label{sec:future}
+%======================================================================
+The results point to the following directions, which we intend to pursue and which other researchers can build on with the released implementation.
+\begin{enumerate}
+\item \emph{Semantic similarity.} Self-supervised copy-detection descriptors~\cite{pizzi2022self} for images, learned code representations~\cite{feng2020codebert,guo2021graphcodebert} for Type-4 and cross-language clones, and sentence embeddings~\cite{reimers2019sentence} for paraphrase, indexed with approximate nearest-neighbor search~\cite{johnson2021billion,malkov2020efficient} and fused with the lexical evidence under the same calibration protocol.
+\item \emph{Verifiable and private verification.} Zero-knowledge proofs~\cite{groth2016size} that a sketch was computed from the committed files and that its similarity to every registered sketch is below the threshold would let creators keep their work private and remove the need to trust verifiers' computation; trusted execution environments~\cite{zhang2016towncrier} are a nearer-term alternative.
+\item \emph{Efficient and fair committees.} Threshold Schnorr signatures (FROST)~\cite{komlo2021frost,rfc9591} or aggregated BLS signatures~\cite{boneh2004short}, verifiable with the BLS12-381 precompiles of EIP-2537~\cite{eip2537}, would make the quorum check constant in $t$; per-registration committee sampling with verifiable random functions~\cite{micali1999vrf,gilad2017algorand} would realize the model of Proposition~\ref{prop:committee}; and sharded committees~\cite{luu2016secure,kokoris2018omniledger} would scale verification.
+\item \emph{Interoperable credentials.} Issuing registrations as W3C Verifiable Credentials~\cite{w3c2025vc} bound to decentralized identifiers~\cite{w3c2022did}, grouping a portfolio under an ERC-6551 token-bound account~\cite{erc6551}, linking Software Heritage identifiers~\cite{swhid2025}, C2PA manifests~\cite{c2pa2025} and Sigstore or in-toto attestations~\cite{newman2022sigstore,torresarias2019intoto}, and sponsoring fees for students through account abstraction~\cite{erc4337}.
+\item \emph{Deployment and assurance.} A rollup deployment with blob-based data availability~\cite{eip4844} and EIP-1559 fee estimation~\cite{eip1559}; static analysis~\cite{feist2019slither}, formal verification and an external audit of the contract; a dispute timeout; and a migration path to post-quantum signatures (ML-DSA and SLH-DSA~\cite{fips204,fips205}) and, if needed, to SHA-3~\cite{fips202}.
+\item \emph{Field study.} A pilot with student projects at IUBAT, with human review of all flagged cases, to measure real plagiarism patterns, reviewer workload, the false-positive rate on real submissions and the deterrent effect of registration.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%======================================================================
+Hash-only registries, including the design of our earlier OutShine white paper, certify exact bytes, so any trivial edit turns a stolen project into an apparently new original, and the registration itself can be front-run. This article turned the concept into a complete, evaluated system. A project is committed as an RFC~9162 Merkle tree, screened by a similarity-aware oracle with calibrated thresholds, registered through a salted commit--reveal protocol that only a threshold of identifiable verifiers can authorize, and represented by a soulbound token that can be disputed, revoked and recovered. On code, the oracle detected 97\%--100\% of reformatted, renamed and edited copies at a measured false-positive rate of 0.2\%, where exact hashing detected only verbatim copies. On documents it detected all reformatted, lightly paraphrased, shuffled and edited copies at a false-positive rate of 1.2\%, and on photographs it detected at least 99.6\% of the copies for 14 of 16 attacks at 1.6\%. The protocol defeated every front-running attempt, a registration costs about 355,000 gas, and a simulated 31-validator consortium on three continents finalizes blocks in under half a second. The evaluation also showed where the approach stops: template-based designs, geometric and semantic transformations, and works stolen before their authors registered them. These limits define the agenda for the next stage of this work.
+
+\section*{Acknowledgment}
+The authors thank the organizers of the Blockchain Olympiad, for which the original OutShine white paper was prepared. In accordance with IEEE policy on the use of artificial intelligence (AI)-generated content, the authors disclose that the AI system Claude (Anthropic) was used extensively in this work: to write and test the software and experiment scripts described in Sections~\ref{sec:impl} and~\ref{sec:eval}; to run the experiments and produce all figures and tables from the resulting data files; to search the literature reviewed in Section~\ref{sec:related} and check the cited references; and to draft and edit the text of all sections, starting from the authors' white paper. All code was checked with the automated test suite, every reported number is generated by the released scripts, and the authors have reviewed the entire article and take full responsibility for its content.
+
+\section*{Data and Code Availability}
+The source code of the Python library and the Solidity contract, the test suite, the experiment and figure scripts, and the raw results in JSON format are provided as supplementary material and will be released in a public repository upon publication. All datasets are publicly available: the CPython standard library and the third-party packages from the Python Package Index, Reuters-21578 through NLTK, and the TF Flowers photographs under a CC-BY license; the synthetic designs are generated by the released scripts.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+% TODO(authors): complete the biographies (degrees, years, research interests) and add 1 in x 1.25 in photographs,
+% e.g. \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{photo_muzahid.jpg}}]{Labib Ibn Muzahid}
+\begin{IEEEbiography}{Labib Ibn Muzahid}
+is with the Department of Computer Science and Engineering, International University of Business Agriculture and Technology (IUBAT), Dhaka, Bangladesh. As a member of Team NFT Hunters, the author co-proposed the OutShine concept in a white paper for the Blockchain Olympiad.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}{Sami Ibn Shafi}
+is with the Department of Computer Science and Engineering, International University of Business Agriculture and Technology (IUBAT), Dhaka, Bangladesh. As a member of Team NFT Hunters, the author co-proposed the OutShine concept in a white paper for the Blockchain Olympiad.
+\end{IEEEbiography}
+
+\EOD
+
+\end{document}

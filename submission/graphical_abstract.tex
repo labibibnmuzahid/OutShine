@@ -1,0 +1,70 @@
+% Graphical abstract for the OutShine manuscript. Build: pdflatex graphical_abstract.tex
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\definecolor{osblue}{HTML}{257DE0}
+\definecolor{osblueL}{HTML}{E3EFFC}
+\definecolor{osorange}{HTML}{F47230}
+\definecolor{osgreen}{HTML}{00B894}
+\definecolor{osgrey}{HTML}{666666}
+\definecolor{osgreyL}{HTML}{F2F2F2}
+\definecolor{osink}{HTML}{222222}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize, text=osink,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  stepbox/.style={draw=osblue, fill=osblueL, rounded corners=3pt, text width=3.55cm, align=left,
+               inner sep=4pt, minimum height=1.6cm, line width=0.7pt},
+  num/.style={circle, fill=osorange, text=white, font=\sffamily\scriptsize\bfseries, inner sep=0pt,
+              minimum size=12pt},
+  arr/.style={-{Stealth[length=5pt]}, line width=1pt, draw=osgrey},
+  head/.style={font=\sffamily\bfseries\small, anchor=west},
+  res/.style={text width=4.55cm, align=left, anchor=north west},
+]
+% ---------------------------------------------------------------- title
+\node[anchor=west, font=\sffamily\bfseries\normalsize, text=osblue] at (-0.1,4.55)
+  {OutShine: similarity-aware blockchain registration of technology project portfolios};
+
+% ---------------------------------------------------------------- problem panel
+\node[head, text=osorange] at (0,3.85) {Problem};
+\node[text width=3.45cm, align=left, anchor=north west] (prob) at (0,3.6) {
+  Code, designs and reports are copied, lightly edited and presented as one's own work.\\[5pt]
+  \textbf{Hash-only registries}\\[2pt]
+  \textcolor{osorange}{$\times$} accept an edited copy, because its hash is new\\[2pt]
+  \textcolor{osorange}{$\times$} prove only that some account registered a file first\\[2pt]
+  \textcolor{osorange}{$\times$} let anyone who sees a pending registration front-run it
+};
+
+% ---------------------------------------------------------------- method panel
+\node[head, text=osblue] at (4.05,3.85) {OutShine};
+\node[stepbox, anchor=north west] (s1) at (4.05,3.6) {\textbf{Commit}\\[1pt] SHA-256 Merkle root $R$ over all files, hidden in a salted commitment bound to the creator's address};
+\node[stepbox, anchor=north west] (s2) at (8.45,3.6) {\textbf{Verify}\\[1pt] oracle matches the project's code fingerprints, word shingles and RPF-256 image hashes; calibrated thresholds};
+\node[stepbox, anchor=north west] (s3) at (8.45,1.55) {\textbf{Attest}\\[1pt] a $t$-of-$m$ committee signs an EIP-712 verdict bound to the creator's address};
+\node[stepbox, anchor=north west] (s4) at (4.05,1.55) {\textbf{Reveal and mint}\\[1pt] the contract checks the quorum and mints a soulbound ERC-5192 token; disputes and key recovery};
+\foreach \s/\n in {s1/1,s2/2,s3/3,s4/4} {\node[num] at (\s.north west) {\n};}
+\draw[arr] (s1.east) -- (s2.west);
+\draw[arr] (s2.south) -- (s3.north);
+\draw[arr] (s3.west) -- (s4.east);
+\node[draw=osgrey, fill=osgreyL, rounded corners=2pt, anchor=north west, text width=8.0cm, align=center,
+      inner sep=3pt] (ledger) at (4.05,-0.3)
+  {Ethereum-compatible ledger (consortium PBFT or public L1/L2); metadata on IPFS};
+
+% ---------------------------------------------------------------- results panel
+\node[head, text=osgreen!80!black] at (12.85,3.85) {Measured results};
+\node[res] (r) at (12.85,3.6) {
+  \textbf{Code:} 97--100\% of edited whole-file copies flagged at 0.2\% false positives; exact hashing caught only verbatim copies\\[4pt]
+  \textbf{Documents:} all reformatted, lightly paraphrased, shuffled and edited copies at 1.2\% false positives\\[4pt]
+  \textbf{Images:} $\geq$99.6\% of copies for 14 of 16 attacks at 1.6\% false positives\\[4pt]
+  \textbf{Front-running:} 0 of 200 registrations stolen (hash-only baseline: 200 of 200)\\[4pt]
+  \textbf{Cost:} 355k gas per registration; simulated 31-validator BFT network commits in $<$0.5\,s\\[4pt]
+  \textcolor{osgrey}{\textbf{Limits:} template-based designs; works stolen before their author registers}
+};
+
+% ---------------------------------------------------------------- separators
+\draw[osgrey!50, line width=0.6pt] (3.75,4.05) -- (3.75,-0.95);
+\draw[osgrey!50, line width=0.6pt] (12.6,4.05) -- (12.6,-0.95);
+\end{tikzpicture}
+\end{document}
