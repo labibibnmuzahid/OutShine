@@ -49,15 +49,15 @@
 \title{OutShine: A Similarity-Aware Blockchain Framework for Verifiable Originality and Ownership of Technology Project Portfolios}
 
 \author{\uppercase{Labib Ibn Muzahid}\authorrefmark{1} and \uppercase{Abdullah Al Junayed}\authorrefmark{2}}
-\address[1]{Rhodes College, 2000 North Parkway, Memphis, TN 38112 USA (e-mail: labibibnmuzahid@gmail.com)}
-\address[2]{Department of Mechanical Engineering, International University of Business Agriculture and Technology (IUBAT), 4 Embankment Drive Road, Sector-10, Uttara Model Town, Dhaka 1230, Bangladesh}
+\address[1]{Rhodes College, 2000 North Parkway, Memphis, TN 38112 USA (e-mail: muzli-29@rhodes.edu)}
+\address[2]{Department of Mechanical Engineering, International University of Business Agriculture and Technology (IUBAT), 4 Embankment Drive Road, Sector-10, Uttara Model Town, Dhaka 1230, Bangladesh (e-mail: mahin.junayed@iubat.education)}
 \tfootnote{This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.}
 
 \markboth
 {Muzahid and Junayed: OutShine: A Similarity-Aware Blockchain Framework for Project Originality}
 {Muzahid and Junayed: OutShine: A Similarity-Aware Blockchain Framework for Project Originality}
 
-\corresp{Corresponding author: Labib Ibn Muzahid (e-mail: labibibnmuzahid@gmail.com).}
+\corresp{Corresponding author: Labib Ibn Muzahid (e-mail: muzli-29@rhodes.edu).}
 
 \begin{abstract}
 Students and early-career engineers increasingly compete through public project portfolios, yet little prevents someone from copying another person's repository, design or report, making superficial changes and presenting the result as original work. Registries that store only a file's cryptographic hash, as earlier blockchain timestamping and copyright systems do, recognize only byte-identical copies. This article presents OutShine, a framework that couples a similarity-aware verification oracle with threshold committee attestations and a non-transferable ownership token on an Ethereum-compatible ledger. A project is committed as a SHA-256 Merkle tree over its files and described by modality-specific sketches: winnowed fingerprints of normalized source code, word shingles for documents and a crop- and mirror-robust perceptual fingerprint for images. Creators register through a salted commit--reveal protocol, and the registry contract accepts a work only with a quorum of committee signatures over its originality verdict. We implemented the system in Python and Solidity, with 56 automated tests, and evaluated it on 3,400 source-code, 3,189 document and 7,600 image queries, calibrating decision thresholds on held-out independent works. At a measured false-positive rate of 0.2\%, the code detector flagged 97\%--100\% of reformatted, renamed and edited copies, whereas exact hashing flagged only verbatim copies. A front-running adversary captured all 200 registrations on a hash-only baseline and none on OutShine. Registration costs about 355,000 gas, and a simulated 31-validator Byzantine fault-tolerant network spanning six regions finalized blocks with a median latency below 0.5 seconds. We also report limitations, notably template-based designs and works stolen before their author registers them.
