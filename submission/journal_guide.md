@@ -24,7 +24,7 @@ The white paper does not name a target journal. IEEE Access was chosen because t
 2. **Check the affiliations and names.** The manuscript lists Labib Ibn Muzahid at Rhodes College, Memphis, TN, USA, without a department, and Abdullah Al Junayed at the Department of Mechanical Engineering, IUBAT. Add a department for Rhodes College if one applies. The running head and reference [21] use "Muzahid" and "Junayed" as surnames; change them if a surname is longer, for example "Al Junayed".
 3. **Complete the biographies and photos.** The two biographies at the end are short placeholders without photos. IEEE Access articles normally end with a biography and a photo of every author. Each biography should give degrees, the current program and research interests.
 4. **Add ORCID iDs** for both authors in the submission system.
-5. **Create a public code repository** (GitHub or Zenodo). Put its URL in the "Data and Code Availability" section, and archive a release with a DOI if you can.
+5. **Code repository: done.** The code is public at https://github.com/labibibnmuzahid/OutShine, and the article's "Data and Code Availability" section and the cover letter link to it. Still to do: add a license (see the README), and archive a release on Zenodo to get a DOI if you can.
 6. **Upload:**
    - the manuscript PDF;
    - the LaTeX source (`outshine_ieee_access.tex`, `refs.bib`, class files, `figures/`);

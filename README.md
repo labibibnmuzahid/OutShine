@@ -130,4 +130,4 @@ The AI system Claude (Anthropic) was used to write and test the software, run th
 
 ## 7. License and availability
 
-No license has been chosen yet. Before a public release, add a `LICENSE` file, for example MIT or Apache-2.0 for the code and CC BY 4.0 for the results and figures. The article states that the code will be released in a public repository upon publication. Create that repository, then put its URL in the "Data and Code Availability" section.
+This repository is public at https://github.com/labibibnmuzahid/OutShine, and the article's "Data and Code Availability" section links to it. No license has been chosen yet, so by default others may view the code but have no permission to reuse, modify or share it. Add a `LICENSE` file, for example MIT or Apache-2.0 for the code and CC BY 4.0 for the results and figures.

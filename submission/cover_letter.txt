@@ -18,7 +18,7 @@ Declarations
 - Originality. The manuscript has not been published and is not under consideration by any other journal or conference.
 - Use of artificial intelligence. As disclosed in the Acknowledgment, the AI system Claude (Anthropic) was used to write and test the software, run the experiments, produce the figures and tables, search and check the literature, and draft and edit the text. We have reviewed the entire manuscript and take full responsibility for its content.
 - Funding and competing interests. This research received no specific funding, and the authors declare no competing interests.
-- Data and code. The source code, tests, experiment scripts and raw results are provided as supplementary material and will be released in a public repository upon publication. All datasets used are publicly available.
+- Data and code. The source code, tests, experiment scripts and raw results are available at https://github.com/labibibnmuzahid/OutShine and as supplementary material. All datasets used are publicly available.
 
 Correspondence about the manuscript should be addressed to the corresponding author, Labib Ibn Muzahid, at labibibnmuzahid@gmail.com.
 
