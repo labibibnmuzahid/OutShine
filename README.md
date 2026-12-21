@@ -17,6 +17,8 @@ Authors:
 ```
 OutShine_Research/
 ├── README.md                     this file
+├── LICENSE                       MIT license (code)
+├── LICENSE-CC-BY-4.0             CC BY 4.0 license (results and figures)
 ├── paper/
 │   ├── outshine_ieee_access.pdf  compiled manuscript (22 pages)
 │   ├── outshine_ieee_access.tex  single-file LaTeX source (generated from parts/ by assemble.py)
@@ -130,4 +132,15 @@ The AI system Claude (Anthropic) was used to write and test the software, run th
 
 ## 7. License and availability
 
-This repository is public at https://github.com/labibibnmuzahid/OutShine, and the article's "Data and Code Availability" section links to it. No license has been chosen yet, so by default others may view the code but have no permission to reuse, modify or share it. Add a `LICENSE` file, for example MIT or Apache-2.0 for the code and CC BY 4.0 for the results and figures.
+This repository is public at https://github.com/labibibnmuzahid/OutShine, and the article's "Data and Code Availability" section links to it. Different parts carry different terms:
+
+| Part | Terms |
+|---|---|
+| Source code and its documentation: `code/`, `paper/assemble.py` and this README | MIT License ([`LICENSE`](LICENSE)) |
+| Results, figures and the graphical abstract: `results/`, `figures/`, `paper/figures/`, `submission/graphical_abstract.*` | Creative Commons Attribution 4.0 International, CC BY 4.0 ([`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0)) |
+| The manuscript and the other submission documents: the rest of `paper/` and `submission/` | Not licensed for reuse; all rights reserved by the authors |
+| IEEE Access template files: `paper/ieeeaccess.cls`, `paper/IEEEtran.cls`, `paper/logo.png`, `paper/notaglinelogo.png`, `paper/bullet.png` | IEEE's own terms; neither license applies |
+
+To credit results or figures under CC BY 4.0, cite: L. I. Muzahid and A. A. Junayed, "OutShine: A Similarity-Aware Blockchain Framework for Verifiable Originality and Ownership of Technology Project Portfolios," 2026, https://github.com/labibibnmuzahid/OutShine.
+
+The datasets listed in Section 3 are not part of this repository and keep their own terms.
