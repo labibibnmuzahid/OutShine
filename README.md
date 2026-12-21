@@ -41,7 +41,8 @@ OutShine_Research/
 │   └── requirements-lock.txt     the full environment used for the article (pip freeze)
 ├── results/                      raw JSON results and logs of every experiment
 ├── figures/                      all figures as PDF and PNG
-└── submission/                   cover letter, journal guide, highlights, graphical abstract
+└── submission/                   cover letter, journal guide, highlights, graphical abstract,
+                                  instruction.md (brief for publishing through Muse)
 ```
 
 The datasets are not included because of their size (about 320 MB). Section 3 explains how to download them.
