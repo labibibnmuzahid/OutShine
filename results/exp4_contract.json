@@ -6,260 +6,138 @@
     "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
     "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
     "cores": 4,
-    "timestamp": "2026-12-21 18:39:55"
+    "timestamp": "2026-12-21 22:18:08"
   },
   "gas": {
-    "deploy": 3190317,
     "committee_size": 7,
-    "commit": 45771.31428571429,
+    "threshold": 5,
+    "commit": 45750.555555555555,
     "reveal_by_threshold": {
-      "1": 277367.4,
-      "2": 285387.4,
-      "3": 293396.8,
-      "4": 301433.6,
-      "5": 309484.8,
-      "6": 317525,
-      "7": 325549.8
+      "1": {
+        "m": 1,
+        "gas": 286183
+      },
+      "2": {
+        "m": 2,
+        "gas": 294191
+      },
+      "3": {
+        "m": 4,
+        "gas": 302219
+      },
+      "4": {
+        "m": 5,
+        "gas": 310243
+      },
+      "5": {
+        "m": 7,
+        "gas": 318291
+      },
+      "6": {
+        "m": 8,
+        "gas": 326320
+      },
+      "7": {
+        "m": 10,
+        "gas": 334344
+      },
+      "11": {
+        "m": 16,
+        "gas": 366490
+      },
+      "21": {
+        "m": 31,
+        "gas": 446794
+      }
     },
-    "reveal_t5_returning_creator": 292368,
-    "reveal_t5_derivative": 331617,
+    "deploy": 3702948,
+    "reveal_returning_creator": 301215,
+    "reveal_derivative": 340464,
     "verify_file": [
       {
         "depth": 0,
         "leaves": 1,
         "proof_len": 0,
         "valid": true,
-        "tx_gas": 29429,
-        "estimate_gas": 37277,
-        "calldata_bytes": 260,
-        "calldata_gas": 1640,
-        "execution_gas": 6789
-      },
-      {
-        "depth": 1,
-        "leaves": 2,
-        "proof_len": 1,
-        "valid": true,
-        "tx_gas": 30882,
-        "estimate_gas": 37813,
-        "calldata_bytes": 292,
-        "calldata_gas": 2176,
-        "execution_gas": 7706
+        "tx_gas": 29726
       },
       {
         "depth": 2,
         "leaves": 4,
         "proof_len": 2,
         "valid": true,
-        "tx_gas": 32308,
-        "estimate_gas": 38324,
-        "calldata_bytes": 324,
-        "calldata_gas": 2688,
-        "execution_gas": 8620
-      },
-      {
-        "depth": 3,
-        "leaves": 8,
-        "proof_len": 3,
-        "valid": true,
-        "tx_gas": 33735,
-        "estimate_gas": 38836,
-        "calldata_bytes": 356,
-        "calldata_gas": 3200,
-        "execution_gas": 9535
+        "tx_gas": 32602
       },
       {
         "depth": 4,
         "leaves": 16,
         "proof_len": 4,
         "valid": true,
-        "tx_gas": 35161,
-        "estimate_gas": 39348,
-        "calldata_bytes": 388,
-        "calldata_gas": 3712,
-        "execution_gas": 10449
-      },
-      {
-        "depth": 5,
-        "leaves": 32,
-        "proof_len": 5,
-        "valid": true,
-        "tx_gas": 36588,
-        "estimate_gas": 39860,
-        "calldata_bytes": 420,
-        "calldata_gas": 4224,
-        "execution_gas": 11364
+        "tx_gas": 35455
       },
       {
         "depth": 6,
         "leaves": 64,
         "proof_len": 6,
         "valid": true,
-        "tx_gas": 38014,
-        "estimate_gas": 40371,
-        "calldata_bytes": 452,
-        "calldata_gas": 4736,
-        "execution_gas": 12278
-      },
-      {
-        "depth": 7,
-        "leaves": 128,
-        "proof_len": 7,
-        "valid": true,
-        "tx_gas": 39429,
-        "estimate_gas": 40871,
-        "calldata_bytes": 484,
-        "calldata_gas": 5236,
-        "execution_gas": 13193
+        "tx_gas": 38308
       },
       {
         "depth": 8,
         "leaves": 256,
         "proof_len": 8,
         "valid": true,
-        "tx_gas": 40867,
-        "estimate_gas": 41395,
-        "calldata_bytes": 516,
-        "calldata_gas": 5760,
-        "execution_gas": 14107
-      },
-      {
-        "depth": 9,
-        "leaves": 512,
-        "proof_len": 9,
-        "valid": true,
-        "tx_gas": 42282,
-        "estimate_gas": 56530,
-        "calldata_bytes": 548,
-        "calldata_gas": 6260,
-        "execution_gas": 15022
+        "tx_gas": 41161
       },
       {
         "depth": 10,
         "leaves": 1024,
         "proof_len": 10,
         "valid": true,
-        "tx_gas": 43721,
-        "estimate_gas": 57053,
-        "calldata_bytes": 580,
-        "calldata_gas": 6784,
-        "execution_gas": 15937
-      },
-      {
-        "depth": 11,
-        "leaves": 2048,
-        "proof_len": 11,
-        "valid": true,
-        "tx_gas": 45112,
-        "estimate_gas": 57529,
-        "calldata_bytes": 612,
-        "calldata_gas": 7260,
-        "execution_gas": 16852
+        "tx_gas": 44018
       },
       {
         "depth": 12,
         "leaves": 4096,
         "proof_len": 12,
         "valid": true,
-        "tx_gas": 46563,
-        "estimate_gas": 58064,
-        "calldata_bytes": 644,
-        "calldata_gas": 7796,
-        "execution_gas": 17767
-      },
-      {
-        "depth": 13,
-        "leaves": 8192,
-        "proof_len": 13,
-        "valid": true,
-        "tx_gas": 47978,
-        "estimate_gas": 58564,
-        "calldata_bytes": 676,
-        "calldata_gas": 8296,
-        "execution_gas": 18682
+        "tx_gas": 46860
       },
       {
         "depth": 14,
         "leaves": 16384,
         "proof_len": 14,
         "valid": true,
-        "tx_gas": 49429,
-        "estimate_gas": 59099,
-        "calldata_bytes": 708,
-        "calldata_gas": 8832,
-        "execution_gas": 19597
-      },
-      {
-        "depth": 15,
-        "leaves": 32768,
-        "proof_len": 15,
-        "valid": true,
-        "tx_gas": 50856,
-        "estimate_gas": 59611,
-        "calldata_bytes": 740,
-        "calldata_gas": 9344,
-        "execution_gas": 20512
+        "tx_gas": 49726
       },
       {
         "depth": 16,
         "leaves": 65536,
         "proof_len": 16,
         "valid": true,
-        "tx_gas": 52259,
-        "estimate_gas": 60099,
-        "calldata_bytes": 772,
-        "calldata_gas": 9832,
-        "execution_gas": 21427
-      },
-      {
-        "depth": 17,
-        "leaves": 131072,
-        "proof_len": 17,
-        "valid": true,
-        "tx_gas": 53722,
-        "estimate_gas": 60646,
-        "calldata_bytes": 804,
-        "calldata_gas": 10380,
-        "execution_gas": 22342
+        "tx_gas": 52556
       },
       {
         "depth": 18,
         "leaves": 262144,
         "proof_len": 18,
         "valid": true,
-        "tx_gas": 55129,
-        "estimate_gas": 61133,
-        "calldata_bytes": 836,
-        "calldata_gas": 10868,
-        "execution_gas": 23261
-      },
-      {
-        "depth": 19,
-        "leaves": 524288,
-        "proof_len": 19,
-        "valid": true,
-        "tx_gas": 56580,
-        "estimate_gas": 61669,
-        "calldata_bytes": 868,
-        "calldata_gas": 11404,
-        "execution_gas": 24176
+        "tx_gas": 55399
       },
       {
         "depth": 20,
         "leaves": 1048576,
         "proof_len": 20,
         "valid": true,
-        "tx_gas": 57983,
-        "estimate_gas": 62156,
-        "calldata_bytes": 900,
-        "calldata_gas": 11892,
-        "execution_gas": 25091
+        "tx_gas": 58301
       }
     ],
-    "challenge": 75752,
-    "resolve_dismissed_t5": 102394,
-    "resolve_upheld_t5": 87576,
-    "rebind_t5": 125465,
+    "challenge": 73664,
+    "resolve_dismissed": 117753,
+    "resolve_upheld": 108683,
+    "withdraw": 28563,
+    "expire_challenge": 73453,
+    "rebind": 130221,
     "naive_deploy": 136593,
     "naive_register": 45745
   },
@@ -821,73 +699,73 @@
     ]
   },
   "fees": {
-    "registration_gas_t5": 355256.1142857143,
+    "registration_gas_t5": 364041.55555555556,
     "rows": [
       {
         "network": "Ethereum L1",
         "gwei": 0.5,
         "token_usd": 3000.0,
-        "gas": 355256.1142857143,
-        "usd_per_registration": 0.5328841714285715
+        "gas": 364041.55555555556,
+        "usd_per_registration": 0.5460623333333333
       },
       {
         "network": "Ethereum L1",
         "gwei": 2.0,
         "token_usd": 3000.0,
-        "gas": 355256.1142857143,
-        "usd_per_registration": 2.131536685714286
+        "gas": 364041.55555555556,
+        "usd_per_registration": 2.1842493333333333
       },
       {
         "network": "Ethereum L1",
         "gwei": 10.0,
         "token_usd": 3000.0,
-        "gas": 355256.1142857143,
-        "usd_per_registration": 10.65768342857143
+        "gas": 364041.55555555556,
+        "usd_per_registration": 10.921246666666667
       },
       {
         "network": "Polygon PoS",
         "gwei": 30.0,
         "token_usd": 0.25,
-        "gas": 355256.1142857143,
-        "usd_per_registration": 0.0026644208571428574
+        "gas": 364041.55555555556,
+        "usd_per_registration": 0.0027303116666666668
       },
       {
         "network": "Polygon PoS",
         "gwei": 100.0,
         "token_usd": 0.25,
-        "gas": 355256.1142857143,
-        "usd_per_registration": 0.008881402857142857
+        "gas": 364041.55555555556,
+        "usd_per_registration": 0.00910103888888889
       },
       {
         "network": "Polygon PoS",
         "gwei": 300.0,
         "token_usd": 0.25,
-        "gas": 355256.1142857143,
-        "usd_per_registration": 0.026644208571428574
+        "gas": 364041.55555555556,
+        "usd_per_registration": 0.02730311666666667
       },
       {
         "network": "Optimistic L2 (execution only)",
         "gwei": 0.005,
         "token_usd": 3000.0,
-        "gas": 355256.1142857143,
-        "usd_per_registration": 0.005328841714285715
+        "gas": 364041.55555555556,
+        "usd_per_registration": 0.0054606233333333335
       },
       {
         "network": "Optimistic L2 (execution only)",
         "gwei": 0.02,
         "token_usd": 3000.0,
-        "gas": 355256.1142857143,
-        "usd_per_registration": 0.02131536685714286
+        "gas": 364041.55555555556,
+        "usd_per_registration": 0.021842493333333334
       },
       {
         "network": "Optimistic L2 (execution only)",
         "gwei": 0.1,
         "token_usd": 3000.0,
-        "gas": 355256.1142857143,
-        "usd_per_registration": 0.1065768342857143
+        "gas": 364041.55555555556,
+        "usd_per_registration": 0.10921246666666669
       }
     ],
     "note": "illustrative prices; cost = gas x gas price x token price"
   },
-  "runtime_s": 161.12560606002808
+  "runtime_s": 142.52521586418152
 }

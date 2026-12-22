@@ -1,0 +1,41 @@
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Removed or weakened} & \textbf{Scenario test that fails first} & \textbf{Property that fails}\\
+\midrule
+commitment is not consumed & attestation cannot be replayed after revocation & no hostile call succeeds\\
+creator is not bound to the commitment & register mints soulbound token & no hostile call succeeds\\
+contest window is not enforced & conwindow is enforced on chain & no hostile call succeeds, records and balance\\
+contest window is one block short & conwindow is enforced on chain & no hostile call succeeds, records and balance\\
+snapshot may lie in the future & snapshot must be past and fresh & no hostile call succeeds, records and balance\\
+attestations never expire & snapshot must be past and fresh & no hostile call succeeds\\
+a root can be registered twice & duplicate root rejected & no hostile call succeeds\\
+empty project accepted & derivative requires active parent & --\\
+missing verdict accepted & derivative requires active parent & --\\
+inactive parent accepted & derivative requires active parent & --\\
+oracle configuration is not signed & register mints soulbound token & no hostile call succeeds\\
+repeated signatures count & quorum rules & no hostile call succeeds\\
+outsiders' signatures count & quorum rules & no hostile call succeeds\\
+one signature too few suffices & quorum rules & no hostile call succeeds\\
+quorum rule is $t>m/2$ & quorum rule is enforced & quorum rule\\
+threshold change is not checked & quorum rule is enforced & quorum rule\\
+committee change is not checked & quorum rule is enforced & --\\
+any stake accepted & challenge and resolution & no hostile call succeeds, records and balance\\
+inactive tokens can be challenged & challenge and resolution & records and balance\\
+resolutions can be replayed & challenge and resolution & no hostile call succeeds\\
+resolution without a dispute & resolution needs an open dispute and fresh signatures & --\\
+old resolutions stay valid & resolution needs an open dispute and fresh signatures & --\\
+revoked root stays blocked & upheld dispute burns token and frees root & records and balance\\
+revoked token is not burned & upheld dispute burns token and frees root & records and balance\\
+successful challenger is not refunded & payments are withdrawn not pushed & records and balance\\
+dismissed stake is lost & challenge and resolution & records and balance\\
+disputes expire at once & unresolved dispute expires & no hostile call succeeds\\
+expired dispute is not refunded & unresolved dispute expires & --\\
+credits can be withdrawn twice & payments are withdrawn not pushed & no hostile call succeeds, records and balance\\
+old re-bindings stay valid & rebind after key loss & --\\
+re-binding can be replayed & rebind after key loss & no hostile call succeeds\\
+token is transferable & register mints soulbound token & no hostile call succeeds\\
+files of revoked projects verify & challenge and resolution & --\\
+path length is not hashed & file inclusion on chain matches python & --\\
+anyone governs & governance only & --\\
+\bottomrule
+\end{tabular}

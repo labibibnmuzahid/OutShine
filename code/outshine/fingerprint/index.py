@@ -22,10 +22,14 @@ import numpy as np
 
 
 class InvertedIndex:
-    def __init__(self, sets: list[np.ndarray], max_df: float | None = None):
+    def __init__(self, sets: list[np.ndarray], max_df: float | None = None, stop: np.ndarray | None = None):
+        """``stop`` replaces the document-frequency filter by the stop list of another index."""
         sets = [np.unique(np.asarray(s, dtype=np.uint64)) for s in sets]
         self.stop = np.empty(0, dtype=np.uint64)
-        if max_df is not None and sets:
+        if stop is not None:
+            self.stop = stop
+            sets = [s[~np.isin(s, stop)] for s in sets]
+        elif max_df is not None and sets:
             u, c = np.unique(np.concatenate(sets), return_counts=True)
             self.stop = u[c > max(1, int(max_df * len(sets)))]
             sets = [s[~np.isin(s, self.stop)] for s in sets]

@@ -1,0 +1,119 @@
+%======================================================================
+\section{Security Analysis}
+\label{sec:security}
+%======================================================================
+We first show that a registration is binding and can be used only once and only by its creator. We then prove the two central properties of the protocol, that conflicting works exclude each other and that an earlier commitment wins, and check them with a model checker. The last part concerns the oracle: its false-positive rate, its resistance to poisoning, and the audit of private projects.
+
+\subsection{Binding, Hiding and Single Use}
+\begin{proposition}[Binding and hiding]
+\label{prop:binding}
+Under A1, no efficient adversary finds two projects with the same root $R$, or a valid inclusion proof against $R$ for a file that is not in the project, except with negligible probability. If SHA-256 is modeled as a random oracle, an adversary that sees $c$ and makes $q$ oracle queries learns which of two candidate projects was committed with advantage at most $q/2^{256}$.
+\end{proposition}
+\noindent\emph{Proof sketch.} The leaf encoding is injective in path, size and digest, and the prefixes in \eqref{eq:mth} separate leaves from inner nodes. Two different leaf lists with the same root, or a forged proof, therefore yield two different inputs with the same SHA-256 value~\cite{merkle1988digital,rfc9162,crosby2009efficient}. Without querying the uniformly random 256-bit salt $\rho$, the adversary's view is independent of the committed project, and each query hits $\rho$ with probability $2^{-256}$. $\square$
+
+\begin{proposition}[Single use]
+\label{prop:single}
+Under A1, a set of committee signatures yields at most one token, and only for the account that is encoded in the commitment.
+\end{proposition}
+\noindent\emph{Proof sketch.} The signed message contains $c$ (line~\ref{l:digest} of Algorithm~\ref{alg:reveal}). The contract recomputes $c$ from the caller's address (line~\ref{l:commit}), so another account would need a second preimage of $c$. After the first use, $c$ is marked as consumed (line~\ref{l:consume}) and refused (line~\ref{l:consumed}); it cannot be committed again, because the contract accepts every value only once. The domain separator excludes other contracts and chains. $\square$
+
+An observer of a pending \texttt{reveal} therefore gains nothing from copying it. The first version of our contract signed the root instead and deleted the commitment after use. An attacker whose token had been revoked could commit to the same value again and replay the old signatures. We reproduce this attack in the test suite; the present contract rejects it.
+
+\subsection{Uniqueness and Priority}
+We say that two works \emph{conflict} if the oracle, run with the pinned configuration, finds that one reproduces the other without declaring it as a parent.
+
+\begin{proposition}[Conflicting works exclude each other]
+\label{prop:conflict}
+Assume A1--A3 and rules R1--R4. Then two conflicting works are never both registered, however long messages are delayed.
+\end{proposition}
+\noindent\emph{Proof.} Suppose that $X$ and $Y$ were both registered with quorums $Q_X$ and $Q_Y$. By \eqref{eq:quorum}, $|Q_X\cap Q_Y|\geq 2t-m>m/3>f$, so some honest verifier $V$ signed both~\cite{malkhi1998byzantine}. Let $V$ have signed $X$ first. When it evaluated $Y$, the attestation for $X$ was in one of three states. If $X$ was already registered, R2 compared $Y$ with it. If $X$ was not registered and its attestation was still usable, $V$ remembered $X$ by R4, and R2 compared $Y$ with it. If the attestation had expired without a registration, the contract would never accept it afterwards (line~\ref{l:window}), which contradicts the registration of $X$. In the first two cases $V$ did not sign $Y$, a contradiction. $\square$
+
+The condition $3t>2m$ is tight in the following sense: if $2t\leq m+f$, two quorums can overlap in corrupt members only, and two colluding creators can have conflicting works registered by showing each work to different honest verifiers. A simple majority is therefore not enough. Section~\ref{sec:eval} demonstrates this for four of seven signatures.
+
+\begin{proposition}[Earlier commitments win]
+\label{prop:priority}
+Assume A1--A4. Let an honest creator commit to $X$ in block $b_X$, and let $Y$ be a conflicting work that is committed later. Then $Y$ cannot obtain a quorum at any snapshot at which $X$ is pending or registered.
+\end{proposition}
+\noindent\emph{Proof.} The contract accepts $Y$ only with $t$ signatures on a snapshot $b_s\geq b_Y+\Delta\geq b_X+\Delta$ (line~\ref{l:window}). At least $t-f\geq1$ of them come from honest verifiers. By A4 each of these had received $X$ before block $b_s$. By R2, which compares $Y$ with earlier pending and with registered works, it did not sign. $\square$
+
+By R4 a creator has $\Delta+\Lambda$ blocks to complete a registration, including a review if one is needed, before the protection ends. Since a creator discloses $X$ only after the commitment, a copy that is made from a leak, from the ledger or from the registry always has a later commitment and is covered by the proposition. An attacker who wants to abuse the priority rule has to commit to someone else's work before its author does, which requires knowing the work beforehand; this is the prior-theft case of Section~\ref{sec:discussion}. The window $\Delta$ trades latency against the assumption on the network. On Ethereum, 300 blocks correspond to one hour, which is ample for the delivery of a message and short compared with the lifetime of a credential. The rule resembles order-fairness in consensus~\cite{kelkar2020order} and the concealed commitments used against front-running~\cite{breidenbach2018hydra}, but here the ordered objects conflict by content and not by a shared state variable.
+
+\begin{proposition}[Disputes terminate]
+\label{prop:dispute}
+Signatures on a resolution or a re-binding are accepted at most once. Every dispute can be closed by anybody after $W$ blocks, and no party can make its closing fail.
+\end{proposition}
+\noindent\emph{Proof sketch.} The signed messages contain a per-token round or nonce that the contract increments on use. The contract only credits payments, and the recipient withdraws them in a separate transaction; closing a dispute therefore never calls foreign code. $\square$
+
+In the first version the refund was sent directly. The holder of a stolen project could challenge the own token through a contract that refuses payments, and no committee decision could revoke the token any more. The test suite contains this attack as well.
+
+\subsection{Model Checking}
+\label{sec:tlc}
+The proofs above leave out the interleaving of messages, blocks and signatures. We therefore wrote a TLA+ specification~\cite{lamport2002specifying} of the protocol with one honest creator, corrupt verifiers that sign everything and leak what they receive, an adversary who derives works from the leak and chooses the order of all deliveries, and the contract. The model checker TLC~\cite{yu1999model} explored all reachable states of the configurations in Table~\ref{tab:tlc}. With all rules in place, both properties hold for four verifiers with one corrupt member and for seven with two, and an honest creator is always registered eventually. Without any bound on message delay, mutual exclusion still holds and priority does not, as the propositions say. Every other weakening gives a counterexample: a window one block shorter than the message delay, no window, no comparison with pending works, and a threshold of $m/2$. Small configurations do not prove the general case, but they cover all interleavings, and the counterexamples show that the model is not vacuous.
+
+\begin{table}[!t]
+\caption{Exhaustive Model Checking of the Protocol With TLC ($f$ Corrupt Members, Window $\Delta$, Message Delay at Most $\delta$ Blocks)}
+\label{tab:tlc}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccccrll@{}}
+\toprule
+\textbf{Configuration} & $m$ & $f$ & $t$ & $\Delta,\delta$ & \textbf{States} & \textbf{Excl.} & \textbf{Prio.}\\
+\midrule
+Full protocol, 2 works & 4 & 1 & 3 & 2, 2 & 15,737 & holds & holds\\
+Full protocol, 3 works & 4 & 1 & 3 & 2, 2 & 1,800,966 & holds & holds\\
+Full protocol, 2 works & 7 & 2 & 5 & 2, 2 & 396,748 & holds & holds\\
+Delay not bounded & 4 & 1 & 3 & 2, $\infty$ & 40,813 & holds & \textbf{fails}\\
+Window one block short & 4 & 1 & 3 & 1, 2 & & & \textbf{fails}\\
+No contest window & 4 & 1 & 3 & 0, 2 & & & \textbf{fails}\\
+Pending works ignored & 4 & 1 & 3 & 2, 2 & & \textbf{fails} & \\
+Two of four signatures & 4 & 1 & 2 & 2, 2 & & \textbf{fails} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Guarantees of the Oracle}
+\begin{proposition}[False positives]
+\label{prop:fpr}
+Let the background corpus, the registry and the competing pending works be fixed, and let the $n_c$ calibration works and a submission without a declared parent be exchangeable. Then the submission is flagged with probability at most $\lfloor\alpha(n_c+1)\rfloor/(n_c+1)\leq\alpha$.
+\end{proposition}
+\noindent\emph{Proof.} Because weights and chance levels are pinned, $s_u$ is a fixed function of two works, and the vectors $(z_{iu})_u$, $i=0,\dots,n_c$, are exchangeable. The map from these vectors to $(G_0,\dots,G_{n_c})$ treats all indices alike, so the $G_i$ are exchangeable too. The event $p\leq\alpha$ means that at most $\lfloor\alpha(n_c+1)\rfloor-1$ other values reach $G_0$. In any arrangement this is true for at most $\lfloor\alpha(n_c+1)\rfloor$ of the $n_c+1$ indices, and by exchangeability each index is equally likely to be the submission~\cite{vovk2005algorithmic,bates2023testing}. The additional requirement of a substantial share can only remove flags. $\square$
+
+The bound needs no assumption on the distribution of the scores or on the dependence between the views, and it holds separately for every state of the registry. Two qualifications apply. The probability refers to the joint draw of calibration works and submission; for one fixed calibration set the realized rate fluctuates around it. And in operation the admission of works depends weakly on the calibration set through earlier decisions, which the proposition does not cover. Section~\ref{sec:eval} measures the rate on held-out works.
+
+\begin{proposition}[Poisoning]
+\label{prop:poison}
+Let $K$ be the number of views and $\alpha(n_c+1)\geq K$. If a work is registered that lifts no calibration work from below to above the decision boundary, then every submission that would have been flagged before is still flagged.
+\end{proposition}
+\noindent\emph{Proof sketch.} A submission that exceeds all calibration values in some view has $G_0>1$. At most $K-1$ calibration works can have $G_i\geq G_0$, because such a work must be the maximum of another view, so $p\leq K/(n_c+1)\leq\alpha$ in any case. Otherwise all relevant values are ranks. A registration can weaken the evidence against a flagged submission only if a calibration work overtakes it in some view or reaches its fused score. In both cases the fused score of the calibration work would be at least $G_0$, so the work would lie above the boundary itself. It would have been lifted there, which is excluded. $\square$
+
+For $\alpha=2\%$ and three views, the condition $\alpha(n_c+1)\geq K$ requires at least 149 calibration works. Without the review rule, a single registration can blind the oracle (Section~\ref{sec:eval}).
+
+\begin{proposition}[Sketch audit]
+\label{prop:audit}
+If the sketch records of files that hold a fraction $\varphi$ of a project's bytes are false and every honest verifier opens $q$ files drawn in proportion to their size, the project obtains a quorum with probability at most
+\begin{equation}
+\binom{m-f}{t-f}(1-\varphi)^{q(t-f)}.
+\label{eq:audit}
+\end{equation}
+\end{proposition}
+\noindent\emph{Proof.} One verifier misses all false records with probability $(1-\varphi)^q$, independently of the others, and refuses to sign otherwise. A quorum needs at least $t-f$ honest signatures; the union bound over all sets of $t-f$ honest verifiers gives \eqref{eq:audit}. $\square$
+
+With $m=7$, $t=5$, $f=2$ and $q=10$, a creator who falsifies 30\% of a project succeeds with probability below $2.3\times10^{-4}$.
+
+\emph{Other attacks.} Signature malleability is excluded by OpenZeppelin's ECDSA library~\cite{openzeppelin5}. Sybil accounts~\cite{douceur2002sybil} pay fees and gain nothing, because the similarity test does not depend on who submits. A verifier may skip the comparison to save effort, the \emph{verifier's dilemma}~\cite{luu2015demystifying}. Pinned configurations make a wrong signature provable, since anybody with the sketches can recompute the verdict, and a deployment can submit known copies as test cases from time to time. Collisions of 64-bit fingerprints are harmless, because a single shared fingerprint contributes a negligible weight. The supplementary material computes the probability that a committee sampled from a larger pool violates A2.
+
+%======================================================================
+\section{Implementation and Assurance}
+\label{sec:impl}
+%======================================================================
+The Python package \code{outshine} implements Merkle trees, fingerprints, the oracle, verifier nodes, sketch audits and EIP-712 attestations. The contract \code{OutShineRegistry} (423 lines of Solidity 0.8.30~\cite{solidity0830}, 15,356 bytes of runtime code) builds on OpenZeppelin Contracts~5.6.1~\cite{openzeppelin5}. Contract tests and gas measurements run on py-evm~\cite{pyevm} through web3.py~\cite{web3py}.
+
+We checked the contract with four independent methods.
+\begin{itemize}
+\item \emph{Scenario and conformance tests.} Twenty-one scenario tests cover registration, quorum rules, the contest window, disputes, re-binding and all attacks described above, including the two successful attacks on our first version. Another 36 tests compare the on-chain RFC~9162 verifier with the Python implementation for all indices of trees with up to 257 leaves.
+\item \emph{Property-based tests.} Foundry~\cite{foundry2026} executes random sequences of honest and hostile calls (200 sequences of 150 calls per property) and checks after each sequence that no hostile call succeeded, no legitimate call was refused, every live root has exactly one token, \eqref{eq:quorum} holds, and the balance of the contract equals the open stakes plus all credits.
+\item \emph{Mutation testing}~\cite{demillo1978hints}. We removed or weakened one security-relevant statement at a time. All 35 mutants are detected, 35 by the scenario tests and 24 by the property-based tests. The first run had revealed three statements that no test covered, for which we added tests.
+\item \emph{Static analysis.} Slither~\cite{feist2019slither} reports no issue of high impact. Its two medium warnings concern counters that start at zero on purpose, and its two low ones the intended comparison of deadlines with the block time.
+\end{itemize}
+A further 28 unit tests cover the Python library. They check, among other things, the p-value against a literal implementation of its definition, the independence of the scores from the order of registration, the claim of Proposition~\ref{prop:poison}, the bound \eqref{eq:audit} by simulation and the rules R1--R4. All experiments use fixed random seeds and write their results to JSON files, from which the tables and figures are generated. They ran on a four-core Intel Xeon processor at 2.30\,GHz with Python~3.13.

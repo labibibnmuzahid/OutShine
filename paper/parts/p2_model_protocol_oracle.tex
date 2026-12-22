@@ -1,0 +1,314 @@
+%======================================================================
+\section{System Model, Threat Model and Design Goals}
+\label{sec:model}
+%======================================================================
+\subsection{Entities and Assumptions}
+OutShine involves six kinds of participants (Fig.~\ref{fig:arch}).
+\begin{itemize}
+\item A \emph{creator} is a student or engineer who registers a project from a client application that holds the creator's signing key (an Ethereum account $a_C$).
+\item The \emph{verification committee} $\mathcal{V}=\{V_1,\dots,V_m\}$ consists of identifiable institutions, for example university departments, hackathon organizers or professional societies. Each verifier holds a key whose address is registered in the contract, runs the verification oracle (Section~\ref{sec:oracle}) and signs attestations. A registration requires signatures from at least $t$ distinct verifiers.
+\item The \emph{registry contract} executes on an EVM-compatible ledger, enforces the protocol of Section~\ref{sec:protocol} and mints a non-transferable credential for each accepted project.
+\item The \emph{ledger} is a public blockchain or rollup, as in the original white paper~\cite{muzahid2024outshine}, or a consortium chain run by the institutions themselves with a Byzantine fault-tolerant protocol. The contract is the same in both cases. The supplementary material models a consortium of 4--100 validators.
+\item \emph{Content-addressed storage} (IPFS~\cite{benet2014ipfs}) holds the metadata record of each registration.
+\item A \emph{relying party}, such as a recruiter, an admissions officer or a hackathon judge, checks a credential and the inclusion of individual files in a registered project.
+\end{itemize}
+We make the following assumptions.
+\begin{enumerate}
+\item[A1] SHA-256 is collision resistant, and ECDSA signatures are existentially unforgeable.
+\item[A2] At most $f<m/3$ verifiers are corrupt. Corrupt verifiers may sign anything, refuse to sign, and pass every submission they receive on to an adversary. The other verifiers follow the rules of Section~\ref{sec:protocol}-D.
+\item[A3] All honest verifiers read the same finalized ledger.
+\item[A4] A submission that an honest creator committed in block $b$ reaches every honest verifier before block $b+\Delta$, where $\Delta$ is the contest window of the contract.
+\end{enumerate}
+A4 is needed for only one of our results, the priority of honest creators (Proposition~\ref{prop:priority}). The rule that two conflicting works are never both registered does not depend on timing.
+
+\subsection{Threat Model}
+Table~\ref{tab:threats} lists the adversaries. The plagiarist (T1) motivates the system: it obtains a registered work, which is often public, transforms it by hand, with a tool or with a language model, and tries to register the result as its own. The front-runner (T2) sees pending transactions and can have its own ordered first~\cite{daian2020flash,eskandari2019sok}. The leak (T3) is specific to registries with a review step. Someone has to look at a project before it is registered, and a corrupt reviewer can hand it to an accomplice, who registers an edited copy while the original is still being examined. We show in Section~\ref{sec:eval} that this attack defeats every design that compares submissions only with works that are already registered, including our own first version. We do not attempt to decide legal authorship. If a work was copied before its author committed to it, no protocol can detect this from the ledger alone; OutShine records priority evidence and offers a dispute procedure (Section~\ref{sec:discussion}).
+
+\begin{table*}[!t]
+\caption{Adversaries, Capabilities and Countermeasures}
+\label{tab:threats}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.5cm}p{2.9cm}p{6.1cm}p{6.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Adversary} & \textbf{Capability} & \textbf{Countermeasure}\\
+\midrule
+T1 & Plagiarist & Copies a registered work, edits it by hand, with refactoring tools or with a language model, or hides it in a larger project & Similarity oracle with calibrated error rates (Section~\ref{sec:oracle}); disputes\\
+T2 & Front-runner & Reads pending transactions and orders its own first; replays observed data & Commitments bound to $a_C$; committee signs the commitment (Prop.~\ref{prop:single})\\
+T3 & Leaking verifier & Hands a pending submission to an accomplice, who commits to an edited copy at once & Contest window and commit-order priority (Prop.~\ref{prop:priority})\\
+T4 & Colluding verifiers & Up to $f<m/3$ members sign false attestations or show different works to different honest members & Quorum rule $3t>2m$ and signing memory (Prop.~\ref{prop:conflict})\\
+T5 & Dishonest creator & Sends made-up sketches of files that stay private; declares a false parent & Sketch audit (Prop.~\ref{prop:audit}); comparison of the part not shared with the parent\\
+T6 & Poisoner & Registers works that resemble many calibration projects in order to raise the detection threshold & Review of works that would move the threshold (Prop.~\ref{prop:poison})\\
+T7 & Tamperer & Alters a stored record or a file after registration & Merkle root on an append-only ledger; inclusion proofs (Prop.~\ref{prop:binding})\\
+T8 & Griefer & Files frivolous disputes, or blocks a dispute by refusing a payment & Forfeited stake, expiry of disputes, withdrawal instead of transfer (Prop.~\ref{prop:dispute})\\
+T9 & Key loss or theft & Creator loses the account key, or the key is stolen & Committee-authorized re-binding; token otherwise non-transferable\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Design Goals}
+\begin{enumerate}
+\item[G1] \emph{Similarity-aware uniqueness}: a submission that substantially reproduces a registered work, or an earlier pending one, is rejected or accepted only as a declared derivative.
+\item[G2] \emph{Controlled error}: the probability of rejecting an independent work is bounded by a chosen level $\alpha$, whatever the size of the registry.
+\item[G3] \emph{Binding}: a registration binds to the exact files of the project, and any single file can later be proven part of it.
+\item[G4] \emph{Priority}: learning a pending submission, from the ledger or from a corrupt verifier, gives an adversary no advantage.
+\item[G5] \emph{Accountability}: every acceptance is signed by identifiable verifiers under a pinned configuration of the oracle, so that a false verdict can be demonstrated, challenged and revoked.
+\item[G6] \emph{Data minimization}: only fixed-length digests are written on-chain, and creators can keep their files private.
+\item[G7] \emph{Low cost}: registration is affordable, and a verdict takes milliseconds.
+\end{enumerate}
+
+%======================================================================
+\section{Registration Protocol}
+\label{sec:protocol}
+%======================================================================
+\subsection{Overview}
+Fig.~\ref{fig:arch} shows the components. The creator's client commits to the project on the ledger (step~1) and only then sends it to the committee (step~2). Verifiers wait for the contest window to pass, compare the submission with all registered works and with all earlier pending ones, and sign the commitment if it is original or a properly declared derivative (step~3). The creator reveals the project's digests together with the signatures (step~4) and pins the metadata record to IPFS (step~5). Verifiers update their index from the contract's events (step~6). A relying party checks a credential and single files against the registered root (steps~7--8). Table~\ref{tab:notation} summarizes the notation.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=osblue, fill=osblueL, rounded corners=2pt, align=center, inner sep=3pt, line width=0.6pt},
+  sbox/.style={draw=osgrey, fill=osgreyL, rounded corners=2pt, align=center, inner sep=3pt, line width=0.5pt},
+  arr/.style={-{Stealth[length=4pt]}, line width=0.6pt, draw=osgrey!80!black},
+  num/.style={circle, fill=osorange, text=white, inner sep=0.7pt, font=\tiny\bfseries, minimum size=8pt},
+  lab/.style={font=\tiny, align=center, fill=white, inner sep=1pt}
+]
+\node[box, minimum width=2.7cm, minimum height=1.25cm] (cr) at (0,0) {\textbf{Creator client}\\[1pt] Merkle tree, sketches,\\ wallet ($a_C$)};
+\node[box, minimum width=2.9cm, minimum height=1.25cm] (vc) at (5.25,0) {\textbf{Verification committee}\\[1pt] $m$ verifiers, threshold $t$;\\ oracle, index, pending works};
+\node[box, text width=7.74cm, minimum height=0.85cm, fill=white] (sc) at (2.625,-2.35) {\textbf{OutShineRegistry contract}: commitments, contest window, EIP-712 quorum check, soulbound token, disputes, re-binding, \texttt{verifyFile}};
+\node[sbox, minimum width=7.95cm, minimum height=0.42cm, anchor=north] (ln) at ([yshift=-0.08cm]sc.south) {Ledger: public L1/L2 or consortium BFT network};
+\node[sbox, minimum width=2.7cm, minimum height=0.95cm] (ip) at (0,-4.45) {\textbf{IPFS}\\ metadata $M$ (CIDv1)};
+\node[box, minimum width=2.9cm, minimum height=0.95cm] (rp) at (5.25,-4.45) {\textbf{Relying party}\\ recruiter, admissions,\\ hackathon judge};
+% 2, 3: creator <-> committee
+\draw[arr] ([yshift=0.28cm]cr.east) -- node[lab, above=1pt, pos=0.56]{$P$ or sketches, $c$} node[num, pos=0.13]{2} ([yshift=0.28cm]vc.west);
+\draw[arr] ([yshift=-0.28cm]vc.west) -- node[lab, below=1pt]{$A$, $\sigma_1,\dots,\sigma_t$} node[num, pos=0.13]{3} ([yshift=-0.28cm]cr.east);
+% 1, 4: creator -> contract
+\draw[arr] ([xshift=0.05cm]cr.south) -- node[lab, right=1pt, pos=0.42]{\texttt{commit}$(c)$} node[num, pos=0.8]{1} ([xshift=0.05cm]cr.south |- sc.north);
+\draw[arr] ([xshift=1.25cm]cr.south) -- node[lab, right=1pt, pos=0.62]{\texttt{reveal}$(A,\rho,\sigma)$} node[num, pos=0.25]{4} ([xshift=1.25cm]cr.south |- sc.north);
+% 5: creator -> ipfs
+\draw[arr] ([xshift=-1.05cm]cr.south) -- node[num, pos=0.1]{5} node[lab, pos=0.22, right=2pt]{pin $M$} ([xshift=-1.05cm]cr.south |- ip.north);
+% 6: contract -> committee
+\draw[arr] ([xshift=0.25cm]vc.south |- sc.north) -- node[lab, right=1pt, pos=0.5]{events} node[num, pos=0.8]{6} ([xshift=0.25cm]vc.south);
+% 7: rp -> contract
+\draw[arr] ([xshift=0.25cm]rp.north) -- node[num, pos=0.25]{7} node[lab, right=2pt, pos=0.55]{\texttt{verifyFile}} ([xshift=0.25cm]rp.north |- ln.south);
+% 8: rp -> ipfs
+\draw[arr] (rp.west) -- node[lab, above=1pt]{fetch $M$} node[num, pos=0.15]{8} (ip.east);
+\end{tikzpicture}
+\caption{OutShine architecture. Numbered arrows show the registration flow (1--6) and verification by a relying party (7--8). Only fixed-length digests are written to the ledger.}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Notation}
+\label{tab:notation}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.15cm}p{6.05cm}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning}\\
+\midrule
+$\Hs(\cdot)$, $\|$ & SHA-256~\cite{fips1804}, concatenation\\
+$P=\{(p_i,b_i)\}$ & project with $n$ files, paths $p_i$ and contents $b_i$\\
+$R$, $s$ & Merkle roots of the files and of the file sketches\\
+$M$, $h_M$ & metadata record and its digest $\Hs(M)$\\
+$a_C$, $\rho$ & creator address and 256-bit random salt\\
+$c$, $b_c$ & commitment and the block that recorded it\\
+$\mathcal{V}$, $m$, $t$, $f$ & committee, its size, signature threshold, number of corrupt members\\
+$\Delta$, $\Lambda$, $W$ & contest window, validity of an attestation, and time limit of a dispute, all in blocks\\
+$b_s$, $\kappa$ & snapshot block of a verdict; digest of the oracle's configuration\\
+$v$, $\pi$ & verdict; parent token (0 if none)\\
+$F_u(P)$, $w_u(a)$ & fingerprints of $P$ in view $u$; weight of $a$\\
+$s_u(P,X)$ & similarity of $P$ and $X$ in view $u$\\
+$N$, $n_c$, $\alpha$ & number of registered works, number of calibration works, target error rate\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Project Commitment}
+The client sorts the files by path and forms one leaf per file, $\ell_i=\mathrm{u16}(|p_i|)\,\|\,p_i\,\|\,\mathrm{u64}(|b_i|)\,\|\,\Hs(b_i)$, with big-endian lengths. The root $R$ is the RFC~9162 Merkle tree hash~\cite{rfc9162}
+\begin{align}
+\MTH(\{\ell\}) &= \Hs(\mathtt{0x00}\,\|\,\ell),\nonumber\\
+\MTH(D_n) &= \Hs\big(\mathtt{0x01}\,\|\,\MTH(D[0{:}k])\,\|\,\MTH(D[k{:}n])\big),\label{eq:mth}
+\end{align}
+where $D_n$ is the list of $n>1$ leaves and $k$ is the largest power of two smaller than $n$. An inclusion proof consists of at most $\lceil\log_2 n\rceil$ hashes and shows that a file with a given path, size and digest belongs to the project. A second tree is built over the digests of the \emph{sketch records}: for every file, its path, size and digest and the fingerprint sets of Section~\ref{sec:oracle}. Its root is $s$. With the digest $h_M$ of a JSON metadata record (title, description, license, links) and a random salt $\rho$, the commitment is
+\begin{equation}
+c=\Hs(R\,\|\,s\,\|\,h_M\,\|\,a_C\,\|\,\rho).
+\label{eq:commit}
+\end{equation}
+
+\subsection{Registration}
+Fig.~\ref{fig:seq} shows a registration together with the leak attack.
+
+\emph{1) Commit.} The client submits $c$, and the contract records the block $b_c$. A value can be committed only once, for ever.
+
+\emph{2) Submit.} After $c$ is on the ledger, the client opens it to the verifiers and sends the project or, for confidential work, only the sketch records (Section~\ref{sec:protocol}-E). Because the commitment comes first, whoever learns the project from this message can only commit later.
+
+\emph{3) Attest.} A verifier that accepts the work at snapshot block $b_s$ signs the EIP-712 typed message~\cite{eip712}
+\begin{equation}
+A=\mathsf{Attestation}(c, v, \pi, n, b_s, \kappa).
+\label{eq:att}
+\end{equation}
+The domain separator of EIP-712 fixes the contract, its version and the chain. The digest $\kappa$ pins everything that determines a verdict apart from the registry itself: the version of the oracle, its parameters, the background corpus and the calibration set. Anyone who holds the sketches can therefore recompute a verdict and expose a verifier who signed a false one.
+
+\emph{4) Reveal.} The creator calls \texttt{reveal} with the opening of $c$ and the signatures, and the contract applies Algorithm~\ref{alg:reveal}. Three rules matter most. The commitment is recomputed from the caller's address, and since the committee signs the commitment itself, its signatures are worthless to any other account. The commitment is then marked as consumed, so the same signatures never work again, not even after the token has been revoked. Finally, the snapshot must lie at least $\Delta$ blocks after the commitment. The contract thus enforces the contest window even if the signers did not. If all checks pass, it mints a soulbound ERC-721/ERC-5192 token~\cite{eip721,erc5192} to $a_C$.
+
+\begin{algorithm}[!t]
+\caption{Reveal Validation in the Registry Contract}
+\label{alg:reveal}
+\begin{algorithmic}[1]
+\REQUIRE caller $a_C$; opening $(R,s,h_M,\rho)$; $(v,\pi,n,b_s)$; signatures $\sigma_1,\dots,\sigma_q$; current block $b$
+\STATE $c \leftarrow \Hs(R\,\|\,s\,\|\,h_M\,\|\,a_C\,\|\,\rho)$;\; $b_c \leftarrow \mathit{commitments}[c]$ \label{l:commit}
+\STATE \textbf{require} $b_c$ is known and not \textsc{Consumed} \label{l:consumed}
+\STATE \textbf{require} $b_c+\Delta\leq b_s<b\leq b_s+\Lambda$ \label{l:window}
+\STATE \textbf{require} $\mathit{tokenOfRoot}[R]=0$ and $n>0$ \label{l:root}
+\STATE \textbf{require} $v=\textsc{Original}$ and $\pi=0$, or $v=\textsc{Derivative}$ and $\pi$ is \textsc{Active}
+\STATE $d \leftarrow \mathsf{EIP712}(\mathsf{Attestation}(c,v,\pi,n,b_s,\kappa))$ \label{l:digest}
+\STATE $\mathit{valid}\leftarrow 0$;\; $\mathit{last}\leftarrow 0$
+\FOR{$i=1$ \TO $q$}
+  \STATE $x \leftarrow \mathsf{ecrecover}(d,\sigma_i)$
+  \STATE \textbf{if} $x>\mathit{last}$ \textbf{then} $\mathit{last}\leftarrow x$ and count $x$ if it is a verifier
+\ENDFOR
+\STATE \textbf{require} $\mathit{valid}\geq t$ \label{l:quorum}
+\STATE $\mathit{commitments}[c]\leftarrow\textsc{Consumed}$ \label{l:consume}
+\STATE store the record, mint a soulbound token to $a_C$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  head/.style={draw=osblue, fill=osblueL, rounded corners=2pt, minimum width=1.55cm, minimum height=0.5cm, align=center, inner sep=2pt},
+  ahead/.style={draw=osorange, fill=osorange!12, rounded corners=2pt, minimum width=1.55cm, minimum height=0.5cm, align=center, inner sep=2pt},
+  msg/.style={-{Stealth[length=4pt]}, line width=0.6pt},
+  amsg/.style={-{Stealth[length=4pt]}, line width=0.6pt, draw=osorange},
+  note/.style={font=\tiny, align=center, fill=white, inner sep=1pt},
+  self/.style={font=\tiny, align=left, draw=osgrey, fill=osgreyL, inner sep=2pt, rounded corners=1pt}
+]
+\def\xa{0}\def\xb{2.3}\def\xc{4.6}\def\xd{6.9}
+\node[head] (h1) at (\xa,0) {Creator};
+\node[head] (h2) at (\xb,0) {Committee};
+\node[head] (h3) at (\xc,0) {Registry};
+\node[ahead] (h4) at (\xd,0) {Accomplice};
+\foreach \x/\n in {\xa/h1,\xb/h2,\xc/h3} {\draw[osgrey, dashed] (\n.south) -- (\x,-6.9);}
+\draw[osorange, dashed] (h4.south) -- (\xd,-6.9);
+\draw[msg] (\xa,-0.75) -- node[note, above, pos=0.6]{\texttt{commit}$(c)$: block $b_c$} (\xc,-0.75);
+\draw[msg] (\xa,-1.35) -- node[note, above]{$P$, opening of $c$} (\xb,-1.35);
+\draw[amsg, dotted] (\xb,-1.55) -- node[note, below, pos=0.5]{corrupt verifier leaks $P$} (\xd,-1.55);
+\draw[amsg] (\xd,-2.3) -- node[note, above]{\texttt{commit}$(c')$: $b_{c'}>b_c$} (\xc,-2.3);
+\draw[amsg] (\xd,-2.85) -- node[note, above, pos=0.35]{edited copy $P'$} (\xb,-2.85);
+\node[self, anchor=west] at (\xb-0.95,-3.4) {contest window: no signature on $P$ before $b_c+\Delta$, on $P'$ before $b_{c'}+\Delta$};
+\node[self, anchor=west] at (\xb-0.95,-3.95) {Algorithm~\ref{alg:verdict}: $P$ is original;\; $P'$ reproduces the earlier $P$};
+\draw[msg] (\xb,-4.55) -- node[note, above]{$A(c)$, $\sigma_1,\dots,\sigma_t$} (\xa,-4.55);
+\node[font=\tiny\bfseries, text=osorange, anchor=west] at (\xb+0.15,-4.55) {no signature on $c'$};
+\draw[msg] (\xa,-5.15) -- node[note, above, pos=0.6]{\texttt{reveal}: opening, $\sigma$} (\xc,-5.15);
+\draw[amsg] (\xd,-5.7) -- node[note, above]{replays \texttt{reveal}} (\xc,-5.7);
+\node[font=\tiny\bfseries, text=osorange, anchor=east] at (\xc-0.08,-5.7) {$\times$ \textsc{UnknownCommitment}};
+\node[self, anchor=west, draw=osgreen, fill=osgreen!10] at (\xc-1.75,-6.4) {Algorithm~\ref{alg:reveal} passes: token for $a_C$,\\ $c$ is consumed};
+\end{tikzpicture}
+\caption{Registration under attack. A corrupt verifier leaks the project to an accomplice, who commits to an edited copy at once. During the contest window all honest verifiers learn of both works, and the earlier commitment wins. Copying the reveal transaction fails because the commitment is recomputed from the caller's address.}
+\label{fig:seq}
+\end{figure}
+
+\subsection{Rules for Honest Verifiers}
+The contract cannot see similarity, so uniqueness rests on what honest verifiers refuse to sign. A verifier follows four rules.
+\begin{enumerate}
+\item[R1] It evaluates a submission only if its commitment is on the ledger, and only at a snapshot $b_s\geq b_c+\Delta$.
+\item[R2] It compares the submission with the registered works, with every pending submission that was committed earlier (ties are broken by the value of $c$) and with every work that it has signed itself and that may still be registered. If the submission substantially reproduces one of them, it does not sign.
+\item[R3] A submission may declare a registered parent. The fingerprints that it shares with the parent are then ignored in R2, and the verdict is \textsc{Derivative}. Two forks of one project therefore do not exclude each other, but a fork that also copies a third work is still rejected.
+\item[R4] It forgets a work that it has signed only when the work is registered or its attestation has expired, i.e.\ after block $b_s+\Lambda$. It drops a pending submission when it is registered or rejected, or $\Delta+\Lambda$ blocks after its commitment, so that an abandoned commitment cannot block later works for ever.
+\end{enumerate}
+The contract requires $t\leq m$ and
+\begin{equation}
+3t>2m
+\label{eq:quorum}
+\end{equation}
+after every change of the committee or of the threshold. Any two quorums then share more than $m/3$ members and hence at least one honest one. With $t=\lfloor 2m/3\rfloor+1$ the honest verifiers can still form a quorum on their own.
+
+\subsection{Private Projects and Sketch Audits}
+A creator need not hand over a confidential project. The sketch records are sufficient for the comparison, but a creator could send made-up records for stolen files. The records are therefore committed through $s$, and each verifier spot-checks them: it privately draws $q$ files with probability proportional to their size, asks for these files only, recomputes their records and refuses to sign if one of them differs. The sizes are part of the leaves $\ell_i$; a creator who understates the size of a file could never prove that file against $R$ later. Proposition~\ref{prop:audit} bounds the chance of cheating. Sketches consist of hashes of short token sequences. They do not reveal the files directly, but common code can be guessed, so they stay with the committee.
+
+\subsection{Disputes, Revocation and Key Recovery}
+Detection cannot be perfect, and the first account to register a work is not necessarily its author. Any account may challenge an \textsc{Active} registration by depositing a stake and the digest of an evidence bundle, for example an older version history, an earlier timestamp~\cite{gipp2015decentralized} or a Software Heritage identifier~\cite{swhid2025}. The committee decides with a quorum on
+\begin{equation}
+\mathsf{Resolution}(\mathit{token}, \mathit{upheld}, \mathit{evidence}, \mathit{round}, \mathit{deadline}),
+\label{eq:resolution}
+\end{equation}
+where $\mathit{round}$ counts the disputes about this token. If the challenge is upheld, the token is burned, the root is released for the rightful author and the stake is credited to the challenger; the record itself stays for the audit trail. If it is dismissed, the stake goes to the treasury. A dispute that the committee does not decide within $W$ blocks can be closed by anyone. All payments are credited and must be withdrawn, so nobody can block a decision by refusing a transfer. A creator who loses a key can have the token re-bound to a new account by a quorum; this is the only way in which a token changes its owner.
+
+\subsection{File-Level Verification and Data Protection}
+A relying party calls \texttt{verifyFile} with a token, the path, size and digest of a file and an inclusion proof. The call is a view function and free of charge when executed locally. The ledger stores only digests, counters and the creator's address. Personal data stays in the metadata record, whose pin can be removed~\cite{finck2018blockchains,gdpr2016}.
+
+%======================================================================
+\section{Similarity Oracle}
+\label{sec:oracle}
+%======================================================================
+The oracle answers one question: does a submission share more with some other work than independent works share by chance? We describe it for source code, where a \emph{work} is a whole project, and then for documents and images. The same procedure is used for single files, documents and projects.
+
+\subsection{Three Views of a Project}
+Exact digests are compared first: the root $R$ and, if a work is a single file, the SHA-256 digests of its content and of its normalized token stream. Everything else is decided by similarity. Each project $P$ is described by three sets of 64-bit fingerprints, each the union over all its files.
+\begin{itemize}
+\item \emph{Normalized tokens.} Comments and layout are removed, identifiers are replaced by \texttt{V}, numbers by \texttt{N} and strings by \texttt{S}, as in token-based clone detectors~\cite{kamiya2002ccfinder,sajnani2016sourcerercc}. The hashes of all $k$-grams are thinned by winnowing~\cite{schleimer2003winnowing}, which keeps the minimum of every window of $w$ consecutive hashes. With $k=12$ and $w=8$, any shared run of $w+k-1=19$ tokens leaves a common fingerprint. This view ignores renaming.
+\item \emph{Raw text.} All word 5-grams of the unmodified source. This view recognizes literal copying, including names and comments.
+\item \emph{Anchors.} The tokens through which a program touches the outside world: names of imported modules and of attributes and functions that it does not define itself, keyword arguments of external calls, string constants and unusual numbers. Constants inside large literal tables, such as lists of time zones, are public data and count as a single anchor. A plagiarist or a language model can rename variables and restructure the control flow at will, but a program that must still call the same interfaces, read the same keys and print the same messages keeps its anchors.
+\end{itemize}
+
+\subsection{Pooled Evidence and Chance Correction}
+Fingerprints differ in how much they reveal. In view $u$, a fingerprint $a$ that occurs in $\mathit{df}_u(a)$ of the $B$ projects of a public \emph{background corpus} gets the weight
+\begin{equation}
+w_u(a)=\ln\frac{B+1}{\mathit{df}_u(a)+1},
+\label{eq:idf}
+\end{equation}
+so idioms and boilerplate count little. We write $W_u(S)$ for the total weight of a set $S$. The background corpus is not part of the registry, and its weights are pinned in $\kappa$.
+
+For two projects $P$ and $X$, let $S$ be the one with the smaller and $L$ the one with the larger weight. Even unrelated projects share some fingerprints, and the larger $L$ is, the more of $S$ it covers by accident. Let $q_u(L)$ be the average share of the weight of a background project that $L$ covers, computed with the background project itself left out of \eqref{eq:idf}. With the weight $I_u=W_u(F_u(P)\cap F_u(X))$ of the common fingerprints, the similarity is the share of the smaller project that reappears in the larger one, corrected for the chance level:
+\begin{equation}
+s_u(P,X)=\frac{\max\{I_u-q_u(L)\,W_u(S),\,0\}}{(1-q_u(L))\,W_u(S)+\mu},
+\label{eq:score}
+\end{equation}
+where $\mu=50$ keeps very small projects from reaching high scores. Because the smaller project is the reference, the score is high both when $P$ is mostly a copy of $X$ and when $X$ is hidden inside a much larger $P$. Because evidence is added up over all files before anything is compared with a threshold, many weak traces that point to the same project are as convincing as a few identical files. Section~\ref{sec:eval} shows that this matters: rules that first decide file by file lose heavily edited copies as the registry grows.
+
+\subsection{From Scores to an Error Guarantee}
+A threshold on \eqref{eq:score} would be arbitrary, and it would not stay correct: the largest similarity between an independent work and a registry grows with the number $N$ of registered works. We therefore calibrate the \emph{maximum} over the registry with conformal prediction~\cite{vovk2005algorithmic,bates2023testing}. Let $C_1,\dots,C_{n_c}$ be calibration projects that are known to be independent of the registry, and let $z_{iu}=\max_X s_u(C_i,X)$ be their largest similarity to any registered work. For a submission $P$, let $z_{0u}$ be defined in the same way. In each view, every one of the $n_c+1$ values is replaced by its rank among the others,
+\begin{equation}
+g_u(z_{iu})=\tfrac{1}{n_c}\,\big|\{j\neq i: z_{ju}<z_{iu}\}\big|,
+\label{eq:rank}
+\end{equation}
+and a value that exceeds all others is continued linearly beyond 1, by its distance from the second largest value in units of the difference between the 90\% quantile and the median. The fused score $G_i=\max_u g_u(z_{iu})$ is large if at least one view is suspicious. The submission gets the p-value
+\begin{equation}
+p=\frac{1+|\{i\geq1: G_i\geq G_0\}|}{n_c+1}.
+\label{eq:pvalue}
+\end{equation}
+It is flagged if $p\leq\alpha$ and if the shared part is substantial, i.e.\ if $s_u\geq0.05$ in at least one view. Proposition~\ref{prop:fpr} shows that an independent work is flagged with probability at most $\alpha$, for every registry size and any dependence between the views.
+
+\emph{Growth of the registry.} Since the weights and chance levels are pinned, $s_u(C_i,X)$ never changes, and the maxima $z_{iu}$ can only grow. When a work $X$ is registered, one lookup of $X$ in an index of the calibration projects gives all $s_u(C_i,X)$, and the maxima are updated. The thresholds thus follow the registry at the cost of one additional lookup per registration.
+
+\emph{Poisoning.} An adversary could exploit exactly this update. A registered project that bundles a few calibration projects would raise their maxima and with them the threshold for everybody. The oracle therefore checks which calibration projects a new work would lift from below to above the current decision boundary. If there is one, a human compares the two. If the work copies the calibration project, it is rejected; if the resemblance is accidental, it is registered and the calibration is updated. By Proposition~\ref{prop:poison} the boundary cannot move without such a review.
+
+\subsection{Verdict}
+Algorithm~\ref{alg:verdict} combines the rules. Registered works and competing pending works enter one common test, so the error guarantee covers the whole decision and not each comparison separately. A rejected creator receives the closest work and the list of matching files as evidence.
+
+\begin{algorithm}[!t]
+\caption{Verdict of an Honest Verifier}
+\label{alg:verdict}
+\begin{algorithmic}[1]
+\REQUIRE submission $P$ with commitment block $b_c$ and optional parent $\pi$; block $b_s$; registry; pending and signed works
+\STATE \textbf{if} $b_s<b_c+\Delta$ \textbf{then return} \textsc{None} \hfill(R1)
+\STATE \textbf{if} the root of $P$ is registered \textbf{then return} \textsc{Duplicate}
+\STATE $Q\leftarrow$ earlier pending works and works signed by this verifier \hfill(R2, R4)
+\STATE $F_u\leftarrow F_u(P)\setminus F_u(\pi)$ for all views $u$ \hfill(R3)
+\STATE $z_{0u}\leftarrow\max_{X\in\text{registry}\cup Q}s_u(F_u,X)$ for all $u$; $p\leftarrow$ \eqref{eq:pvalue}
+\STATE \textbf{if} $p\leq\alpha$ and the shared part is substantial \textbf{then return} (\textsc{Duplicate}, closest work)
+\STATE \textbf{if} $P$ would lift a calibration project over the boundary and is not yet reviewed \textbf{then return} \textsc{Review}
+\STATE \textbf{if} $\pi\neq0$ and $P$ reproduces $\pi$ \textbf{then return} (\textsc{Derivative}, $\pi$)
+\RETURN \textsc{Original}
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Documents}
+Documents are converted to a canonical text (Unicode NFKC, case folding, no punctuation) and have two views: word 3-shingles~\cite{broder1997resemblance}, and as anchors all distinct words of at least three letters and all numbers. A paraphrase changes the wording but keeps most of the names, figures and rare terms that carry the facts, and the weights \eqref{eq:idf} let exactly these dominate. Everything else is unchanged.
+
+\subsection{Images}
+Images are compared in two stages. The first is a \emph{robust perceptual fingerprint} (RPF). It computes a 256-bit DCT hash~\cite{zauner2010implementation} of the image, of its mirror image and of eleven sub-regions (crops of 60\%--90\% of each side). The distance between a query and a registered image is the smallest Hamming distance between the whole of one and any region of the other, in both directions, so that crops, mirrored images and screenshots with a frame are recognized. The second stage verifies the geometry. SIFT keypoints~\cite{lowe2004distinctive} with RootSIFT descriptors~\cite{arandjelovic2012three} are matched against an index of all registered keypoints~\cite{douze2025faiss}. For the most promising registered images, RANSAC~\cite{fischler1981random} counts how many matches agree on one similarity transform (rotation, scale and translation). Both scores are fused with \eqref{eq:rank} and \eqref{eq:pvalue}. Photographs and designs are calibrated separately, because independent designs made from the same templates are far more alike than independent photographs.

@@ -1,0 +1,9 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+<groupId>local</groupId><artifactId>jplag-driver</artifactId><version>1</version>
+<properties><maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+<dependencies>
+<dependency><groupId>de.jplag</groupId><artifactId>jplag</artifactId><version>6.2.0</version></dependency>
+<dependency><groupId>de.jplag</groupId><artifactId>java</artifactId><version>6.2.0</version></dependency>
+<dependency><groupId>de.jplag</groupId><artifactId>python-3</artifactId><version>6.2.0</version></dependency>
+<dependency><groupId>org.slf4j</groupId><artifactId>slf4j-nop</artifactId><version>2.0.17</version></dependency>
+</dependencies></project>

@@ -6,6 +6,11 @@
         "OutShineRegistry.sol"
       ]
     },
+    "test/OutShineRegistryV1.sol": {
+      "urls": [
+        "test/OutShineRegistryV1.sol"
+      ]
+    },
     "test/NaiveRegistry.sol": {
       "urls": [
         "test/NaiveRegistry.sol"
@@ -14,6 +19,26 @@
     "test/SameBlockReveal.sol": {
       "urls": [
         "test/SameBlockReveal.sol"
+      ]
+    },
+    "test/RejectingChallenger.sol": {
+      "urls": [
+        "test/RejectingChallenger.sol"
+      ]
+    },
+    "quorum/QuorumECDSA.sol": {
+      "urls": [
+        "quorum/QuorumECDSA.sol"
+      ]
+    },
+    "quorum/QuorumBLS.sol": {
+      "urls": [
+        "quorum/QuorumBLS.sol"
+      ]
+    },
+    "quorum/QuorumSchnorr.sol": {
+      "urls": [
+        "quorum/QuorumSchnorr.sol"
       ]
     }
   },

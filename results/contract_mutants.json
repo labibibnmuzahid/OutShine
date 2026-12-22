@@ -1,0 +1,273 @@
+{
+ "mutants": 35,
+ "killed": 35,
+ "killed_by_foundry": 24,
+ "killed_by_scenarios": 35,
+ "alive": [],
+ "rows": [
+  {
+   "mutant": "commitment is not consumed",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_attestation_cannot_be_replayed_after_revocation",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "creator is not bound to the commitment",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_register_mints_soulbound_token",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "contest window is not enforced",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds",
+    "invariant_records_are_consistent"
+   ],
+   "scenario": "test_contest_window_is_enforced_on_chain",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "contest window is one block short",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds",
+    "invariant_records_are_consistent"
+   ],
+   "scenario": "test_contest_window_is_enforced_on_chain",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "snapshot may lie in the future",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds",
+    "invariant_records_are_consistent"
+   ],
+   "scenario": "test_snapshot_must_be_past_and_fresh",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "attestations never expire",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_snapshot_must_be_past_and_fresh",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "a root can be registered twice",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_duplicate_root_rejected",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "empty project accepted",
+   "foundry": [],
+   "scenario": "test_derivative_requires_active_parent",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "missing verdict accepted",
+   "foundry": [],
+   "scenario": "test_derivative_requires_active_parent",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "inactive parent accepted",
+   "foundry": [],
+   "scenario": "test_derivative_requires_active_parent",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "oracle configuration is not signed",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_register_mints_soulbound_token",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "repeated signatures count",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_quorum_rules",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "outsiders' signatures count",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_quorum_rules",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "one signature too few suffices",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_quorum_rules",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "quorum rule is t > m/2",
+   "foundry": [
+    "invariant_quorum_rule"
+   ],
+   "scenario": "test_quorum_rule_is_enforced",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "threshold change is not checked",
+   "foundry": [
+    "invariant_quorum_rule"
+   ],
+   "scenario": "test_quorum_rule_is_enforced",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "committee change is not checked",
+   "foundry": [],
+   "scenario": "test_quorum_rule_is_enforced",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "any stake accepted",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds",
+    "invariant_records_are_consistent"
+   ],
+   "scenario": "test_challenge_and_resolution",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "inactive tokens can be challenged",
+   "foundry": [
+    "invariant_records_are_consistent"
+   ],
+   "scenario": "test_challenge_and_resolution",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "resolutions can be replayed",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_challenge_and_resolution",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "resolution without a dispute",
+   "foundry": [],
+   "scenario": "test_resolution_needs_an_open_dispute_and_fresh_signatures",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "old resolutions stay valid",
+   "foundry": [],
+   "scenario": "test_resolution_needs_an_open_dispute_and_fresh_signatures",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "revoked root stays blocked",
+   "foundry": [
+    "invariant_records_are_consistent"
+   ],
+   "scenario": "test_upheld_dispute_burns_token_and_frees_root",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "revoked token is not burned",
+   "foundry": [
+    "invariant_records_are_consistent"
+   ],
+   "scenario": "test_upheld_dispute_burns_token_and_frees_root",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "successful challenger is not refunded",
+   "foundry": [
+    "invariant_records_are_consistent"
+   ],
+   "scenario": "test_payments_are_withdrawn_not_pushed",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "dismissed stake is lost",
+   "foundry": [
+    "invariant_records_are_consistent"
+   ],
+   "scenario": "test_challenge_and_resolution",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "disputes expire at once",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_unresolved_dispute_expires",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "expired dispute is not refunded",
+   "foundry": [],
+   "scenario": "test_unresolved_dispute_expires",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "credits can be withdrawn twice",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds",
+    "invariant_records_are_consistent"
+   ],
+   "scenario": "test_payments_are_withdrawn_not_pushed",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "old re-bindings stay valid",
+   "foundry": [],
+   "scenario": "test_rebind_after_key_loss",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "re-binding can be replayed",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_rebind_after_key_loss",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "token is transferable",
+   "foundry": [
+    "invariant_no_hostile_action_succeeds"
+   ],
+   "scenario": "test_register_mints_soulbound_token",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "files of revoked projects verify",
+   "foundry": [],
+   "scenario": "test_challenge_and_resolution",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "path length is not hashed",
+   "foundry": [],
+   "scenario": "test_file_inclusion_on_chain_matches_python",
+   "scenario_ok": false
+  },
+  {
+   "mutant": "anyone governs",
+   "foundry": [],
+   "scenario": "test_governance_only",
+   "scenario_ok": false
+  }
+ ],
+ "runtime_s": 185.6418433189392
+}

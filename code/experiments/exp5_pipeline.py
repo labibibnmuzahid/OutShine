@@ -1,30 +1,20 @@
-"""Experiment 5 - end-to-end OutShine pipeline on multi-file software projects.
+"""Experiment 5 - the complete system on a stream of real multi-file projects.
 
-Every submission goes through the complete system:
+A registry starts with 100 PyPI packages and then receives a shuffled stream
+of attacks, forks and independent packages, four at a time.  Every submission
+goes through the whole protocol:
 
-  files -> SHA-256 + RFC 6962 Merkle root -> winnowing fingerprints
-        -> inverted-index lookup against all registered files
-        -> project-level verdict (exact / coverage rule, decision.py)
-        -> t-of-m committee EIP-712 attestation
-        -> commit -> reveal on the OutShineRegistry contract (py-evm)
-        -> index update; file-level inclusion proofs verified on chain.
+  sketches and Merkle roots -> commit on the EVM -> contest window
+  -> verdict of the verifier node (registered works, earlier pending works,
+     declared parent) -> 5-of-7 EIP-712 attestation -> reveal and mint
+  -> index update and online recalibration -> on-chain check of a random file.
 
-Projects are directories of Python source: the genesis registry is the set of
-CPython standard-library packages; independent submissions are third-party
-packages; attacks are derived from registered packages:
-  copy_T1b / copy_T2a / copy_T3d : whole project, every file transformed
-  partial40                      : 40 % of a registered project's files inside
-                                   an unrelated (unregistered) host project
-  fork_declared / fork_undeclared: whole project, 30 % of files heavily edited,
-                                   two new files added; parent declared or not
-  independent                    : third-party package (expected ORIGINAL)
+Calibration projects and submissions called independent share no window of 20
+identical lines of code with any other project that can be registered.
 """
 
 from __future__ import annotations
 
-import ast
-import glob
-import hashlib
 import json
 import os
 import random
@@ -33,276 +23,181 @@ import statistics as st
 import sys
 import time
 import warnings
-from collections import defaultdict
+from collections import Counter, defaultdict
+
 
 warnings.filterwarnings("ignore")
-
-from common import CODE, RESULTS, SEED, env_info, save_json  # noqa: E402
+from common import CODE, RESULTS, SEED, env_info, save_json, wilson_ci  # noqa: E402
 
 sys.path.insert(0, os.path.join(CODE, "contracts"))
-import numpy as np  # noqa: E402
-
-import code_transforms as ct  # noqa: E402
 import harness as H  # noqa: E402
-from exp1_code import SITE, STDLIB  # noqa: E402
-from outshine.fingerprint import CodeFingerprinter, MerkleTree  # noqa: E402
-from outshine.fingerprint.index import InvertedIndex  # noqa: E402
-from outshine.oracle import Committee, Verdict, cid_v1_raw, decide  # noqa: E402
+from exp6_scale import N_SOURCES, SK, attacked, independent, load, read_package, transform_project  # noqa: E402
+from exp8_protocol import merkle  # noqa: E402
+from outshine.oracle import (Background, Calibration, Committee, OracleConfig, ProjectIndex, Registry, Submission,  # noqa: E402
+                             Verdict, VerifierNode, cid_v1_raw, pool, sketch_tree)
 
-TAU_FILE = json.load(open(os.path.join(RESULTS, "exp1_code.json")))["results"]["outshine"]["thresholds"]["0.01"]["t"]
-TAU_DER, TAU_DUP = 0.10, 0.90
-LAM, MAX_DF = 32.0, 0.05
-M, T = 7, 5
+M, T, WINDOW, GENESIS, BATCH, ALPHA = 7, 5, 5, 100, 4, 0.02
+PER_ATTACK, N_FORKS, N_SIBLINGS, N_WRONG, N_INDEPENDENT = 15, 15, 8, 8, 100
 
 
-def _ok(path):
-    try:
-        src = open(path, encoding="utf-8").read()
-        if not 20 <= src.count("\n") <= 5000:
-            return None
-        ast.parse(src)
-        return ct.strip_encoding_cookie(src)
-    except (UnicodeDecodeError, SyntaxError, OSError, ValueError):
-        return None
-
-
-def projects_in(base, include=None, min_files=3, max_files=80):
-    out = []
-    for d in sorted(glob.glob(f"{base}/**/", recursive=True)):
-        rel = os.path.relpath(d, base)
-        if rel == "." or any(x in rel.lower() for x in ("test", "idlelib", "site-packages", "dist-packages", "vendor", "__pycache__",
-                                                         "dist-info", "egg-info", "_distutils", "examples")):
-            continue
-        if include is not None and rel.split(os.sep)[0] not in include:
-            continue
-        files = {}
-        for f in sorted(glob.glob(f"{d}/*.py")):
-            src = _ok(f)
-            if src is not None:
-                files[os.path.relpath(f, d)] = src
-        if min_files <= len(files) <= max_files:
-            out.append((rel, files))
-    return out
-
-
-class Oracle:
-    """Off-chain verification oracle: file index + project bookkeeping."""
-
-    def __init__(self):
-        self.fp = CodeFingerprinter(k=12, w=8)
-        self.files = []        # (project_id, fingerprints)
-        self.roots = {}
-        self.index = None
-
-    def add(self, pid, fps, root):
-        self.files.extend((pid, f) for f in fps)
-        self.roots[root] = pid
-        self.index = InvertedIndex([f for _, f in self.files], max_df=MAX_DF)
-
-    def evaluate(self, files: dict, declared_parent=None):
-        t0 = time.perf_counter()
-        fps = [self.fp.fingerprint(src) for src in files.values()]
-        tree = MerkleTree.from_files((p, s.encode()) for p, s in files.items())
-        t1 = time.perf_counter()
-        cover = defaultdict(float)
-        total = sum(max(1, f.n_tokens) for f in fps)
-        if self.index is not None:
-            owners = np.array([pid for pid, _ in self.files])
-            for f in fps:
-                s = self.index.scores(f.fingerprints, LAM)["overlap"]
-                j = int(np.argmax(s))
-                if s[j] >= TAU_FILE:
-                    cover[int(owners[j])] += max(1, f.n_tokens) / total
-        t2 = time.perf_counter()
-        exact = self.roots.get(tree.root)
-        best = max(cover, key=cover.get) if cover else None
-        d = decide(exact, cover.get(best, 0.0), best, TAU_DER, TAU_DUP, declared_parent)
-        t3 = time.perf_counter()
-        return d, tree, [f.fingerprints for f in fps], {"fingerprint_ms": 1e3 * (t1 - t0),
-                                                       "lookup_ms": 1e3 * (t2 - t1), "decide_ms": 1e3 * (t3 - t2),
-                                                       "files": len(files), "coverage": dict(cover)}
-
-
-def mutate_project(files, name, rng):
-    out = {}
-    for p, s in files.items():
-        try:
-            out[p] = ct.apply(name, s, rng)
-        except Exception:
-            out[p] = s
-    return out
+def fork_of(files: dict[str, str], host, rng) -> list:
+    """The parent's files, 30 % of them extended with new statements, plus at least 40 % new code."""
+    edit = set(rng.sample(sorted(files), max(1, round(0.3 * len(files)))))
+    changed = transform_project({p: files[p] for p in sorted(edit)}, "T3a_insert", rng)    # sorted: sets have no fixed order
+    own = SK.project((p, changed.get(p, s)) for p, s in files.items())
+    size, extra, added = sum(f.n_tokens for f in own), [], 0
+    for f in host:
+        extra.append(f)
+        added += f.n_tokens
+        if added >= 0.4 * size:
+            break
+    return own + extra
 
 
 def main():
-    t_start = time.time()
+    t0 = time.time()
     rng = random.Random(SEED + 5)
-    genesis = projects_in(STDLIB)
-    third = projects_in(SITE, include={"numpy", "matplotlib", "PIL", "web3", "pydantic", "imageio", "aiohttp",
-                                       "websockets", "cryptography", "joblib", "urllib3", "packaging", "eth_account",
-                                       "tqdm", "requests", "scipy", "sklearn", "skimage", "networkx", "nltk",
-                                       "eth", "eth_tester", "eth_utils", "eth_abi", "hexbytes", "rlp",
-                                       "fontTools", "pygments", "docutils", "jinja2", "pytest", "_pytest",
-                                       "pluggy", "certifi", "idna", "charset_normalizer", "yaml", "attr",
-                                       "attrs", "multidict", "yarl", "aiosignal", "frozenlist", "pydantic_core",
-                                       "dateutil", "pytz", "kiwisolver", "cycler", "pyparsing", "contourpy",
-                                       "threadpoolctl", "lazy_loader", "tifffile", "solcx", "trie", "ckzg",
-                                       "eth_keys", "eth_keyfile", "eth_hash", "eth_typing", "cytoolz", "toolz",
-                                       "parsimonious", "regex", "bitarray", "sortedcontainers", "py_ecc",
-                                       "Crypto", "Cryptodome", "annotated_types", "typing_inspection"})
-    rng.shuffle(third)
-    print(f"genesis packages {len(genesis)}, third-party packages {len(third)}", flush=True)
-    indep_pool, host_pool = third[: len(third) // 2], third[len(third) // 2:]
+    d, bg, reg, cal, test, small = load()
+    entry_of = {e["name"]: e for e in json.load(open(os.path.join(RESULTS, "pypi_corpus.json")))["top"]}
+    genesis = reg[:GENESIS]
+    spare = reg[GENESIS:]                                     # hosts for forks; never registered under their own name
+    hosts_used = set(independent(d, test, reg)[:N_SOURCES])    # packages in which Experiment 6 hides copies
+    indep = [n for n in independent(d, test, genesis + [n for n in test]) if n not in hosts_used][:N_INDEPENDENT]
+    cal_i = independent(d, cal, genesis + spare + test)
+    B = Background([pool(d[n]["own"]) for n in bg])
+    calib = Calibration(B, [pool(d[n]["own"]) for n in cal_i], alpha=ALPHA)
+    index = ProjectIndex(B, calib)
+    registry = Registry(index)
+    cfg = OracleConfig(alpha=ALPHA)
+    print(f"{len(cal_i)} calibration projects, {len(indep)} independent submissions  [{time.time() - t0:.0f} s]", flush=True)
 
     env = H.new_env()
-    gov = env.accounts[0]
-    chain_id = env.w3.eth.chain_id
-    probe = Committee.generate(M, chain_id, "0x" + "00" * 20, seed=21)
-    reg, _ = H.deploy(env, probe.addresses, T, sender=gov)
-    cm = Committee(probe.accounts, chain_id, reg.address)
-    oracle = Oracle()
-    token_of = {}
-    log = []
-    pid_counter = [0]
+    acc = env.accounts
+    probe = Committee.generate(M, env.w3.eth.chain_id, "0x" + "00" * 20, seed=21)
+    reg_c, _ = H.deploy(env, probe.addresses, T, contest_window=WINDOW, validity=10 ** 6, config=cfg.digest())
+    cm = Committee(probe.accounts, env.w3.eth.chain_id, reg_c.address)
+    commit_at: dict[bytes, int] = {}
+    node = VerifierNode(registry, WINDOW, lambda c: commit_at.get(c, 0))
+    token_of, log, times = {}, [], defaultdict(list)
 
-    def process(kind, name, files, expected, declared_parent_pid=None, creator=None):
-        creator = creator or env.accounts[1 + rng.randrange(8)]
-        d, tree, fps, timing = oracle.evaluate(files, declared_parent_pid)
-        rec = {"kind": kind, "name": name, "expected": expected, "verdict": d.verdict.name, "score": d.score,
-               "match": d.match, "reason": d.reason, **timing}
-        if d.verdict in (Verdict.ORIGINAL, Verdict.DERIVATIVE):
-            parent_tok = token_of.get(d.match, 0) if d.verdict == Verdict.DERIVATIVE else 0
-            meta = json.dumps({"name": name, "files": sorted(files), "root": tree.root.hex()}).encode()
-            t0 = time.perf_counter()
-            sketch = hashlib.sha256(np.unique(np.concatenate(fps)).tobytes()).digest()
-            salt = secrets.token_bytes(32)
-            meta_hash = hashlib.sha256(meta).digest()
-            r1 = H.send(env, reg.functions.commit(H.commitment(tree.root, meta_hash, creator, salt)), creator)
+    def commit(job):
+        files, who = job["files"], acc[1 + rng.randrange(8)]
+        t1 = time.perf_counter()
+        tree, sk = merkle(files), sketch_tree(files).root
+        sketch = pool(files)
+        times["roots_and_pooling_ms"].append(1e3 * (time.perf_counter() - t1))
+        meta = json.dumps({"name": job["name"], "files": len(files), "root": tree.root.hex()}).encode()
+        salt, mh = secrets.token_bytes(32), H.hashlib.sha256(meta).digest()
+        c = H.commitment(tree.root, sk, mh, who, salt)
+        r = H.send(env, reg_c.functions.commit(c), who)
+        commit_at[c] = r["blockNumber"]
+        job.update(tree=tree, sk=sk, meta=meta, mh=mh, salt=salt, who=who, c=c, gas_commit=r["gasUsed"],
+                   sub=Submission(c, who, tree.root, sketch, job.get("parent")))
+        node.receive(job["sub"])
+
+    def finish(job):
+        h = env.block()
+        t1 = time.perf_counter()
+        dec = node.sign(job["sub"], h)
+        times["verdict_ms"].append(1e3 * (time.perf_counter() - t1))
+        reviewed = len(dec.review)
+        if dec.reason == "needs a review":                  # no calibration project shares code with a submission (see above),
+            node.cleared.add(job["c"])                      # so a reviewer releases the work
+            dec = node.sign(job["sub"], h)
+        rec = {"kind": job["kind"], "name": job["name"], "expected": job["expected"], "verdict": dec.verdict.name, "reason": dec.reason,
+               "match": None if dec.match is None or dec.match.project is None else names[dec.match.project],
+               "p_value": None if dec.match is None else dec.match.p_value,
+               "source": job.get("source"), "files": len(job["files"]), "review": reviewed}
+        if dec.verdict in (Verdict.ORIGINAL, Verdict.DERIVATIVE):
+            parent = token_of[job["parent"]] if dec.verdict == Verdict.DERIVATIVE else 0
             t1 = time.perf_counter()
-            dl = env.now() + 3600
-            sigs = cm.attest(cm.accounts[:T], root=tree.root, sketch_digest=sketch, meta_hash=meta_hash,
-                             creator=creator, verdict=int(d.verdict), parent=parent_tok, tree_size=tree.size,
-                             deadline=dl)
-            t2 = time.perf_counter()
-            args = H.reveal_args(tree.root, sketch, meta_hash, salt, tree.size, int(d.verdict), parent_tok, dl,
-                                 "ipfs://" + cid_v1_raw(meta))
-            r2 = H.send(env, reg.functions.reveal(args, sigs), creator)
-            tok = reg.events.Registered().process_receipt(r2)[0]["args"]["tokenId"]
-            pid = pid_counter[0]
-            pid_counter[0] += 1
+            sigs = cm.attest(cm.accounts[:T], commitment=job["c"], verdict=int(dec.verdict), parent=parent, tree_size=job["tree"].size,
+                             snapshot=h, oracle_config=cfg.digest())
+            times["five_signatures_ms"].append(1e3 * (time.perf_counter() - t1))
+            args = H.reveal_args(job["tree"].root, job["sk"], job["mh"], job["salt"], job["tree"].size, int(dec.verdict), parent, h,
+                                 "ipfs://" + cid_v1_raw(job["meta"]))
+            env.mine(1)
+            r = H.send(env, reg_c.functions.reveal(args, sigs), job["who"])
+            tok = reg_c.events.Registered().process_receipt(r)[0]["args"]["tokenId"]
+            t1 = time.perf_counter()
+            pid = registry.add(job["tree"].root, job["sub"].sketch)
+            times["index_and_recalibration_ms"].append(1e3 * (time.perf_counter() - t1))
             token_of[pid] = tok
-            oracle.add(pid, fps, tree.root)
-            # on-chain verification of one random file of the project
-            i = rng.randrange(tree.size)
-            path = sorted(files)[i]
-            dig = hashlib.sha256(files[path].encode()).digest()
-            ok = reg.functions.verifyFile(tok, path, dig, i, tree.proof(i)).call()
-            bad = reg.functions.verifyFile(tok, path, hashlib.sha256(b"tampered").digest(), i, tree.proof(i)).call()
-            rec.update({"registered": True, "token": tok, "pid": pid, "gas_commit": r1["gasUsed"],
-                        "gas_reveal": r2["gasUsed"], "sign_ms_total": 1e3 * (t2 - t1),
-                        "file_proof_ok": bool(ok), "tampered_rejected": not bad, "tree_size": tree.size})
+            names.append(job["name"])
+            fs = sorted(job["files"], key=lambda f: f.path)
+            i = rng.randrange(len(fs))
+            check = lambda dg: reg_c.functions.verifyFile(tok, fs[i].path, fs[i].size, dg, i, job["tree"].proof(i)).call()
+            rec.update(registered=True, project=pid, gas_commit=job["gas_commit"], gas_reveal=r["gasUsed"], file_ok=check(fs[i].digest),
+                       tampered_rejected=not check(b"\x01" * 32))
+            job["pid"] = pid
         else:
-            rec.update({"registered": False})
+            rec["registered"] = False
+        node.pending.pop(job["c"], None)
         log.append(rec)
-        return rec
 
-    # 1) genesis: standard-library packages, registered in order through the same pipeline
-    gen_pid = {}
-    for name, files in genesis:
-        r = process("genesis", name, files, "ORIGINAL")
-        if r["registered"]:
-            gen_pid[name] = r["pid"]
-    print("genesis registered", len(gen_pid), "of", len(genesis),
-          "flagged:", [(x["name"], x["verdict"], round(x["score"], 2)) for x in log if not x["registered"]],
-          flush=True)
+    def run(jobs):
+        for k in range(0, len(jobs), BATCH):
+            batch = jobs[k:k + BATCH]
+            for j in batch:
+                commit(j)
+            env.mine(WINDOW)
+            for j in batch:
+                finish(j)
 
-    # 2) submissions (shuffled stream)
-    reg_names = [n for n, _ in genesis if n in gen_pid]
-    files_of = dict(genesis)
-    subs = []
-    srcs = rng.sample(reg_names, min(24, len(reg_names)))
-    for i, n in enumerate(srcs):
-        f = files_of[n]
-        kind = ["copy_T1b", "copy_T2a", "copy_T3d", "partial40", "fork_declared", "fork_undeclared"][i % 6]
-        subs.append((kind, n))
-    for i, n in enumerate(rng.sample(reg_names, min(24, len(reg_names)))):
-        kind = ["copy_T2a", "copy_T3d", "partial40", "fork_declared", "fork_undeclared", "copy_T1b"][i % 6]
-        subs.append((kind, n))
-    for name, files in indep_pool[:40]:
-        subs.append(("independent", name))
-    rng.shuffle(subs)
-    indep_files = dict(indep_pool)
-    hosts = list(host_pool)
+    names: list[str] = []
+    gen = [{"kind": "genesis", "name": n, "files": d[n]["own"], "expected": "ORIGINAL"} for n in genesis]
+    run(gen)
+    pid_of = {j["name"]: j["pid"] for j in gen if "pid" in j}
+    print("genesis:", Counter(r["verdict"] for r in log), [(r["name"], r["match"]) for r in log if not r["registered"]], f"[{time.time() - t0:.0f} s]", flush=True)
 
-    for kind, n in subs:
-        if kind == "independent":
-            process(kind, n, indep_files[n], "ORIGINAL")
-            continue
-        src = files_of[n]
-        if kind.startswith("copy_"):
-            t = {"copy_T1b": "T1b_relayout", "copy_T2a": "T2a_rename", "copy_T3d": "T3d_heavy"}[kind]
-            process(kind, n, mutate_project(src, t, rng), "DUPLICATE")
-        elif kind == "partial40":
-            hname, hfiles = hosts[rng.randrange(len(hosts))]
-            keep = rng.sample(sorted(src), max(1, round(0.4 * len(src))))
-            files = dict(hfiles)
-            for p in keep:
-                files["borrowed_" + p] = src[p]
-            process(kind, f"{hname}+40%{n}", files, "DUPLICATE")
-        else:
-            # a genuine derivative: the parent's files (30 % of them extended with new statements)
-            # plus new modules taken from an unrelated host project (>= 40 % of the parent's size)
-            files = {}
-            edited = set(rng.sample(sorted(src), max(1, round(0.3 * len(src)))))
-            for p, s_ in src.items():
-                files[p] = mutate_project({p: s_}, "T3a_insert", rng)[p] if p in edited else s_
-            size = sum(len(s_) for s_ in src.values())
-            added = 0
-            for hname, hfiles in rng.sample(hosts, len(hosts)):
-                for p in sorted(hfiles):
-                    files[f"ext_{hname.replace(os.sep, '_')}_{p}"] = hfiles[p]
-                    added += len(hfiles[p])
-                    if added >= 0.4 * size:
-                        break
-                if added >= 0.4 * size:
-                    break
-            if kind == "fork_declared":
-                process(kind, n, files, "DERIVATIVE", declared_parent_pid=gen_pid[n])
-            else:
-                process(kind, n, files, "DUPLICATE")
+    src = [n for n in small if n in pid_of]
+    att = attacked(entry_of, small, None)
+    jobs = []
+    for a, (kind, v) in enumerate(att.items()):
+        for i in range(PER_ATTACK):
+            n = src[(a * 5 + i) % len(src)]
+            jobs.append({"kind": kind, "name": f"copy of {n}", "files": v[n], "expected": "DUPLICATE", "source": n})
+    hosts = iter(spare)
+    for i in range(N_FORKS):
+        n = src[i % len(src)]
+        for kind, declared in (("fork, parent declared", True), ("fork, parent not declared", False)):
+            jobs.append({"kind": kind, "name": f"fork of {n}", "files": fork_of(read_package(entry_of[n])[0], d[next(hosts)]["own"], rng),
+                         "expected": "DERIVATIVE" if declared else "DUPLICATE", "source": n, **({"parent": pid_of[n]} if declared else {})})
+    for i in range(N_SIBLINGS):
+        n = src[-1 - i]
+        for s in (1, 2):
+            jobs.append({"kind": "sibling forks, parent declared", "name": f"sibling {s} of {n}", "source": n, "parent": pid_of[n],
+                         "files": fork_of(read_package(entry_of[n])[0], d[next(hosts)]["own"], rng), "expected": "DERIVATIVE"})
+    for i in range(N_WRONG):
+        n, other = src[i], src[-1 - i]
+        jobs.append({"kind": "copy declaring a false parent", "name": f"copy of {n} as fork of {other}", "source": n, "parent": pid_of[other],
+                     "files": att["renaming (T2a)"][n], "expected": "DUPLICATE"})
+    jobs += [{"kind": "independent package", "name": n, "files": d[n]["own"], "expected": "ORIGINAL"} for n in indep]
+    rng.shuffle(jobs)
+    run(jobs)
 
-    # summary
-    kinds = sorted({x["kind"] for x in log})
     summary = {}
-    for k in kinds:
-        xs = [x for x in log if x["kind"] == k]
-        verdicts = defaultdict(int)
-        for x in xs:
-            verdicts[x["verdict"]] += 1
-        correct = sum(x["verdict"] == x["expected"] for x in xs)
-        summary[k] = {"n": len(xs), "verdicts": dict(verdicts), "correct": correct,
-                      "accuracy": correct / len(xs)}
-    regd = [x for x in log if x["registered"]]
-    perf = {
-        "fingerprint_ms_per_project_median": st.median(x["fingerprint_ms"] for x in log),
-        "lookup_ms_per_project_median": st.median(x["lookup_ms"] for x in log),
-        "files_per_project_median": st.median(x["files"] for x in log),
-        "sign_ms_per_attestation_median": st.median(x["sign_ms_total"] for x in regd),
-        "gas_commit_mean": st.mean(x["gas_commit"] for x in regd),
-        "gas_reveal_mean": st.mean(x["gas_reveal"] for x in regd),
-        "file_proofs_ok": all(x["file_proof_ok"] for x in regd),
-        "tampered_rejected": all(x["tampered_rejected"] for x in regd),
-        "registered_total": len(regd),
-        "registry_files": len(oracle.files),
-    }
-    print(json.dumps(summary, indent=1))
-    print(json.dumps(perf, indent=1))
-    errors = [(x["kind"], x["name"], x["verdict"], round(x["score"], 3)) for x in log
-              if x["kind"] != "genesis" and x["verdict"] != x["expected"]]
-    print("errors", errors)
-    save_json("exp5_pipeline.json", {"env": env_info(), "config": {
-        "tau_file": TAU_FILE, "tau_der": TAU_DER, "tau_dup": TAU_DUP, "lambda": LAM, "max_df": MAX_DF,
-        "committee": [M, T], "genesis_packages": len(genesis), "third_party_packages": len(third)},
-        "summary": summary, "perf": perf, "errors": errors, "log": log, "runtime_s": time.time() - t_start})
+    for k in dict.fromkeys(r["kind"] for r in log):
+        xs = [r for r in log if r["kind"] == k]
+        ok = sum(r["verdict"] == r["expected"] for r in xs)
+        summary[k] = {"n": len(xs), "verdicts": dict(Counter(r["verdict"] for r in xs)), "as_expected": ok, "ci": list(wilson_ci(ok, len(xs))),
+                      # the closest registered work is the source or one of its registered forks
+                      "attributed": sum((r["match"] or "").split(" of ")[-1].split(" as fork")[0] == r["source"]
+                                        for r in xs if r["source"] and r["verdict"] == "DUPLICATE")}
+        print(f"{k:34s}", summary[k], flush=True)
+    done = [r for r in log if r["registered"]]
+    stream = [r for r in log if r["kind"] != "genesis"]
+    perf = {"registered": len(done), "reviews_genesis": sum(r["review"] > 0 for r in log if r["kind"] == "genesis"),
+            "reviews_stream": sum(r["review"] > 0 for r in stream), "stream": len(stream), "gas_commit_mean": st.mean(r["gas_commit"] for r in done), "gas_reveal_mean": st.mean(r["gas_reveal"] for r in done),
+            "files_ok": all(r["file_ok"] for r in done), "tampered_rejected": all(r["tampered_rejected"] for r in done),
+            **{k: st.median(v) for k, v in times.items()}}
+    print(perf)
+    for r in log:
+        if r["kind"] != "genesis" and r["verdict"] != r["expected"]:
+            print("  unexpected:", {k: r[k] for k in ("kind", "name", "verdict", "reason", "match")})
+    save_json("exp5_pipeline.json", {"env": env_info(), "config": {"committee": [M, T], "window": WINDOW, "genesis": GENESIS, "alpha": ALPHA,
+              "calibration": len(cal_i), "oracle_config": cfg.digest().hex()}, "summary": summary, "perf": perf, "log": log,
+              "runtime_s": time.time() - t0})
 
 
 if __name__ == "__main__":

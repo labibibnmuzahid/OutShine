@@ -11,6 +11,7 @@ nltk==3.10.4
 cryptography==51.0.1
 matplotlib==3.11.2
 eth-account==0.14.0
+coincurve==21.0.0
 web3==8.0.0
 eth-tester==0.14.0b1
 py-evm==0.12.1b1

@@ -31,36 +31,37 @@
 % ---------------------------------------------------------------- problem panel
 \node[head, text=osorange] at (0,3.85) {Problem};
 \node[text width=3.45cm, align=left, anchor=north west] (prob) at (0,3.6) {
-  Code, designs and reports are copied, lightly edited and presented as one's own work.\\[5pt]
-  \textbf{Hash-only registries}\\[2pt]
-  \textcolor{osorange}{$\times$} accept an edited copy, because its hash is new\\[2pt]
-  \textcolor{osorange}{$\times$} prove only that some account registered a file first\\[2pt]
-  \textcolor{osorange}{$\times$} let anyone who sees a pending registration front-run it
+  Projects are copied, rewritten by hand or by a language model, and presented as one's own.\\[5pt]
+  \textbf{Registries of hashes}\\[2pt]
+  \textcolor{osorange}{$\times$} accept every edited copy\\[5pt]
+  \textbf{Registries that compare}\\[2pt]
+  \textcolor{osorange}{$\times$} a corrupt reviewer leaks a project before it is registered\\[2pt]
+  \textcolor{osorange}{$\times$} false alarms grow with the registry
 };
 
 % ---------------------------------------------------------------- method panel
 \node[head, text=osblue] at (4.05,3.85) {OutShine};
-\node[stepbox, anchor=north west] (s1) at (4.05,3.6) {\textbf{Commit}\\[1pt] SHA-256 Merkle root $R$ over all files, hidden in a salted commitment bound to the creator's address};
-\node[stepbox, anchor=north west] (s2) at (8.45,3.6) {\textbf{Verify}\\[1pt] oracle matches the project's code fingerprints, word shingles and RPF-256 image hashes; calibrated thresholds};
-\node[stepbox, anchor=north west] (s3) at (8.45,1.55) {\textbf{Attest}\\[1pt] a $t$-of-$m$ committee signs an EIP-712 verdict bound to the creator's address};
-\node[stepbox, anchor=north west] (s4) at (4.05,1.55) {\textbf{Reveal and mint}\\[1pt] the contract checks the quorum and mints a soulbound ERC-5192 token; disputes and key recovery};
+\node[stepbox, anchor=north west] (s1) at (4.05,3.6) {\textbf{Commit first}\\[1pt] the creator commits to the project on the ledger and only then sends it to the committee};
+\node[stepbox, anchor=north west] (s2) at (8.45,3.6) {\textbf{Contest window}\\[1pt] verifiers learn of all competing works; the earliest commitment wins};
+\node[stepbox, anchor=north west] (s3) at (8.45,1.55) {\textbf{Compare and attest}\\[1pt] three views, pooled over all files, give one p-value; more than 2/3 of the committee must sign};
+\node[stepbox, anchor=north west] (s4) at (4.05,1.55) {\textbf{Reveal and mint}\\[1pt] the contract checks window and quorum and mints a soulbound token; disputes and key recovery};
 \foreach \s/\n in {s1/1,s2/2,s3/3,s4/4} {\node[num] at (\s.north west) {\n};}
 \draw[arr] (s1.east) -- (s2.west);
 \draw[arr] (s2.south) -- (s3.north);
 \draw[arr] (s3.west) -- (s4.east);
 \node[draw=osgrey, fill=osgreyL, rounded corners=2pt, anchor=north west, text width=8.0cm, align=center,
       inner sep=3pt] (ledger) at (4.05,-0.3)
-  {Ethereum-compatible ledger (consortium PBFT or public L1/L2); metadata on IPFS};
+  {proved, model-checked with TLC, and tested on a local blockchain (364k gas per registration)};
 
 % ---------------------------------------------------------------- results panel
 \node[head, text=osgreen!80!black] at (12.85,3.85) {Measured results};
 \node[res] (r) at (12.85,3.6) {
-  \textbf{Code:} 97--100\% of edited whole-file copies flagged at 0.2\% false positives; exact hashing caught only verbatim copies\\[4pt]
-  \textbf{Documents:} all reformatted, lightly paraphrased, shuffled and edited copies at 1.2\% false positives\\[4pt]
-  \textbf{Images:} $\geq$99.6\% of copies for 14 of 16 attacks at 1.6\% false positives\\[4pt]
-  \textbf{Front-running:} 0 of 200 registrations stolen (hash-only baseline: 200 of 200)\\[4pt]
-  \textbf{Cost:} 355k gas per registration; simulated 31-validator BFT network commits in $<$0.5\,s\\[4pt]
-  \textcolor{osgrey}{\textbf{Limits:} template-based designs; works stolen before their author registers}
+  \textbf{Leak attack:} 0 of 50 copies registered (without the window: 50 of 50)\\[4pt]
+  \textbf{False alarms} with 400 real packages registered: 1.4\% on average (fixed threshold: 18.1\%)\\[4pt]
+  \textbf{Plagiarism by people:} 83\% found (Dolos 42\%, JPlag 19\%)\\[4pt]
+  \textbf{Whole projects} copied, renamed, edited or hidden in others: 60 of 60 rejected\\[4pt]
+  \textbf{Evolved software:} 76\% recognized after five to six years (identical files: 3\%)\\[4pt]
+  \textcolor{osgrey}{\textbf{Limits:} short excerpts; templates; works stolen before their author commits}
 };
 
 % ---------------------------------------------------------------- separators

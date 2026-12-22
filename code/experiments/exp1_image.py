@@ -12,8 +12,8 @@ from __future__ import annotations
 
 import glob
 import os
+import pickle
 import random
-import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
@@ -21,9 +21,9 @@ import numpy as np
 from PIL import Image
 from skimage.metrics import structural_similarity
 
-from common import DATA, SEED, env_info, evaluate_queries, save_json
+from common import ALPHA, DATA, SEED, env_info, evaluate_queries, save_json
 import image_transforms as it
-from outshine.fingerprint.image_fp import ImageFingerprinter, phash
+from outshine.fingerprint.image_fp import ImageFingerprinter
 
 FP = ImageFingerprinter()
 
@@ -114,8 +114,8 @@ def ssim_pair(orig: bytes, att: bytes) -> float:
                                        data_range=255.0))
 
 
-def run():
-    t_start = time.perf_counter()
+def corpus():
+    """Registry, independent images and attacked queries (deterministic; shared with Experiment 10)."""
     rng = random.Random(SEED)
     photo_paths = sorted(glob.glob(os.path.join(DATA, "flower_photos", "*", "*.jpg")))
     photos = [open(p, "rb").read() for p in photo_paths]
@@ -143,10 +143,6 @@ def run():
           [("design", f"design_{i + 1}", designs[i], design_fp[i]) for i in de_reg]
     indep = [("photo", photo_paths[i], photos[i], photo_fp[i]) for i in ph_ind] + \
             [("design", f"design_{i + 1}", designs[i], design_fp[i]) for i in de_ind]
-    M = matrices([r[3] for r in reg])
-    raw = {r[3].digest_raw for r in reg}
-    canon = {r[3].digest_canonical for r in reg}
-
     orig_idx = list(range(250)) + list(range(2000, 2150))  # registry positions of originals
     jobs, meta = [], []
     for oi in orig_idx:
@@ -155,6 +151,29 @@ def run():
             meta.append((oi, t))
     attacked = pmap(_attack, jobs)
     q_fp = pmap(_fp, attacked)
+    info = {"n_photos_raw": len(photos), "photo_near_duplicates_removed": n_photo_dups, "n_registry": len(reg),
+            "n_registry_photos": len(ph_reg), "n_registry_designs": len(de_reg), "n_independent": len(indep),
+            "n_originals": len(orig_idx), "n_plagiarised_queries": len(meta), "fingerprint_ms_per_image": fp_ms}
+    return reg, indep, meta, attacked, q_fp, info
+
+
+def shared_corpus():
+    """The corpus takes a while to build; it is kept for Experiment 10."""
+    path = os.path.join(DATA, "exp10_corpus.pkl")
+    if not os.path.exists(path):
+        with open(path + ".part", "wb") as fh:
+            pickle.dump(corpus(), fh, protocol=5)
+        os.replace(path + ".part", path)
+    with open(path, "rb") as fh:
+        return pickle.load(fh)
+
+
+def run():
+    t_start = time.perf_counter()
+    reg, indep, meta, attacked, q_fp, info = shared_corpus()
+    M = matrices([r[3] for r in reg])
+    raw = {r[3].digest_raw for r in reg}
+    canon = {r[3].digest_canonical for r in reg}
 
     methods = ["raw_sha256", "canon_sha256", "ahash", "dhash", "phash", "rpf_asym", "rpf", "phash256", "rpf256",
                "outshine_image"]
@@ -195,9 +214,9 @@ def run():
                                         "attributed_to": reg[neg_arg[i]][1]} for s, i in tops]
 
     # ---------------------------------------------------- evasion / robustness sweeps
-    thr_p = res["phash"]["all"]["thresholds"]["0.01"]["t"]
-    thr_r = res["rpf"]["all"]["thresholds"]["0.01"]["t"]
-    thr_r256 = res["rpf256"]["all"]["thresholds"]["0.01"]["t"]
+    thr_p = res["phash"]["all"]["thresholds"][str(ALPHA)]["t"]
+    thr_r = res["rpf"]["all"]["thresholds"][str(ALPHA)]["t"]
+    thr_r256 = res["rpf256"]["all"]["thresholds"][str(ALPHA)]["t"]
     sub = list(range(100)) + list(range(2000, 2050))
     sweeps = {
         "rotate": [0, 1, 2, 3, 5, 7, 10, 15, 20, 30],
@@ -222,12 +241,9 @@ def run():
             sweep_res[kind].append({"value": v, "phash_tpr": float(np.mean(det_p)), "rpf_tpr": float(np.mean(det_r)),
                                     "rpf256_tpr": float(np.mean(det_r256)), "ssim_mean": float(np.mean(ss))})
     out = {"env": env_info(),
-           "config": {"n_photos_raw": len(photos), "photo_near_duplicates_removed": n_photo_dups,
-                      "n_registry": len(reg), "n_registry_photos": len(ph_reg), "n_registry_designs": len(de_reg),
-                      "n_independent": len(indep), "n_originals": len(orig_idx), "n_plagiarised_queries": len(meta),
-                      "fingerprint_ms_per_image": fp_ms, "lookup_ms_per_query": lookup_ms,
+           "config": {**info, "lookup_ms_per_query": lookup_ms,
                       "runtime_s": time.perf_counter() - t_start,
-                      "thresholds_1pct": {"phash": thr_p, "rpf": thr_r, "rpf256": thr_r256}},
+                      "thresholds": {"phash": thr_p, "rpf": thr_r, "rpf256": thr_r256}},
            "results": res, "sweeps": sweep_res}
     save_json("exp1_image.json", out)
     return out
@@ -264,13 +280,13 @@ if __name__ == "__main__":
               "outshine_image"]:
         for dom in ("photo", "design"):
             y = r[m][dom]
-            print(f"   [{dom}] AUC={y['auc_all']:.4f} testFPR={y['thresholds']['0.01']['test_fpr']:.3f} "
-                  + " ".join(f"{t.split('_')[0]}={y['per_transform'][t]['tpr@0.01']:.2f}" for t in y['per_transform']))
+            print(f"   [{dom}] AUC={y['auc_all']:.4f} testFPR={y['thresholds'][str(ALPHA)]['test_fpr']:.3f} "
+                  + " ".join(f"{t.split('_')[0]}={y['per_transform'][t][f'tpr@{ALPHA}']:.2f}" for t in y['per_transform']))
         x = r[m]["all"]
         pt = x["per_transform"]
-        print(f"{m:14s} AUC={x['auc_all']:.4f} thr={x['thresholds']['0.01']['t']:.2f} "
-              f"testFPR={x['thresholds']['0.01']['test_fpr']:.3f} ",
-              " ".join(f"{t.split('_')[0]}={pt[t]['tpr@0.01']:.2f}" for t in pt))
+        print(f"{m:14s} AUC={x['auc_all']:.4f} thr={x['thresholds'][str(ALPHA)]['t']:.2f} "
+              f"testFPR={x['thresholds'][str(ALPHA)]['test_fpr']:.3f} ",
+              " ".join(f"{t.split('_')[0]}={pt[t][f'tpr@{ALPHA}']:.2f}" for t in pt))
     print(r["_top_independent_matches"])
     for k, v in o["sweeps"].items():
         print(k, [(s["value"], round(s["phash_tpr"], 2), round(s["rpf_tpr"], 2), round(s["rpf256_tpr"], 2), round(s["ssim_mean"], 2)) for s in v])

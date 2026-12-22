@@ -2,12 +2,12 @@
 
 Five highlights of at most 85 characters each, as Elsevier and several other publishers require. IEEE Access does not ask for highlights; use them for journals that do, or in announcements of the article.
 
-- Similarity-aware registry flags edited copies that hash-only registries accept
-- Salted commit-reveal with EIP-712 quorums stopped all 200 front-running attempts
-- Code detector flagged 97-100% of edited whole-file copies at 0.2% false positives
-- Robust image fingerprint caught at least 99.6% of copies in 14 of 16 photo attacks
-- Registration costs 355k gas; simulated 31-validator BFT finality is under 0.5 s
+- Contest window and Byzantine quorums stop copies that leak during review
+- Conformal calibration bounds false alarms at every registry size
+- Finds 83% of programs plagiarized by people; Dolos finds 42% and JPlag 19%
+- On 1,500 PyPI packages, fixed thresholds reach 18% false alarms, OutShine 1.4%
+- Protocol is proved and model-checked; a registration costs 364k gas
 
 ## One-sentence summary
 
-OutShine registers technology projects on a blockchain only after a calibrated similarity check and a committee quorum, so it catches edited copies that hash-only registries accept, at measured error rates, and blocks front-running attacks.
+OutShine registers technology projects on a blockchain only after a similarity check whose false-alarm rate is bounded at every registry size, and its contest window and Byzantine quorums keep leaked or front-run copies from being registered first.

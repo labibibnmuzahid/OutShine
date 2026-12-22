@@ -4,6 +4,12 @@ Every committee member re-runs the deterministic fingerprinting and
 similarity check and signs the same typed-data message; the registry contract
 recovers the signers with ``ecrecover`` and requires at least ``threshold``
 distinct members (signatures are submitted in increasing signer order).
+
+An attestation covers the commitment c = SHA-256(root || sketch digest ||
+metadata digest || creator || salt) rather than its parts, so it can be used
+once, by one account, for one project.  It also names the block at which the
+oracle evaluated the project and the digest of the oracle configuration, so
+the verdict can be recomputed by anyone who holds the sketches.
 """
 
 from __future__ import annotations
@@ -14,18 +20,16 @@ from typing import List, Sequence
 from eth_account import Account
 from eth_account.messages import encode_typed_data
 
-DOMAIN_NAME, DOMAIN_VERSION = "OutShineRegistry", "1"
+DOMAIN_NAME, DOMAIN_VERSION = "OutShineRegistry", "2"
 
 ATTESTATION_TYPES = {
     "Attestation": [
-        {"name": "root", "type": "bytes32"},
-        {"name": "sketchDigest", "type": "bytes32"},
-        {"name": "metaHash", "type": "bytes32"},
-        {"name": "creator", "type": "address"},
+        {"name": "commitment", "type": "bytes32"},
         {"name": "verdict", "type": "uint8"},
         {"name": "parent", "type": "uint256"},
         {"name": "treeSize", "type": "uint32"},
-        {"name": "deadline", "type": "uint64"},
+        {"name": "snapshot", "type": "uint64"},
+        {"name": "oracleConfig", "type": "bytes32"},
     ]
 }
 RESOLUTION_TYPES = {
@@ -71,11 +75,11 @@ class Committee:
         sigs = [(int(a.address, 16), a.sign_message(msg).signature) for a in signers]
         return [s for _, s in sorted(sigs)]  # increasing signer address
 
-    def attest(self, signers: Sequence, *, root: bytes, sketch_digest: bytes, meta_hash: bytes, creator: str,
-               verdict: int, parent: int, tree_size: int, deadline: int) -> List[bytes]:
+    def attest(self, signers: Sequence, *, commitment: bytes, verdict: int, parent: int, tree_size: int,
+               snapshot: int, oracle_config: bytes) -> List[bytes]:
         return self._sign(signers, "Attestation", ATTESTATION_TYPES, {
-            "root": root, "sketchDigest": sketch_digest, "metaHash": meta_hash, "creator": creator,
-            "verdict": verdict, "parent": parent, "treeSize": tree_size, "deadline": deadline})
+            "commitment": commitment, "verdict": verdict, "parent": parent, "treeSize": tree_size,
+            "snapshot": snapshot, "oracleConfig": oracle_config})
 
     def resolution(self, signers: Sequence, *, token_id: int, upheld: bool, evidence: bytes, round_: int,
                    deadline: int):

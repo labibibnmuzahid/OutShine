@@ -2,7 +2,11 @@
 
 Registry          : ModApte *training* stories with >= 200 words.
 Plagiarised       : 9 PAN-style obfuscations x 300 registered originals.
-Independent       : ModApte *test* stories with >= 200 words (never registered).
+Independent       : ModApte *test* stories with >= 200 words (never registered). A
+                    secondary analysis leaves out those that share 10, 12, 15 or 20
+                    consecutive identical words with a registered story (mostly
+                    updates of recurring reports).
+Background        : 1,000 shorter stories that occur in no query (fingerprint weights).
 Score per query   : max similarity over the registry (argmax = attributed source).
 """
 
@@ -14,13 +18,15 @@ import time
 
 import numpy as np
 
-from common import SEED, env_info, evaluate_queries, save_json
+from common import ALPHA, SEED, env_info, evaluate_fused, evaluate_queries, resplit, save_json, shares_passage, without_reuse
 import text_transforms as tt
 from nltk.corpus import reuters
 from outshine.fingerprint import MinHasher, MinHashLSH, TextFingerprinter
 from outshine.fingerprint.index import InvertedIndex
+from outshine.oracle import Background, document
 
-MIN_WORDS = 200
+MIN_WORDS, N_ORIG, N_BACKGROUND, PASSAGES = 200, 300, 1000, (10, 12, 15, 20)
+VIEWS = ("shingles", "anchors")
 
 
 def load():
@@ -36,7 +42,7 @@ def load():
     return train, test, short
 
 
-def build(n_orig: int = 300):
+def build(n_orig: int = N_ORIG):
     rng = random.Random(SEED)
     train, test, short = load()
     tf = TextFingerprinter(3)
@@ -56,82 +62,88 @@ def build(n_orig: int = 300):
     idx = list(range(len(reg)))
     rng.shuffle(idx)
     originals = idx[:n_orig]
+    stream = lambda oi, t: random.Random((SEED * 7919 + oi * 31 + tt.TRANSFORMS.index(t)) & 0xFFFFFFFF)
+    hosts = {stream(oi, t).randrange(len(short)) for oi in idx[:N_ORIG] for t in tt.NEEDS_HOST}
+    background = [x for i, x in enumerate(short) if i not in hosts]
+    background = random.Random(SEED + 9).sample(background, min(N_BACKGROUND, len(background)))
     queries = []
     for oi in originals:
         for t in tt.TRANSFORMS:
-            r = random.Random((SEED * 7919 + oi * 31 + tt.TRANSFORMS.index(t)) & 0xFFFFFFFF)
+            r = stream(oi, t)
             host = r.randrange(len(short)) if t in tt.NEEDS_HOST else None
             q = tt.apply(t, reg[oi][1], r, vocab, short[host][1] if host is not None else None)
             queries.append((oi, t, q, host))
-    return reg, indep, queries
+    windows = lambda xs, k: [np.unique(TextFingerprinter(k).fingerprint(x).shingles) for _, x in xs]
+    remain = {f"{k} words": ~shares_passage(windows(indep, k), windows(reg, k)) for k in PASSAGES}
+    return reg, indep, queries, background, remain
 
 
-def score(reg, indep, queries, k: int = 3, lam: float = 32.0, max_df: float | None = 0.05, full: bool = True):
-    tf = TextFingerprinter(k)
+def tabulate(M_q, M_n, queries):
+    pos, att, neg = {}, {}, {}
+    for v in M_q:
+        best, arg = M_q[v].max(axis=1), M_q[v].argmax(axis=1)
+        pos[v], att[v] = {}, {}
+        for t in tt.TRANSFORMS:
+            i = [j for j, q in enumerate(queries) if q[1] == t]
+            pos[v][t], att[v][t] = best[i], np.array([arg[j] == queries[j][0] for j in i])
+        neg[v] = M_n[v].max(axis=1)
+    return pos, att, neg
+
+
+def score(reg, indep, queries, background, remain):
+    tf = TextFingerprinter(3)
     t0 = time.perf_counter()
-    reg_fp = [tf.fingerprint(t) for _, t in reg]
+    R = [tf.fingerprint(x) for _, x in reg]
     fp_ms = 1000 * (time.perf_counter() - t0) / len(reg)
-    sets = [x.shingles for x in reg_fp]
-    I_all = InvertedIndex(sets)
-    I_df = InvertedIndex(sets, max_df=max_df)
-    raw = {x.digest_raw for x in reg_fp}
-    canon = {x.digest_canonical for x in reg_fp}
-    sim_reg = np.array([x.simhash for x in reg_fp], dtype=np.uint64)
-
-    def q_scores(txt):
-        qf = tf.fingerprint(txt)
-        t1 = time.perf_counter()
-        s_df = I_df.scores(qf.shingles, lam)
-        lk = time.perf_counter() - t1
-        o = {"raw_sha256": float(qf.digest_raw in raw), "canon_sha256": float(qf.digest_canonical in canon),
-             "outshine": float(s_df["overlap"].max())}
-        arg = {"outshine": int(s_df["overlap"].argmax())}
-        if full:
-            s0 = I_all.scores(qf.shingles, 0.0)
-            o["jaccard"] = float(s0["jaccard"].max()); arg["jaccard"] = int(s0["jaccard"].argmax())
-            ham = np.bitwise_count(sim_reg ^ np.uint64(qf.simhash))
-            o["simhash"] = float(1.0 - ham.min() / 64.0); arg["simhash"] = int(ham.argmin())
-        return o, arg, lk
-
-    pos, att, neg, looks, neg_arg = {}, {}, {}, [], []
-    for oi, t, txt, host in queries:
-        o, arg, lk = q_scores(txt)
-        looks.append(lk)
-        for m, v in o.items():
-            pos.setdefault(m, {x: [] for x in tt.TRANSFORMS})[t].append(v)
-            att.setdefault(m, {x: [] for x in tt.TRANSFORMS})[t].append(arg.get(m, oi) == oi)
-    for _, txt in indep:
-        o, arg, lk = q_scores(txt)
-        looks.append(lk)
-        neg_arg.append(arg["outshine"])
-        for m, v in o.items():
-            neg.setdefault(m, []).append(v)
-    # proposed detector: exact-digest cascade then regularised shingle overlap
-    pos["outshine_text"], att["outshine_text"] = {}, {}
-    for t in tt.TRANSFORMS:
-        ex = np.maximum(np.array(pos["raw_sha256"][t]), np.array(pos["canon_sha256"][t]))
-        pos["outshine_text"][t] = list(np.where(ex > 0, 2.0, np.array(pos["outshine"][t])))
-        att["outshine_text"][t] = [bool(e) or a for e, a in zip(ex, att["outshine"][t])]
-    exn = np.maximum(np.array(neg["raw_sha256"]), np.array(neg["canon_sha256"]))
-    neg["outshine_text"] = list(np.where(exn > 0, 2.0, np.array(neg["outshine"])))
-    res = {}
+    Q, N = [tf.fingerprint(q[2]) for q in queries], [tf.fingerprint(x) for _, x in indep]
+    B = Background([document(x) for _, x in background])
+    dR = [document(x) for _, x in reg]
+    t0 = time.perf_counter()
+    M_q, M_n = B.score_matrix([document(q[2]) for q in queries], dR), B.score_matrix([document(x) for _, x in indep], dR)
+    look_ms = 1000 * (time.perf_counter() - t0) / (len(Q) + len(N))
+    # baselines: exact digests, resemblance of the shingle sets, SimHash
+    I = InvertedIndex([x.shingles for x in R])
+    sim_reg = np.array([x.simhash for x in R], dtype=np.uint64)
+    raw, canon = {x.digest_raw for x in R}, {x.digest_canonical for x in R}
+    for M, xs in ((M_q, Q), (M_n, N)):
+        M["jaccard"] = np.array([I.scores(x.shingles, 0.0)["jaccard"] for x in xs])
+        M["simhash"] = np.array([1.0 - np.bitwise_count(sim_reg ^ np.uint64(x.simhash)) / 64.0 for x in xs])
+    pos, att, neg = tabulate(M_q, M_n, queries)
+    for name, known, get in (("raw_sha256", raw, lambda x: x.digest_raw), ("canon_sha256", canon, lambda x: x.digest_canonical)):
+        hit = np.array([float(get(x) in known) for x in Q])
+        pos[name] = {t: hit[[j for j, q in enumerate(queries) if q[1] == t]] for t in tt.TRANSFORMS}
+        neg[name] = np.array([float(get(x) in known) for x in N])
+        att[name] = {t: np.ones(len(v), bool) for t, v in pos[name].items()}
+    res = {"_without_reuse": without_reuse(pos, neg, remain, VIEWS, tt.TRANSFORMS)}
+    top = np.argsort(-neg["shingles"])[:5]
+    res["_top_independent_matches"] = [{"doc": indep[i][0], "score": float(neg["shingles"][i]),
+                                        "attributed_to": reg[int(M_n["shingles"][i].argmax())][0]} for i in top]
+    for name, views in (("oracle", VIEWS), ("oracle_lexical", VIEWS[:1])):
+        fa = {t: np.any([att[v][t] for v in views], axis=0) for t in tt.TRANSFORMS}
+        res[name] = evaluate_fused(pos, neg, views, tt.TRANSFORMS, fa)
+    res["_resplit"] = resplit(pos, neg, VIEWS, tt.TRANSFORMS)
     for m in pos:
-        res[m] = evaluate_queries({t: np.array(v) for t, v in pos[m].items()}, np.array(neg[m]),
-                                  {t: np.array(v) for t, v in att[m].items()})
-        if full:
-            res[m]["pos_scores"] = {t: list(map(float, v)) for t, v in pos[m].items()}
-            res[m]["neg_scores"] = list(map(float, neg[m]))
-    res["_timing"] = {"fingerprint_ms_per_doc": fp_ms, "lookup_ms_per_query": 1000 * float(np.mean(looks))}
-    if full:
-        tops = sorted(((s_, i) for i, s_ in enumerate(neg["outshine"])), reverse=True)[:5]
-        res["_top_independent_matches"] = [{"doc": indep[i][0], "score": s_, "attributed_to": reg[neg_arg[i]][0]}
-                                           for s_, i in tops]
-    return res, reg_fp
+        res[m] = evaluate_queries(pos[m], neg[m], att[m])
+        res[m]["pos_scores"] = {t: list(map(float, v)) for t, v in pos[m].items()}
+        res[m]["neg_scores"] = list(map(float, neg[m]))
+    res["_timing"] = {"fingerprint_ms_per_doc": fp_ms, "lookup_ms_per_query": look_ms}
+    return res, R
+
+
+def sensitivity_of(reg, indep, queries, background, k):
+    """The shingle view alone for other shingle lengths."""
+    tf = TextFingerprinter(k)
+    fp = lambda xs: [{"shingles": np.unique(tf.fingerprint(x).shingles)} for x in xs]
+    B, R = Background(fp([x for _, x in background])), fp([x for _, x in reg])
+    pos, att, neg = tabulate(B.score_matrix(fp([q[2] for q in queries]), R), B.score_matrix(fp([x for _, x in indep]), R), queries)
+    o = evaluate_queries(pos["shingles"], neg["shingles"], att["shingles"])
+    tpr = {t: o["per_transform"][t][f"tpr@{ALPHA}"] for t in tt.TRANSFORMS}
+    return {"k": k, "auc_all": o["auc_all"], "tpr": tpr, "tpr_mean": float(np.mean(list(tpr.values()))), "test_fpr": o["thresholds"][str(ALPHA)]["test_fpr"]}
 
 
 def run(sensitivity: bool = True):
-    reg, indep, queries = build()
-    main, reg_fp = score(reg, indep, queries)
+    reg, indep, queries, background, remain = build()
+    main, reg_fp = score(reg, indep, queries, background, remain)
     tf = TextFingerprinter(3)
     mh = MinHasher(128, seed=SEED)
     reg_sig = [mh.signature(x.shingles) for x in reg_fp]
@@ -153,15 +165,10 @@ def run(sensitivity: bool = True):
     sens = {}
     if sensitivity:
         for k in (1, 2, 3, 4, 5):
-            r, _ = score(reg, indep, queries, k=k, full=False)
-            o = r["outshine"]
-            sens[f"k{k}"] = {"k": k, "auc_all": o["auc_all"],
-                             "tpr1": {t: o["per_transform"][t]["tpr@0.01"] for t in tt.TRANSFORMS},
-                             "tpr1_mean": float(np.mean([o["per_transform"][t]["tpr@0.01"] for t in tt.TRANSFORMS])),
-                             "test_fpr": o["thresholds"]["0.01"]["test_fpr"]}
+            sens[f"k{k}"] = sensitivity_of(reg, indep, queries, background, k)
     words = [len(t.split()) for _, t in reg]
     out = {"env": env_info(),
-           "config": {"shingle_k": 3, "lambda": 32.0, "max_df": 0.05, "n_registry": len(reg), "n_originals": 300,
+           "config": {"shingle_k": 3, "mu": 50.0, "n_registry": len(reg), "n_originals": N_ORIG, "n_background": len(background),
                       "n_plagiarised_queries": len(queries), "n_independent_queries": len(indep),
                       "registry_words_median": float(np.median(words)), "registry_words_total": int(sum(words))},
            "results": main, "minhash_lsh": lsh, "sensitivity": sens}
@@ -176,11 +183,14 @@ if __name__ == "__main__":
     for m in [x for x in r if not x.startswith("_")]:
         x = r[m]
         pt = x["per_transform"]
-        print(f"{m:14s} AUC={x['auc_all']:.4f} thr={x['thresholds']['0.01']['t']:.3f} "
-              f"testFPR={x['thresholds']['0.01']['test_fpr']:.3f} ",
-              " ".join(f"{t.split('_')[0]}={pt[t]['tpr@0.01']:.2f}/{pt[t].get('attrib_tpr@0.01', 0):.2f}" for t in pt))
-    print(r["_timing"], r["_top_independent_matches"])
+        print(f"{m:14s} AUC={x['auc_all']:.4f} thr={x['thresholds'][str(ALPHA)]['t']:.3f} "
+              f"testFPR={x['thresholds'][str(ALPHA)]['test_fpr']:.3f} ",
+              " ".join(f"{t.split('_')[0]}={pt[t][f'tpr@{ALPHA}']:.2f}/{pt[t].get(f'attrib_tpr@{ALPHA}', 0):.2f}" for t in pt))
+    print(r["_timing"], r["_top_independent_matches"], r["_resplit"])
+    for rule, u in r["_without_reuse"].items():
+        print("without works that share", rule, "- excluded:", u["excluded"], "flagged", u.get("excluded_flagged"), "FPR", u["result"]["thresholds"][str(ALPHA)]["test_fpr"],
+              {t.split("_")[0]: round(x[f"tpr@{ALPHA}"], 3) for t, x in u["result"]["per_transform"].items()})
     for k, v in o["minhash_lsh"].items():
         print(k, round(v["mean_candidates"], 1), {t: round(x, 2) for t, x in v["recall"].items()})
     for k, v in o["sensitivity"].items():
-        print(k, round(v["auc_all"], 4), round(v["tpr1_mean"], 3), v["test_fpr"])
+        print(k, round(v["auc_all"], 4), round(v["tpr_mean"], 3), v["test_fpr"])

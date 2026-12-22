@@ -1,0 +1,220 @@
+{
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 4,
+    "timestamp": "2026-12-21 23:39:53"
+  },
+  "config": {
+    "m": 7,
+    "f": 2,
+    "net_blocks": 3,
+    "window": 5,
+    "registry": 375,
+    "victims": 25
+  },
+  "leak": {
+    "version 1": {
+      "trials": 50,
+      "adversary_registered": 50,
+      "victim_registered": 38,
+      "both": 38,
+      "by_attack": {
+        "renaming (T2a)": {
+          "trials": 25,
+          "adversary_registered": 25,
+          "victim_registered": 18,
+          "both": 18
+        },
+        "heavy edits (T3d)": {
+          "trials": 25,
+          "adversary_registered": 25,
+          "victim_registered": 20,
+          "both": 20
+        }
+      }
+    },
+    "version 2": {
+      "trials": 50,
+      "adversary_registered": 0,
+      "victim_registered": 50,
+      "both": 0,
+      "by_attack": {
+        "renaming (T2a)": {
+          "trials": 25,
+          "adversary_registered": 0,
+          "victim_registered": 25,
+          "both": 0
+        },
+        "heavy edits (T3d)": {
+          "trials": 25,
+          "adversary_registered": 0,
+          "victim_registered": 25,
+          "both": 0
+        }
+      }
+    }
+  },
+  "split": [
+    {
+      "trials": 25,
+      "threshold": 4,
+      "both_registered": 25
+    },
+    {
+      "trials": 25,
+      "threshold": 5,
+      "both_registered": 0
+    }
+  ],
+  "audit": [
+    {
+      "phi": 0.2,
+      "q": 5,
+      "pass_rate": 0.1271,
+      "ci": [
+        0.12255517866714674,
+        0.13178804708605055
+      ],
+      "bound": 0.2131007741891006,
+      "bound_at_phi": 0.3518437208883203,
+      "bytes_shown_per_verifier": 0.2868495562291895
+    },
+    {
+      "phi": 0.2,
+      "q": 10,
+      "pass_rate": 0.00425,
+      "ci": [
+        0.0034386853721535284,
+        0.005251725373750399
+      ],
+      "bound": 0.005383086143210307,
+      "bound_at_phi": 0.012379400392853823,
+      "bytes_shown_per_verifier": 0.4165284448706267
+    },
+    {
+      "phi": 0.2,
+      "q": 20,
+      "pass_rate": 0.0,
+      "ci": [
+        0.0,
+        0.00019204311235897808
+      ],
+      "bound": 5.917053542163607e-06,
+      "bound_at_phi": 1.532495540865894e-05,
+      "bytes_shown_per_verifier": 0.56730468315064
+    },
+    {
+      "phi": 0.3,
+      "q": 5,
+      "pass_rate": 0.0246,
+      "ci": [
+        0.022542721267092756,
+        0.026839873324138164
+      ],
+      "bound": 0.031751840801755984,
+      "bound_at_phi": 0.047475615099429956,
+      "bytes_shown_per_verifier": 0.29892606089304846
+    },
+    {
+      "phi": 0.3,
+      "q": 10,
+      "pass_rate": 5e-05,
+      "ci": [
+        8.82605523813606e-06,
+        0.00028319785280960614
+      ],
+      "bound": 9.241199143682644e-05,
+      "bound_at_phi": 0.00022539340290692216,
+      "bytes_shown_per_verifier": 0.40568285937874043
+    },
+    {
+      "phi": 0.3,
+      "q": 20,
+      "pass_rate": 0.0,
+      "ci": [
+        0.0,
+        0.00019204311235897808
+      ],
+      "bound": 1.3638583571098463e-09,
+      "bound_at_phi": 5.080218607396215e-09,
+      "bytes_shown_per_verifier": 0.5904126447051771
+    },
+    {
+      "phi": 0.5,
+      "q": 5,
+      "pass_rate": 0.0,
+      "ci": [
+        0.0,
+        0.00019204311235897808
+      ],
+      "bound": 0.0001688892891136224,
+      "bound_at_phi": 0.00030517578125,
+      "bytes_shown_per_verifier": 0.28422158075961346
+    },
+    {
+      "phi": 0.5,
+      "q": 10,
+      "pass_rate": 0.0,
+      "ci": [
+        0.0,
+        0.00019204311235897808
+      ],
+      "bound": 3.4885225883008784e-09,
+      "bound_at_phi": 9.313225746154785e-09,
+      "bytes_shown_per_verifier": 0.4144325961924106
+    },
+    {
+      "phi": 0.5,
+      "q": 20,
+      "pass_rate": 0.0,
+      "ci": [
+        0.0,
+        0.00019204311235897808
+      ],
+      "bound": 2.5154104963797644e-18,
+      "bound_at_phi": 8.673617379884035e-18,
+      "bytes_shown_per_verifier": 0.5599594122068131
+    },
+    {
+      "phi": 0.8,
+      "q": 5,
+      "pass_rate": 0.0,
+      "ci": [
+        0.0,
+        0.00019204311235897808
+      ],
+      "bound": 9.205436155023266e-11,
+      "bound_at_phi": 3.276799999999989e-10,
+      "bytes_shown_per_verifier": 0.2880005004756533
+    },
+    {
+      "phi": 0.8,
+      "q": 10,
+      "pass_rate": 0.0,
+      "ci": [
+        0.0,
+        0.00019204311235897808
+      ],
+      "bound": 2.649595476080736e-21,
+      "bound_at_phi": 1.0737418239999927e-20,
+      "bytes_shown_per_verifier": 0.44956731333439776
+    },
+    {
+      "phi": 0.8,
+      "q": 20,
+      "pass_rate": 0.0,
+      "ci": [
+        0.0,
+        0.00019204311235897808
+      ],
+      "bound": 1.7431190222909958e-42,
+      "bound_at_phi": 1.1529215046068317e-41,
+      "bytes_shown_per_verifier": 0.5720368501436113
+    }
+  ],
+  "runtime_s": 168.29302859306335
+}

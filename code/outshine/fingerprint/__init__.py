@@ -7,6 +7,7 @@ from .code_fp import CodeFingerprinter
 from .text_fp import TextFingerprinter
 from .image_fp import ImageFingerprinter, hamming64
 from .lsh import MinHashLSH, HammingIndex
+from .anchors import AnchorIndex, code_anchors, text_anchors
 
 __all__ = [
     "sha256", "sha256_hex", "mix64",
@@ -14,4 +15,5 @@ __all__ = [
     "MinHasher", "jaccard", "containment",
     "CodeFingerprinter", "TextFingerprinter", "ImageFingerprinter", "hamming64",
     "MinHashLSH", "HammingIndex",
+    "AnchorIndex", "code_anchors", "text_anchors",
 ]

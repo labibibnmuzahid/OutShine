@@ -2,7 +2,7 @@
 
   (a) SHA-256 throughput vs input size
   (b) signature costs (Ed25519, ECDSA P-256, ECDSA secp256k1)
-  (c) RFC 6962 Merkle tree: build time, proof size, verification time vs n
+  (c) RFC 9162 Merkle tree: build time, proof size, verification time vs n
   (d) tamper detection and O(log n) localisation on a 256-file project
   (e) real-project registration cost: Merkle root of the whole CPython stdlib
   (f) ledger append / audit throughput and tamper detection
@@ -23,7 +23,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, ed25519
 
 from common import SEED, env_info, save_json
-from outshine.fingerprint.merkle import MerkleTree, leaf_data, leaf_hash, verify_inclusion
+from outshine.fingerprint.merkle import MerkleTree, verify_inclusion
 from outshine.ledger.chain import Block, Ledger, make_registration, sign_block
 
 
@@ -86,7 +86,10 @@ def merkle_scaling():
 def tamper_detection(trials: int = 10_000, n_files: int = 256):
     rng = random.Random(SEED + 1)
     files = [(f"src/module_{i:03d}.py", rng.randbytes(rng.randint(1_000, 50_000))) for i in range(n_files)]
-    honest = MerkleTree.from_files(files)
+    entry = lambda path, data: (path, len(data), hashlib.sha256(data).digest())
+    entries = [entry(*f) for f in files]
+    honest = MerkleTree.from_digests(entries)
+    assert honest.root == MerkleTree.from_files(files).root
     detected, comparisons, located = 0, [], 0
     order = sorted(range(n_files), key=lambda i: files[i][0])
     for _ in range(trials):
@@ -95,9 +98,7 @@ def tamper_detection(trials: int = 10_000, n_files: int = 256):
         pos = rng.randrange(len(data))
         bad = bytearray(data)
         bad[pos] ^= 1 << rng.randrange(8)
-        tampered_files = list(files)
-        tampered_files[i] = (path, bytes(bad))
-        t = MerkleTree.from_files(tampered_files)
+        t = MerkleTree.from_digests(entries[:i] + [entry(path, bytes(bad))] + entries[i + 1:])
         if t.root != honest.root:
             detected += 1
         # top-down localisation: follow the mismatching child at each level
@@ -135,7 +136,7 @@ def stdlib_project():
                 pass
     total = sum(len(c) for _, c in files)
     t0 = time.perf_counter()
-    digests = [(p, hashlib.sha256(c).digest()) for p, c in files]
+    digests = [(p, len(c), hashlib.sha256(c).digest()) for p, c in files]
     t_hash = time.perf_counter() - t0
     t0 = time.perf_counter()
     tree = MerkleTree.from_digests(digests)
@@ -196,7 +197,6 @@ def run():
            "merkle": merkle_scaling(), "tamper": tamper_detection(), "stdlib_project": stdlib_project(),
            "ledger": ledger_bench(), "birthday": birthday()}
     save_json("exp2_crypto.json", out)
-    save_json("crypto_costs.json", out["signatures"])
     return out
 
 

@@ -6,125 +6,125 @@
     "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
     "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
     "cores": 4,
-    "timestamp": "2026-12-21 18:04:23"
+    "timestamp": "2026-12-22 03:05:00"
   },
   "sha256": [
     {
       "bytes": 64,
-      "us": 0.3160620185598964,
-      "MBps": 202.49190425223924
+      "us": 0.28163630463997835,
+      "MBps": 227.2434304299389
     },
     {
       "bytes": 1024,
-      "us": 0.8631469443722205,
-      "MBps": 1186.356514005585
+      "us": 0.8040104243410994,
+      "MBps": 1273.6153276111884
     },
     {
       "bytes": 16384,
-      "us": 9.302147820326729,
-      "MBps": 1761.3136574972775
+      "us": 9.129011799568547,
+      "MBps": 1794.7178029471204
     },
     {
       "bytes": 262144,
-      "us": 162.97304210447214,
-      "MBps": 1608.5114238215876
+      "us": 142.17528947292044,
+      "MBps": 1843.808449216694
     },
     {
       "bytes": 1048576,
-      "us": 713.9126808571281,
-      "MBps": 1468.7734622406103
+      "us": 572.9494893611001,
+      "MBps": 1830.1368959579218
     },
     {
       "bytes": 16777216,
-      "us": 13869.559000037649,
-      "MBps": 1209.6430751658693
+      "us": 15637.376333264303,
+      "MBps": 1072.8920019857164
     }
   ],
   "signatures": {
     "ed25519": {
-      "sign_us": 40.540601999964565,
-      "verify_us": 131.2431585001832
+      "sign_us": 27.948792000188405,
+      "verify_us": 89.38072450018808
     },
     "ecdsa_p256": {
-      "sign_us": 30.27934199963056,
-      "verify_us": 87.28979499983325
+      "sign_us": 21.007354000175837,
+      "verify_us": 63.32179500077472
     },
     "ecdsa_secp256k1": {
-      "sign_us": 458.59817300015493,
-      "verify_us": 420.30794600032095
+      "sign_us": 267.97447799981455,
+      "verify_us": 252.52027799979263
     }
   },
   "merkle": [
     {
       "n": 16,
-      "build_s": 4.224099984639906e-05,
+      "build_s": 2.8387999918777496e-05,
       "proof_hashes": 4,
       "proof_bytes": 128,
-      "verify_us": 3.3933650001927163,
+      "verify_us": 1.9583099992814825,
       "all_valid": true
     },
     {
       "n": 64,
-      "build_s": 5.515300017577829e-05,
+      "build_s": 3.136099985567853e-05,
       "proof_hashes": 6,
       "proof_bytes": 192,
-      "verify_us": 4.509135001171671,
+      "verify_us": 2.769534999060852,
       "all_valid": true
     },
     {
       "n": 256,
-      "build_s": 0.00018541300005381345,
+      "build_s": 0.00010253800064674579,
       "proof_hashes": 8,
       "proof_bytes": 256,
-      "verify_us": 6.235405001007166,
+      "verify_us": 3.5133549999954994,
       "all_valid": true
     },
     {
       "n": 1024,
-      "build_s": 0.0007349659999817959,
+      "build_s": 0.0004349069995441823,
       "proof_hashes": 10,
       "proof_bytes": 320,
-      "verify_us": 8.174605000021984,
+      "verify_us": 4.570340001919249,
       "all_valid": true
     },
     {
       "n": 4096,
-      "build_s": 0.0030308539999168715,
+      "build_s": 0.0017049630005203653,
       "proof_hashes": 12,
       "proof_bytes": 384,
-      "verify_us": 9.781804999420274,
+      "verify_us": 5.179310001039994,
       "all_valid": true
     },
     {
       "n": 16384,
-      "build_s": 0.011587448999762273,
+      "build_s": 0.006733383999744547,
       "proof_hashes": 14,
       "proof_bytes": 448,
-      "verify_us": 11.419504999139463,
+      "verify_us": 6.4083799998115865,
       "all_valid": true
     },
     {
       "n": 65536,
-      "build_s": 0.0343221119996997,
+      "build_s": 0.027604918999713846,
       "proof_hashes": 16,
       "proof_bytes": 512,
-      "verify_us": 7.966484999997193,
+      "verify_us": 7.684214997425443,
       "all_valid": true
     },
     {
       "n": 262144,
-      "build_s": 0.11756310200007647,
+      "build_s": 0.11263675400005013,
       "proof_hashes": 18,
       "proof_bytes": 576,
-      "verify_us": 10.900274999130488,
+      "verify_us": 9.773795000000973,
       "all_valid": true
     },
     {
       "n": 1048576,
-      "build_s": 0.6170510480001212,
+      "build_s": 0.4633888710004612,
       "proof_hashes": 20,
       "proof_bytes": 640,
-      "verify_us": 19.291904998226528,
+      "verify_us": 12.030914999741071,
       "all_valid": true
     }
   ],
@@ -140,18 +140,18 @@
   "stdlib_project": {
     "files": 566,
     "bytes": 12479051,
-    "hash_s": 0.012789402000180417,
-    "tree_s": 0.0008283500001198263,
-    "root": "7820a91f54b0a1f641ae281351d21fc30630bb2e2c0c7d1852b5a610dbd25550",
+    "hash_s": 0.012897151000288432,
+    "tree_s": 0.0008148280003297259,
+    "root": "245303e45b8446f2ffd93998bfa3380cbb35910fab0401a5ab3bdbd77ac99fc1",
     "proof_hashes": 10
   },
   "ledger": [
     {
       "blocks": 50,
       "txs": 5000,
-      "append_tx_per_s": 8702.015284233761,
-      "audit_with_sigs_s": 0.6319347949997791,
-      "audit_hash_only_s": 0.028451087000121333,
+      "append_tx_per_s": 9068.207328409831,
+      "audit_with_sigs_s": 0.5441608709998036,
+      "audit_hash_only_s": 0.019966118999946048,
       "intact_before": true,
       "tampered_block": 24,
       "detected_at": 24
@@ -159,9 +159,9 @@
     {
       "blocks": 100,
       "txs": 10000,
-      "append_tx_per_s": 8265.412492137724,
-      "audit_with_sigs_s": 1.1665837760001523,
-      "audit_hash_only_s": 0.04408161799983645,
+      "append_tx_per_s": 8562.695060351165,
+      "audit_with_sigs_s": 1.2657122620003065,
+      "audit_hash_only_s": 0.05607620099999622,
       "intact_before": true,
       "tampered_block": 23,
       "detected_at": 23
@@ -169,9 +169,9 @@
     {
       "blocks": 200,
       "txs": 20000,
-      "append_tx_per_s": 8145.6348209804955,
-      "audit_with_sigs_s": 2.204915988999801,
-      "audit_hash_only_s": 0.07375707600021997,
+      "append_tx_per_s": 7232.320694143126,
+      "audit_with_sigs_s": 2.360216457000206,
+      "audit_hash_only_s": 0.0886350089995176,
       "intact_before": true,
       "tampered_block": 113,
       "detected_at": 113
@@ -179,9 +179,9 @@
     {
       "blocks": 400,
       "txs": 40000,
-      "append_tx_per_s": 7824.51623490407,
-      "audit_with_sigs_s": 4.463994555999761,
-      "audit_hash_only_s": 0.18118899299997793,
+      "append_tx_per_s": 9237.443861621925,
+      "audit_with_sigs_s": 4.209320139999363,
+      "audit_hash_only_s": 0.14790541799993662,
       "intact_before": true,
       "tampered_block": 181,
       "detected_at": 181

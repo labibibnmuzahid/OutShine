@@ -1,0 +1,186 @@
+
+%======================================================================
+\section{Evaluation}
+\label{sec:eval}
+%======================================================================
+\subsection{Questions and Method}
+We ask five questions.
+\begin{itemize}
+\item[RQ1] How well does the oracle recognize transformed copies of code, documents and images, compared with established tools?
+\item[RQ2] Does it recognize plagiarism by people, and works rewritten by a language model?
+\item[RQ3] Does the error rate hold on real software while the registry grows, and does the complete system reach correct verdicts?
+\item[RQ4] Are the attacks of Section~\ref{sec:model} real, and does the protocol stop them?
+\item[RQ5] What does a registration cost?
+\end{itemize}
+
+\emph{Operating point.} All methods, including the baselines and external tools, are compared in the same way. The score of a query is its maximum over the whole registry. A set of works that were never registered and are independent of it is split at random. One half calibrates the method for $\alpha=2\%$ with \eqref{eq:pvalue}, and the other half measures the false-positive rate (FPR). We report the share of attacks that are detected with 95\% Wilson intervals~\cite{wilson1927probable}. The oracle runs with the parameters of Section~\ref{sec:oracle} on all data sets. We did not search over their values, but we developed the method with pilot runs on the same data. After these runs we also chose $\alpha=2\%$, because a smaller rate would rest on only one or two works in the smaller calibration sets.
+
+\emph{Data.} For \emph{code}, the registry holds 313 modules of the CPython~3.13 standard library. We attacked 200 of them with twelve operators that follow the clone taxonomy~\cite{roy2009comparison}: edits of comments and layout (Type~1), consistent renaming and changed literals (Type~2), insertion, deletion and reordering of statements and a combination of everything (Type~3), and three operators that hide 40\%, 15\% or all of a module in an unrelated host. The independent works are 1,000 modules of 23 third-party packages. For \emph{documents}, the registry holds 1,408 Reuters stories~\cite{lewis1997reuters}; 300 were attacked with nine obfuscations in the style of PAN~\cite{potthast2010evaluation}, and 489 later stories are independent works. For \emph{images}, it holds 2,000 photographs~\cite{tfflowers2019} and 500 synthetic interface designs; 400 were attacked in 16 ways taken from copy-detection benchmarks~\cite{douze2009evaluation,douze2021isc}, and 1,200 are independent. The \emph{PyPI corpus} consists of the latest releases of 1,500 of the most downloaded packages, at most one per repository owner, with 60,744 Python files. It is split at random into a background corpus (150 packages), a registry (400), a calibration set (300) and test packages. The supplementary material lists all details.
+
+\emph{Independent works.} Nobody can certify that two works are independent, but long identical passages show that they are not~\cite{coulthard2004author}. When we inspected the packages that resembled registered ones most, we found bundled libraries and client code from the same generators. We therefore count a package as independent only if it shares no run of 20 identical lines of code with a registered one. This rule excludes 29 of 542 packages, which we study separately. All modules and stories of the independent collections are used without such a rule.
+
+\subsection{RQ1: Transformed Copies}
+Fig.~\ref{fig:detection} shows the detection rates per transformation, and Table~\ref{tab:tools} summarizes the comparison.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_detection}
+\caption{Share of transformed copies that are detected at $\alpha=2\%$, with 95\% Wilson intervals, for (a) source code, (b) documents and (c) photographs. Every method is calibrated on the same independent works.}
+\label{fig:detection}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Code: Detected Copies (\%) at $\alpha=2\%$, and Measured FPR (\%) on 500 Held-Out Modules}
+\label{tab:tools}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \makecell[r]{\textbf{File}\\\textbf{hash}} & \makecell[r]{\textbf{Win-}\\\textbf{nowing}} & \textbf{Dolos} & \textbf{JPlag} & \makecell[r]{\textbf{Out-}\\\textbf{Shine}}\\
+\midrule
+Exact copy & 100 & 100 & 100 & 98.5 & \textbf{100}\\
+Comments, layout (Type 1) & 0 & 100 & 99.0 & 98.5 & \textbf{100}\\
+Renaming, literals (Type 2) & 0 & 100 & 98.0 & 98.5 & \textbf{99.3}\\
+One kind of Type 3 edit & 0 & 99.8 & 83.2 & 97.7 & \textbf{99.8}\\
+All edits combined & 0 & 99.5 & 36.0 & 93.0 & \textbf{98.0}\\
+Whole module in a host & 0 & 97.0 & 31.0 & 83.5 & \textbf{100}\\
+40\% excerpt in a host & 0 & 75.5 & 4.0 & 41.5 & \textbf{75.5}\\
+15\% excerpt in a host & 0 & 44.5 & 1.5 & 17.0 & \textbf{50.5}\\
+\midrule
+Measured FPR & 0.0 & 2.6 & 2.0 & 1.2 & \textbf{1.4}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Code.} The oracle finds at least 98\% of all copies of whole modules at a measured FPR of 1.4\% (95\% interval 0.7\%--2.9\%), and in more than 99\% of these cases the closest registered module is the true source. JPlag~6.2~\cite{prechelt2002jplag} is almost as good on complete files but loses many excerpts, because its default score is an average over both files. Its alternative score, the maximum of both directions, is unusable here, since tiny files reach the value 1.0 against large ones. Merging of interrupted matches, a recent defense against inserted statements~\cite{saglam2025evaluating}, does not improve these results. Dolos~3.6~\cite{maertens2022dolos} suffers most from inserted statements. Plain winnowing with Jaccard similarity performs well on this data, too. The advantage of the oracle over it appears in the following sections, where names, structure or scale change.
+
+Over 200 random splits of the independent modules, the measured FPR is 1.9\% on average with a standard deviation of 0.9 points, in agreement with Proposition~\ref{prop:fpr}.
+
+\emph{Documents.} All exact, reformatted, lightly paraphrased, shuffled and randomly edited copies are found, and 99.7\% of the 40\% excerpts, at an FPR of 1.6\%. Three attacks remain difficult: replacing 40\% of the content words by synonyms (49\% detected), 15\% excerpts (56\%), and a combination of all operators (66\%). Averaged over 200 random splits of the independent stories, these rates are only 37\%, 40\% and 62\%; with $\alpha=5\%$ they are 100\%, 90\% and 100\%. On the synonym attack, plain Jaccard similarity is better (76\%), and so is the oracle without its anchor view (91\%), since most of the anchors of a story are content words. The anchors pay for themselves when a language model does the rewriting (Section~\ref{sec:eval}-C). The loss at a small $\alpha$ is caused by recurring reports, for example on weekly bill auctions, which the agency produces from the text of the previous week. They are not independent of each other, but they are part of the calibration set and raise the evidence that the oracle demands. If the 38 stories that share ten consecutive words with a registered story are left out, the oracle finds all copies at $\alpha=2\%$ except 10\% of the 15\% excerpts. We made this analysis after we had seen the first results; Section~S2 of the supplementary material repeats it for other lengths of the passage. It shows that a registry should keep series of related works out of its calibration data.
+
+\emph{Images.} With geometric verification, the oracle finds 99.9\% of the transformed photographs, and at least 98\% for each of the 16 attacks, at an FPR of 3.0\% (95\% interval 1.8\%--4.9\%; 2.0\% on average over 200 random splits). The perceptual fingerprint alone misses 26\% of the photographs that were rotated by $5^\circ$ and 69\% of the off-center crops. Rotations by up to $90^\circ$ do not hide a copy from the geometric test, but crops that keep 60\% of each side succeed in 42\% of the cases. Interface designs are harder. Our synthetic designs consist of similar buttons, cards and lines of text, so that keypoints also agree between independent designs. The oracle finds 78\% of their copies, but only 4\% of the off-center crops and framed screenshots, at an FPR of 6.0\% (1.9\% over random splits).
+
+\subsection{RQ2: Plagiarism by People and by a Language Model}
+\emph{Student programs.} The IR-Plag data set~\cite{karnalim2019source} contains 355 Java programs in which people disguised one of seven given programs at six levels~\cite{faidhi1987empirical}, from changed comments to changed decision logic, and 105 solutions that were written independently for the same tasks. The programs are short (27 lines in the median), and independent solutions resemble each other because they solve the same exercise. For each task, the oracle uses the other six tasks as background corpus and the 15 independent solutions as calibration set. A program is flagged if it has the smallest possible p-value, 1/16. JPlag and Dolos are calibrated in the same way.
+
+Fig.~\ref{fig:students} shows the result. OutShine detects 83.4\% of the plagiarized programs (95\% interval 79.2\%--86.9\%), Dolos 41.7\% and JPlag 18.9\%. JPlag with token sequence normalization~\cite{saglam2024detecting} finds 15.2\%. If each independent solution is tested against the other 14, OutShine flags 7 of 105, Dolos 6 and JPlag 2, as expected at this level. The difference in detection is largest at the higher levels: at levels 4--6 the oracle still finds 76\%, Dolos 26\% and JPlag a single one of 182 programs. The anchors make this difference. Without them, the oracle drops to 49.0\%. The area under the ROC curve, averaged over the tasks, is 0.91 for OutShine, 0.66 for Dolos and 0.53 for JPlag. Token-based tools compare control structure, which differs less between independent solutions of a short exercise than between an original and a disguised copy. Names of called methods, output strings and constants are more characteristic.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_students}
+\caption{Programs plagiarized by people (IR-Plag~\cite{karnalim2019source}): share detected at each level of disguise. All tools are calibrated on the 15 independent solutions of the same task, so an independent solution is flagged with probability at most 1/16.}
+\label{fig:students}
+\end{figure}
+
+\emph{Rewriting by a language model.} We asked Qwen3.5-4B~\cite{qwen2026qwen35}, an open-weights model that runs on an ordinary computer, to rewrite registered works completely, stories as if by another journalist and modules as if by another programmer. In the available computing time it produced 91 stories and 21 usable modules, drawn at random. They still contain parts of the originals: in the median, 11\% of the word triples of a story and 28\% of the lines of a module are unchanged. Table~\ref{tab:rewriting} lists the share that is detected, as an average over 200 random splits of the independent works.
+
+\begin{table}[!t]
+\caption{Works Rewritten by a Language Model: Detected Share (\%) at Two Error Rates, and Share of Works Whose Closest Registered Work Is the Source (Src.)}
+\label{tab:rewriting}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\input{tables/rewriting}
+\end{table}
+
+All modules are recognized, by the oracle as well as by plain Jaccard similarity, while JPlag misses 20\% and Dolos 76\% of them. Stories are harder. At $\alpha=2\%$ the oracle flags 31\%, compared with 7\% for Jaccard similarity and 13\% for a dense embedding~\cite{wang2020minilm,reimers2019sentence}, and at $\alpha=5\%$ it flags 80\%. The anchors make the difference; without them, only 10\% are flagged. The closest registered story is the true source in all 91 cases. The source is thus found, but the evidence is often no stronger than between two recurring reports. If the 38 recurring reports are left out, the oracle flags 73\%.
+
+\subsection{RQ3: Real Software}
+\emph{Growth of the registry.} We registered 25 to 400 packages and measured false positives on independent packages and detection on copies of 25 registered packages. All rates are averages over 1,000 random divisions of the 513 independent packages into 282 calibration and 231 test packages (20 divisions for the slower rule that judges file by file). Fig.~\ref{fig:pypi}(a) shows why calibration must follow the registry. With thresholds that are set once for 25 registered packages, the FPR rises from 1.2\% to 18.1\% at 400 packages, and to 22.5\% if files are judged one by one. The oracle, whose calibration follows the registry, stays between 1.2\% and 1.4\%.
+
+Fig.~\ref{fig:pypi}(b) shows why evidence should be pooled. A rule that first decides which files are copies and then counts them can also be recalibrated, but it pays with detection. At 400 packages it finds only 17\% of heavily edited copies, because the threshold for a single file has to rise with the 23,251 registered files. The pooled score finds 85\% of them, and all re-laid out and renamed copies, even if they are hidden in another package. If only 40\% of the files are copied into a larger host, detection falls from 83\% to 48\%.
+
+The calibration set must be free of copies. If the 29 packages that share code with a registered one are not left out, the oracle learns to tolerate bundled libraries and finds only 22\% of the heavily edited copies and 34\% of the excerpts. An ablation in the supplementary material shows that the chance correction is essential, too, and that no view is the best one everywhere. For whole packages, the normalized tokens alone would suffice, and even find more excerpts (72\%). For single modules, raw text finds the most excerpts, and for plagiarism by people and by a language model the anchors are decisive.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_pypi}
+\caption{Experiments on 1,500 PyPI packages at $\alpha=2\%$ (dashed line in (a)). (a) False positives for thresholds fixed at 25 packages and for the calibration that follows the registry. (b) Detection of heavily edited copies (solid) by pooled evidence and by deciding file by file, and of 40\% excerpts (dashed). (c) Later releases of 58 packages whose first release is registered. (d) Detection after one registered project has bundled renamed copies of calibration packages, without and with the review rule. Shaded: one standard deviation over random divisions in (a) and 95\% intervals in (c).}
+\label{fig:pypi}
+\end{figure*}
+
+\emph{Copies made by developers.} Many packages ship copies of other packages, usually of an older version and sometimes edited. We found 26 such copies whose original is in the corpus and submitted them against a registry of 459 packages. The oracle flags 25 (96\%). For 19 of them the closest registered package is the original; the other six match a registered package that ships the same code or that was produced by the same generator of client code. In a hash registry, only eight copies would share even a single file with the original.
+
+\emph{Software that evolves.} A thief can also continue to develop a stolen project. As a model of honest development over a long time, we registered the first available yearly release of 58 long-lived packages and submitted the last release of every following year (Fig.~\ref{fig:pypi}(c)). After one year, the oracle recognizes 92\% of the packages, after five to six years 76\%, and after nine to twelve years 57\%. A registry of hashes finds at least one identical file in 40\%, 3\% and 2\% of the cases.
+
+\emph{The complete system.} Finally, we ran the whole pipeline on a stream of 329 submissions: sketches, commitment on the EVM, contest window, verdict, five of seven signatures, reveal, index update and recalibration, and an on-chain check of a random file of every registered project. The registry starts with 100 packages. Then follow, in random order and four at a time, 75 copies, 30 forks, 16 forks that share a parent with another fork, 8 copies with a false declaration, and 100 independent packages.
+
+Table~\ref{tab:pipeline} lists the verdicts; 318 of 329 (96.7\%) are as expected. All 60 copies of whole projects are rejected, including those hidden in another package, and so are all undeclared forks and all copies that declare a false parent. Three of 100 independent packages are flagged, which agrees with $\alpha=2\%$. Seven of 15 excerpts are missed. One declared fork is rejected because the code that we had added to it, a generated client for a web interface, shares hundreds of passages with a registered package from the same generator. The review rule stopped 18 of the 100 initial packages, when the registry was almost empty and the boundary moved often, and 2 of the 229 later submissions. All 234 registered projects passed the on-chain file check, and all manipulated digests failed.
+
+\begin{table}[!t]
+\caption{Verdicts of the Complete System on a Stream of Real Packages}
+\label{tab:pipeline}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+\textbf{Submission} & $\boldsymbol{n}$ & \textbf{Expected} & \textbf{As expected}\\
+\midrule
+Initial registry & 100 & Original & 100\\
+Independent package & 100 & Original & 97\\
+Copy: re-laid out, renamed or edited & 45 & Duplicate & 45\\
+Whole package hidden in another one & 15 & Duplicate & 15\\
+40\% of the files in another package & 15 & Duplicate & 8\\
+Fork, parent not declared & 15 & Duplicate & 15\\
+Fork, parent declared & 15 & Derivative & 15\\
+Two forks of the same parent & 16 & Derivative & 15\\
+Copy that declares a false parent & 8 & Duplicate & 8\\
+\midrule
+Total & 329 & & 318\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ4: Attacks on the Protocol}
+All attacks were carried out with real packages, real signatures and both versions of the contract on a local EVM, with seven verifiers of whom two are corrupt.
+
+\emph{Leak.} In 50 trials, a corrupt verifier handed the victim's project to an accomplice, who submitted a renamed or heavily edited copy. In the first version of the protocol, which compares submissions with registered works, the accomplice registered the copy in all 50 trials. In 38 the victim was registered as well, and in the other 12 the victim's own project was rejected as a duplicate of the stolen copy. With the contest window and the comparison with pending works, the accomplice failed in all 50 trials and all 50 victims were registered.
+
+\emph{Split committee.} Two colluding creators submitted differently edited copies of one project to different honest verifiers, who had no contact with each other. With four of seven signatures, both copies were registered in all 25 trials. With five of seven, as required by \eqref{eq:quorum}, this never happened.
+
+\emph{False sketches.} We falsified the sketch records of files that hold a share $\varphi$ of the bytes of 40 real packages. With $\varphi=0.2$ and $q=5$ opened files per verifier, 12.7\% of the forged projects obtained a quorum; the bound \eqref{eq:audit}, evaluated for the actual shares, is 21.3\%. With $q=10$ it was 0.43\% (bound 0.54\%), and with $\varphi=0.3$ and $q=10$ one of 20,000. The price is that an honest verifier sees about 40\% of the project's bytes for $q=10$, because the size-proportional draw favors large files.
+
+\emph{Poisoning.} An adversary registers one project that bundles renamed copies of $k$ of the 282 calibration packages. Fig.~\ref{fig:pypi}(d) shows that this attack is effective if nothing prevents it. With the calibration set of the complete system, a single bundled package lowers the detection of heavily edited copies from 100\% to 60\%, and two lower it to 0.2\%. The review rule noticed the poisoned project in all 160 trials. In return, 4 of 300 honest registrations (1.3\%) are sent to a reviewer.
+
+\emph{Front-running and replay.} An adversary who copies pending transactions captured all 200 registrations in a registry that stores hashes, and none in OutShine. Replaying the signatures of a revoked token and blocking a revocation succeeded against the first version of the contract and fail against the current one.
+
+\subsection{RQ5: Costs}
+\emph{Gas.} Table~\ref{tab:gas} lists the costs on the EVM. A registration with five of seven signatures costs 364,042 gas, only 2.5\% more than in our first version, which lacked the protections described above. At US\$3,000 per ether this is US\$0.55 at a gas price of 0.5\,gwei and US\$10.92 at 10\,gwei on Ethereum, and below three cents on Polygon or for the execution on a rollup at low gas prices. A registry that only stores a hash needs 45,745 gas.
+
+\begin{table}[!t]
+\caption{Gas Costs (Quorum of Five of Seven Unless Noted)}
+\label{tab:gas}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Operation} & \textbf{Gas}\\
+\midrule
+Deployment & 3,702,948\\
+\code{commit} & 45,751\\
+\code{reveal}: 5 of 7 / 11 of 16 / 21 of 31 & 318,291 / 366,490 / 446,794\\
+\code{reveal}: derivative (5 of 7) & 340,464\\
+\textbf{Registration}, \code{commit} + \code{reveal} (5 of 7) & \textbf{364,042}\\
+\code{challenge} / \code{withdraw} & 73,664 / 28,563\\
+\code{resolve}: dismissed / upheld & 117,753 / 108,683\\
+\code{expireChallenge} / \code{rebind} & 73,453 / 130,221\\
+\code{verifyFile}, $1$ / $2^{10}$ / $2^{20}$ files & 29,726 / 44,018 / 58,301\\
+Hash-only registry: \code{register} & 45,745\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Signature schemes.} Fig.~\ref{fig:quorum} compares three ways to verify a quorum. A list of ECDSA signatures costs 8,025 gas per signer. A BLS multi-signature with the precompiled contracts of EIP-2537~\cite{eip2537,boneh2018compact} costs 180,572 gas plus 8,211 for each member that did not sign, because the public keys of absent members have to be subtracted. It becomes cheaper at 34 members if everybody signs and at about 69 if exactly $t$ do. A threshold Schnorr signature, as produced by FROST~\cite{komlo2021frost,rfc9591}, costs 5,919 gas for any committee size but does not reveal who signed, which would remove the accountability on which the protocol relies. For committees of the size considered here, the plain list is the cheapest scheme that names the signers.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_quorum}
+\caption{Gas for verifying a quorum of $t$ signatures with three schemes, without the base cost of the transaction. For BLS, exactly $t$ of the $m$ members sign.}
+\label{fig:quorum}
+\end{figure}
+
+\emph{Time.} In the complete pipeline, computing the Merkle roots and pooling the sketches took 3\,ms per project, a verdict against 100--230 registered projects 31\,ms, five signatures 1.5\,ms, and updating the index and the calibration 83\,ms (medians on one core). Sketching costs 13\,ms per module. A lookup in the index of all 400 packages (25.7 million fingerprints) takes 45\,ms. The latency that a user notices is the contest window.

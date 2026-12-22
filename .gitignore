@@ -7,7 +7,7 @@ __pycache__/
 # OpenZeppelin sources; reinstall with `npm install` in code/contracts
 node_modules/
 
-# Datasets (about 320 MB); README section 3 explains how to download them
+# Data sets (several GB); README section 4 explains how to obtain them
 data/
 
 # LaTeX build files (outshine_ieee_access.bbl is kept for submission systems)
@@ -27,4 +27,7 @@ submission/*.out
 # Local artifacts
 *.zip
 code/contracts/solc_err.txt
-results/design_collisions_preview.png
+
+# JPlag driver: dependencies and classes fetched or built by code/tools/run_tools.sh
+code/tools/jplag/lib/
+code/tools/jplag/out/

@@ -14,7 +14,7 @@ from outshine.fingerprint import (CodeFingerprinter, ImageFingerprinter, MerkleT
                                   MinHasher, MinHashLSH, HammingIndex, TextFingerprinter,
                                   jaccard, verify_inclusion)
 from outshine.fingerprint.merkle import mth, leaf_hash
-from outshine.fingerprint.image_fp import phash, dhash, ahash
+from outshine.fingerprint.image_fp import phash
 
 
 def test_merkle_matches_rfc6962_reference_and_all_proofs_verify():

@@ -1,0 +1,2046 @@
+{
+  "model": "qwen3.5-4b",
+  "temperature": 0.7,
+  "code_prompt": "Below is a Python module. Rewrite the whole module so that it does exactly the same thing but looks as if a different programmer had written it from scratch.\n\n- Rename variables, parameters, functions, methods and classes.\n- Restructure the control flow wherever you can: replace loops with comprehensions or the other way round, invert conditions, use early returns, split or merge functions.\n- Change the order of the definitions.\n- Write new comments and docstrings in your own words, or leave them out.\n- Do not leave anything out and do not add new features.\n\nAnswer with the complete rewritten module in one Python code block and nothing else.\n\n```python\n{src}\n```",
+  "text_prompt": "Rewrite the news story below completely in your own words, as if another journalist had reported the same facts.\n\n- Keep every fact, name and number.\n- Change the sentence structure, the order of the information and the vocabulary.\n- Never copy more than three consecutive words of the original, except names.\n\nAnswer with the rewritten story and nothing else.\n\n{src}",
+  "selected": {
+    "text": 100,
+    "code": 40
+  },
+  "items": [
+    {
+      "kind": "text",
+      "key": "d1203",
+      "source": "training/8516",
+      "source_sha256": "3609edc967be9b4a2f140b4d26f72850c6dcb923bb94aca9ec281d523bfd2a6a",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 339,
+      "prompt_tokens": 455,
+      "total_tokens": 794,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "743e6babf189cdcd933a5a4b62059c86b7ff24e38e20f9420fde63e4f0c47ac9",
+      "chars": 1577,
+      "source_chars": 1469
+    },
+    {
+      "kind": "text",
+      "key": "d0228",
+      "source": "training/11891",
+      "source_sha256": "6ddfa671c99c2c2c1855c727cf5485c02e00e0778176bcc5c9626362a2f15e26",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 306,
+      "prompt_tokens": 479,
+      "total_tokens": 785,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "b8c37c9a3b100e668a5bb9b47fadf7507d2433d76c6be5911ccbf6f8a88fd2cc",
+      "chars": 1495,
+      "source_chars": 1697
+    },
+    {
+      "kind": "text",
+      "key": "d0276",
+      "source": "training/12422",
+      "source_sha256": "e98c4966f11a024b89b2f9ccc1dbf08e44d1e5ce43d5d226060e91a96fe13eaf",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 253,
+      "prompt_tokens": 378,
+      "total_tokens": 631,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "6aeca385b9e34da3c0a51f46ddf8f54dc1fa77a00be4fde04a489deeecf6c0cd",
+      "chars": 1466,
+      "source_chars": 1467
+    },
+    {
+      "kind": "text",
+      "key": "d0938",
+      "source": "training/6201",
+      "source_sha256": "98b8a956df5299ce4cfd37dbb5a7b22175114ed299a8704f4a77f2efc9d42ca7",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 574,
+      "prompt_tokens": 832,
+      "total_tokens": 1406,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "5d277a1d4406207ad9669c895a168840b465b24891d0f164bbdf29ebafeae13c",
+      "chars": 2449,
+      "source_chars": 2543
+    },
+    {
+      "kind": "text",
+      "key": "d1063",
+      "source": "training/7310",
+      "source_sha256": "afd63287a672699bcb76e3c211d368a4b51e84d68b3c369dcaab33904308f6f3",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 314,
+      "prompt_tokens": 480,
+      "total_tokens": 794,
+      "prompt_tokens_details": {
+        "cached_tokens": 476
+      },
+      "sha256": "080195d44ebd52c46dbd05ccc30f3ebd9a08a50830b610e6a48ad8157930c0b6",
+      "chars": 1789,
+      "source_chars": 1881
+    },
+    {
+      "kind": "text",
+      "key": "d0791",
+      "source": "training/5057",
+      "source_sha256": "dbdad67289580f568f26e1aef1876ccf7061166d49bdf69c04443556fb04e5e8",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 387,
+      "prompt_tokens": 587,
+      "total_tokens": 974,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "83790be57fd12613768434196c9f7e020e72cb63fc3d4fddffc16eb3a02ea145",
+      "chars": 2065,
+      "source_chars": 2249
+    },
+    {
+      "kind": "text",
+      "key": "d1271",
+      "source": "training/894",
+      "source_sha256": "2d97ab45143e61cfd7711dde6cec4589a5e70b2d0999b7caebbb855dd5fefa3e",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 375,
+      "prompt_tokens": 520,
+      "total_tokens": 895,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "b41b5807b9ee20f9b292acb1ad1388ece6ebdd3af15c9cc96d72457685de5bfc",
+      "chars": 2147,
+      "source_chars": 1966
+    },
+    {
+      "kind": "text",
+      "key": "d1385",
+      "source": "training/983",
+      "source_sha256": "17ebc0c2976f5f81d4f919ba7cd085fac953be2708e9f0cc43b2a4df38923344",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 527,
+      "prompt_tokens": 773,
+      "total_tokens": 1300,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "ba771feaca8e040a17aa055d2d6381d7bbdbf0c885f4e968f0d0fd712eff5dc8",
+      "chars": 2467,
+      "source_chars": 2542
+    },
+    {
+      "kind": "text",
+      "key": "d0175",
+      "source": "training/11350",
+      "source_sha256": "2158b76acb4cd1331b8e50cdcd6c4952b5209b20e431f4f291785e2120afecdc",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 503,
+      "prompt_tokens": 737,
+      "total_tokens": 1240,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "e6ae8b9cdab352be7da6624987ac925c8f4c5fecc62e207e123bd1127b842fe8",
+      "chars": 2282,
+      "source_chars": 2522
+    },
+    {
+      "kind": "text",
+      "key": "d0321",
+      "source": "training/12943",
+      "source_sha256": "e735da03e815e9fd1a6f8580f726ddeb9e43a696f7f250cea60af6eedd3055bd",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 234,
+      "prompt_tokens": 431,
+      "total_tokens": 665,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "e998482a23dd03e887defe39b74559af23862293fa2728bf1dece46a7e622b59",
+      "chars": 1288,
+      "source_chars": 1522
+    },
+    {
+      "kind": "text",
+      "key": "d0678",
+      "source": "training/3902",
+      "source_sha256": "c159acdde6d035ddce0857d33099ca57b59b32d2d7d2efd7500dbe8652305dad",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 311,
+      "prompt_tokens": 451,
+      "total_tokens": 762,
+      "prompt_tokens_details": {
+        "cached_tokens": 46
+      },
+      "sha256": "21d974977c47276ee31a529a30df106747271c8e551821a3bafc4f2565ec7994",
+      "chars": 1614,
+      "source_chars": 1455
+    },
+    {
+      "kind": "text",
+      "key": "d0137",
+      "source": "training/11135",
+      "source_sha256": "20fabc766f7485f9405d00917558d6106b761bbbf62c54ca6f82b20f0a88c200",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 305,
+      "prompt_tokens": 562,
+      "total_tokens": 867,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "e5fb061356a76a85782e7525dc92b25410e6bbd679ad3506b03cd6fc216039b5",
+      "chars": 1598,
+      "source_chars": 2074
+    },
+    {
+      "kind": "text",
+      "key": "d0801",
+      "source": "training/5150",
+      "source_sha256": "0e144a62ae6bbc8c12925e6d1c864cc904fad9d441d40b7d99da2321b085a696",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 433,
+      "prompt_tokens": 601,
+      "total_tokens": 1034,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "3584fc963208a2637db081e22fd971156ca49fcc8b95a7ef220446ce06dd39f0",
+      "chars": 2111,
+      "source_chars": 1940
+    },
+    {
+      "kind": "text",
+      "key": "d0807",
+      "source": "training/5172",
+      "source_sha256": "3066189053c0adbf974ac7d3c8046de941fee96478d1cb52f5f8f3c987c52a6d",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 536,
+      "prompt_tokens": 712,
+      "total_tokens": 1248,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "8c7cfff4fb63e81f1f0888425bb4990dd16f709688e470e453ef88c1f406edba",
+      "chars": 2404,
+      "source_chars": 2331
+    },
+    {
+      "kind": "text",
+      "key": "d0720",
+      "source": "training/4233",
+      "source_sha256": "2c908be28f4f6c9e4baab0317bf3ac70b903d36d99c5ab76d0c579f70997f83b",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 285,
+      "prompt_tokens": 433,
+      "total_tokens": 718,
+      "prompt_tokens_details": {
+        "cached_tokens": 46
+      },
+      "sha256": "64a497cb697b2f3773d76d66c45263818589e6e0992f08d016e0ff46ee365a6b",
+      "chars": 1602,
+      "source_chars": 1613
+    },
+    {
+      "kind": "text",
+      "key": "d0975",
+      "source": "training/6581",
+      "source_sha256": "702b07a1c3c6b2ee853b84e4845306165230d683c6ce6dbb2a8faff2895a3f70",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 312,
+      "prompt_tokens": 531,
+      "total_tokens": 843,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "45933a2c83d89a4bb906c36ef6e0ffa09d59816068d36dc859ff74bdbf8f185c",
+      "chars": 1492,
+      "source_chars": 1688
+    },
+    {
+      "kind": "text",
+      "key": "d0783",
+      "source": "training/4953",
+      "source_sha256": "6d9282183edd0f386393578c1746b27b837b1ffc3d97b2fffdbb6bf45d343d8b",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 414,
+      "prompt_tokens": 678,
+      "total_tokens": 1092,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "0e86f8d4eb2b9a3bca4baa859580eae4d253efacc882714cfeaf9691cd3ba705",
+      "chars": 2149,
+      "source_chars": 2572
+    },
+    {
+      "kind": "text",
+      "key": "d0048",
+      "source": "training/10376",
+      "source_sha256": "1bb0b924a55eb587dd0b9ffcdfbad6ce44ffac2889f725daf4ccf5ebbe884e74",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 490,
+      "prompt_tokens": 612,
+      "total_tokens": 1102,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "a52765bbcf6a17ccb85bf4d82b1b8580b30eb56c62e0ac7f72bb886b1412d979",
+      "chars": 1933,
+      "source_chars": 1743
+    },
+    {
+      "kind": "text",
+      "key": "d0339",
+      "source": "training/13130",
+      "source_sha256": "ad41d157834dda0ec5682d543f6d5de42907ecc8971bc820158a16a7aa5d1407",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 557,
+      "prompt_tokens": 717,
+      "total_tokens": 1274,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "673c0f2f16881b32ca3e88526bcb2a2154d01769657aee9591f09e58515dbd88",
+      "chars": 2026,
+      "source_chars": 2110
+    },
+    {
+      "kind": "text",
+      "key": "d0892",
+      "source": "training/5793",
+      "source_sha256": "3cdd97ed0fd4aabc2cbf8025c97aead7ccd3791ea2c1e7cc3d78ed3a95aebb41",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 396,
+      "prompt_tokens": 544,
+      "total_tokens": 940,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "d1f577050e1c5150018c5e567f930b2d3509cac72dba380081c4f0eea04fcc09",
+      "chars": 1982,
+      "source_chars": 1831
+    },
+    {
+      "kind": "text",
+      "key": "d0941",
+      "source": "training/6215",
+      "source_sha256": "8ed1d29fa9d6df1d0d95fb0863c2cf58302fbc26eb6aab6aba129008e57c92e0",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 405,
+      "prompt_tokens": 590,
+      "total_tokens": 995,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "fe65597e624a67d4708a9cbaea76e0585f0283ff2a254709c1e20af84d0dc734",
+      "chars": 1844,
+      "source_chars": 1941
+    },
+    {
+      "kind": "text",
+      "key": "d0946",
+      "source": "training/6337",
+      "source_sha256": "ca39a0860e91a839b977d7d038d38a8208030f7b5441bb096e4c503951df6832",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 340,
+      "prompt_tokens": 482,
+      "total_tokens": 822,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "e139a72724a92756b2f99f86abd162c1b7701d802fe581536b0d0ed93a491845",
+      "chars": 1911,
+      "source_chars": 1800
+    },
+    {
+      "kind": "text",
+      "key": "d0811",
+      "source": "training/5181",
+      "source_sha256": "95523d5158e4fbccbd384059d491dd2a6b03d02311fd1f6b0a605e7af077ec5f",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 366,
+      "prompt_tokens": 501,
+      "total_tokens": 867,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "2f85485df7a7e68c2531a77a93bb4bf06b1c64b8c771765afdfa2ee2204dc98c",
+      "chars": 1738,
+      "source_chars": 1650
+    },
+    {
+      "kind": "text",
+      "key": "d0439",
+      "source": "training/1842",
+      "source_sha256": "053a52dd552ec90358d3ab0249cdbe9059ca9ce589c653be1e9f4c9d35075b31",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 358,
+      "prompt_tokens": 475,
+      "total_tokens": 833,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "9c30f9b8882d509131979697e43435effa692406e8c530b7cc6c8b6eccd1aa5a",
+      "chars": 1677,
+      "source_chars": 1513
+    },
+    {
+      "kind": "text",
+      "key": "d0565",
+      "source": "training/2973",
+      "source_sha256": "876a6b55f57034897e765af69d6fad7b3be58a72e58e873f559933045aa9ed79",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 519,
+      "prompt_tokens": 715,
+      "total_tokens": 1234,
+      "prompt_tokens_details": {
+        "cached_tokens": 46
+      },
+      "sha256": "be59c6ecc505dc38ce8f2419292aaecf872234f88c7c310fdba2d3aea939677d",
+      "chars": 2565,
+      "source_chars": 2551
+    },
+    {
+      "kind": "text",
+      "key": "d0562",
+      "source": "training/2965",
+      "source_sha256": "6a7836382053f8a4870630a45b757be338eec4688744bc63f825703ec2ec1f91",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 415,
+      "prompt_tokens": 642,
+      "total_tokens": 1057,
+      "prompt_tokens_details": {
+        "cached_tokens": 20
+      },
+      "sha256": "50c06f9da8afb2cb0b58f3cb1ceff29526155b95ad46f2dc0ad9813fa412edbe",
+      "chars": 2187,
+      "source_chars": 2367
+    },
+    {
+      "kind": "text",
+      "key": "d0684",
+      "source": "training/3979",
+      "source_sha256": "e78123426b5a3b65bc9bcfb16918cf533e3db6ec66d1e63d3ed0660e62b50ce4",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 256,
+      "prompt_tokens": 482,
+      "total_tokens": 738,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "sha256": "80278d3fd65bd093ad3173a3667f95ffd18296a047dc649b81e42f745c1d5131",
+      "chars": 1287,
+      "source_chars": 1678
+    },
+    {
+      "kind": "text",
+      "key": "d0615",
+      "source": "training/331",
+      "source_sha256": "1b1219dbfdf69c5f8105fc9f122788f069bd6e28f4b7a4db634ee63183d87c69",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 438,
+      "prompt_tokens": 619,
+      "total_tokens": 1057,
+      "prompt_tokens_details": {
+        "cached_tokens": 16
+      },
+      "sha256": "719eed259085e779b3eb337b4a4c892f74dceb3dffd379440d723ec9e64a43f7",
+      "chars": 1999,
+      "source_chars": 2000
+    },
+    {
+      "kind": "text",
+      "key": "d0677",
+      "source": "training/390",
+      "source_sha256": "bfc3e12782447fe84a33614bacfd22f1a759bed29c45df8598f66a900a6129f7",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 366,
+      "prompt_tokens": 533,
+      "total_tokens": 899,
+      "prompt_tokens_details": {
+        "cached_tokens": 16
+      },
+      "sha256": "b85886e833d0ab23abb20e0caa971f8a3e96b41206f292652acc24703f2416c2",
+      "chars": 1686,
+      "source_chars": 1648
+    },
+    {
+      "kind": "text",
+      "key": "d0831",
+      "source": "training/5271",
+      "source_sha256": "413bd630a8d4fbff060b2d3218427ce74386dc1ed2d58f23102a43b7ceedfce9",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 350,
+      "prompt_tokens": 647,
+      "total_tokens": 997,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "23d665b26f966eb1307c64335046eda305d5fa5a7d6ad78ab03a3eb2a89d6fa3",
+      "chars": 1914,
+      "source_chars": 2530
+    },
+    {
+      "kind": "text",
+      "key": "d0700",
+      "source": "training/4061",
+      "source_sha256": "7221da0e9e2931b4742401ba7f2eb26bfa6964422e625c8bf90cdfc466c14fbb",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 463,
+      "prompt_tokens": 649,
+      "total_tokens": 1112,
+      "prompt_tokens_details": {
+        "cached_tokens": 59
+      },
+      "sha256": "3e0f526742cc8b447f5962a8a9507f27b71e29355d79b9d33785df90eb15f024",
+      "chars": 2294,
+      "source_chars": 2249
+    },
+    {
+      "kind": "text",
+      "key": "d0827",
+      "source": "training/525",
+      "source_sha256": "2c2fd2044529e2f7b80f36531ce9dcd1ceb77382f8ea5eb51f79bdfd71e31329",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 315,
+      "prompt_tokens": 528,
+      "total_tokens": 843,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "67971bbd0a5238a6aeed00fece17431461037251a973e3ae1e420a65ea826982",
+      "chars": 1741,
+      "source_chars": 1983
+    },
+    {
+      "kind": "text",
+      "key": "d0732",
+      "source": "training/4315",
+      "source_sha256": "375555c4cce01c265d2d9667edd8c3d5a32ae3508dbda976daea66341df8a335",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 351,
+      "prompt_tokens": 571,
+      "total_tokens": 922,
+      "prompt_tokens_details": {
+        "cached_tokens": 55
+      },
+      "sha256": "2029167645cb89be1300dababc7e4d0b3034e3865657f9e50cfa1b72469b328f",
+      "chars": 1766,
+      "source_chars": 2033
+    },
+    {
+      "kind": "text",
+      "key": "d0481",
+      "source": "training/2203",
+      "source_sha256": "625ee6fcd47cc13b644f0d0a6f05696d8b7b82405fb9bd8ccf3086a359241e1f",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 584,
+      "prompt_tokens": 781,
+      "total_tokens": 1365,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "421e2f6de37a9263a2086325a41e75b8fd1095b0b41173b5c2c348b30a5da1d9",
+      "chars": 2695,
+      "source_chars": 2564
+    },
+    {
+      "kind": "text",
+      "key": "d0987",
+      "source": "training/6716",
+      "source_sha256": "54d61c7031687476746f92ffd3a4787d8ecda7806dd97c833797fe87b1074157",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 441,
+      "prompt_tokens": 630,
+      "total_tokens": 1071,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "18e34562fa615614942498027014c3a4639a93d93ce50870bafefdef86a26a9e",
+      "chars": 2513,
+      "source_chars": 2520
+    },
+    {
+      "kind": "text",
+      "key": "d0912",
+      "source": "training/5973",
+      "source_sha256": "d5b7a4416ab3d5a0b21a26bbf355a0cd67a1c74eb976388d9dc6894475a8ab6a",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 373,
+      "prompt_tokens": 510,
+      "total_tokens": 883,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "278554e1409e3d88f011e24bcd0a4a2f0c94380cf679b7fac78eb85dde0ea767",
+      "chars": 2097,
+      "source_chars": 1908
+    },
+    {
+      "kind": "text",
+      "key": "d0322",
+      "source": "training/12948",
+      "source_sha256": "436deacfce6013091c9de4ac22b5e3f4ffe221962e867b949d262467ccd92b68",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 243,
+      "prompt_tokens": 379,
+      "total_tokens": 622,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "8406589fedcefefd3fd182d43dbb82d51f58ae9af83d6a136fda21ee155130b1",
+      "chars": 1397,
+      "source_chars": 1423
+    },
+    {
+      "kind": "text",
+      "key": "d0440",
+      "source": "training/1848",
+      "source_sha256": "532cdf7f9301198214d77c8a177771e1159b49dc3d6ae70caacdc55639d8f97b",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 235,
+      "prompt_tokens": 410,
+      "total_tokens": 645,
+      "prompt_tokens_details": {
+        "cached_tokens": 46
+      },
+      "sha256": "248716e97d30b8f4e4a6b49869c10809077d91c70fada4012fc666a045d4f839",
+      "chars": 1309,
+      "source_chars": 1414
+    },
+    {
+      "kind": "text",
+      "key": "d0279",
+      "source": "training/12442",
+      "source_sha256": "dbd4f52e96bdd177a5f5446af17fa4c6fce04e9e8ec61189a293673967eeae01",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 278,
+      "prompt_tokens": 442,
+      "total_tokens": 720,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "54c249f2c56532449364077af01504153cee8c0502255ac19b4a2926a38c2e19",
+      "chars": 1459,
+      "source_chars": 1541
+    },
+    {
+      "kind": "text",
+      "key": "d0534",
+      "source": "training/2695",
+      "source_sha256": "c075cacabf24adf75a2046991b58739d0352a04b08c82cc0691f1dadd62c9679",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 307,
+      "prompt_tokens": 475,
+      "total_tokens": 782,
+      "prompt_tokens_details": {
+        "cached_tokens": 46
+      },
+      "sha256": "37291c8342abd4e37e4e7d1370a0750aea82d0de77a3201f351bfbe4b0f3ca7b",
+      "chars": 1355,
+      "source_chars": 1337
+    },
+    {
+      "kind": "text",
+      "key": "d0630",
+      "source": "training/3438",
+      "source_sha256": "02b610e28995b3d85e91ad250580a588e96c922a668caa22ea6c09ead0f948f9",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 355,
+      "prompt_tokens": 571,
+      "total_tokens": 926,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "b7c8969e067b74551a432a19790a8c843ad59795146a3b489f9ac7395e7f14f8",
+      "chars": 1669,
+      "source_chars": 1927
+    },
+    {
+      "kind": "text",
+      "key": "d1045",
+      "source": "training/7130",
+      "source_sha256": "3ad6fd64b46dd1949d76ea5cdd8aa7bcf1dc6e03ae45aa1eb94561c82fa09f4c",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 276,
+      "prompt_tokens": 475,
+      "total_tokens": 751,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "f351813254eb6174efaf3660055c0aa6deddf0d88537cf95878422f051c406e5",
+      "chars": 1315,
+      "source_chars": 1560
+    },
+    {
+      "kind": "text",
+      "key": "d0130",
+      "source": "training/1110",
+      "source_sha256": "dbc91d260bed5a29eb56efcf6393293dee9ca0ddb5bec2007653ac67ed860822",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 312,
+      "prompt_tokens": 496,
+      "total_tokens": 808,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "2a212bb03b51fa5e08f89592e16b5de8c253aed87ea5c14c0458fea49425fa60",
+      "chars": 1663,
+      "source_chars": 1780
+    },
+    {
+      "kind": "text",
+      "key": "d0870",
+      "source": "training/5684",
+      "source_sha256": "616ea726a12549ba73624c8ca30b3296b1d5bb9ccdf34c756e6bb81c1b5328bb",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 423,
+      "prompt_tokens": 561,
+      "total_tokens": 984,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "d8e9175cb9d6d78037a6c296f4022c9e29e2af6ab2ff3867b0556c72b9929241",
+      "chars": 1928,
+      "source_chars": 1727
+    },
+    {
+      "kind": "text",
+      "key": "d0847",
+      "source": "training/5377",
+      "source_sha256": "2670252538fe78780e63ae12960c3ab14a6c823ec779c513fc7115d2eeda0d4f",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 279,
+      "prompt_tokens": 594,
+      "total_tokens": 873,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "5a96b3987e49691a2ac62b8ecac6bf6e9d5f9bd82a155ce4d87de02a7bb548b4",
+      "chars": 1295,
+      "source_chars": 2155
+    },
+    {
+      "kind": "text",
+      "key": "d1015",
+      "source": "training/6941",
+      "source_sha256": "913ee3b28d24b7b8b492acb1ca1ac891b8a925fbdd0295acc7a341a684d312f1",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 262,
+      "prompt_tokens": 470,
+      "total_tokens": 732,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "f67f1925ca109c28164e8c9a87e2349d70d20822693d60baf32524165fb46083",
+      "chars": 1434,
+      "source_chars": 1647
+    },
+    {
+      "kind": "text",
+      "key": "d0802",
+      "source": "training/5156",
+      "source_sha256": "a12142ef5a75ee9ead38db55970c3c76e82bfc63e69d82612904be943ef72a99",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 358,
+      "prompt_tokens": 507,
+      "total_tokens": 865,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "76c75d6d89981628e343b514d64c6998bb34fefcb01062b25f50cd23914b53ba",
+      "chars": 1746,
+      "source_chars": 1743
+    },
+    {
+      "kind": "text",
+      "key": "d0745",
+      "source": "training/45",
+      "source_sha256": "87506f52add04ba7142d10091a9b90c5fd0ad3750c0a8124676ad9137c2f7b86",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 526,
+      "prompt_tokens": 732,
+      "total_tokens": 1258,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "4f8080d3dbc212f79f73029ee30770198b7cf0d9a79ef22675257cbb641649aa",
+      "chars": 2354,
+      "source_chars": 2451
+    },
+    {
+      "kind": "text",
+      "key": "d0457",
+      "source": "training/1967",
+      "source_sha256": "057e81165d6f1624745e1e4805838e84014c0206da23e45e7f3e22fc3cb8b4c6",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 504,
+      "prompt_tokens": 666,
+      "total_tokens": 1170,
+      "prompt_tokens_details": {
+        "cached_tokens": 20
+      },
+      "sha256": "3fd7c9f637b7b9283e139edb81834d658b28e70ee36971172bcafdd0c1ca43d7",
+      "chars": 2404,
+      "source_chars": 2370
+    },
+    {
+      "kind": "text",
+      "key": "d0230",
+      "source": "training/1193",
+      "source_sha256": "cb9ccfd1c424974ca1b4992b0a6ba6c42606fca4c9450917cd2d96011082be96",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 320,
+      "prompt_tokens": 510,
+      "total_tokens": 830,
+      "prompt_tokens_details": {
+        "cached_tokens": 46
+      },
+      "sha256": "3be628c607d55ef2191203aa7cfc8d78ca2fee346270e398edfdac3a50e07835",
+      "chars": 1765,
+      "source_chars": 1918
+    },
+    {
+      "kind": "text",
+      "key": "d0329",
+      "source": "training/13039",
+      "source_sha256": "34113b1d6f909ab4e3398c4bd9f6eeac33b4a9c09ec9d3a13bf70976a69b952a",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 329,
+      "prompt_tokens": 462,
+      "total_tokens": 791,
+      "prompt_tokens_details": {
+        "cached_tokens": 46
+      },
+      "sha256": "4974eb65d41ae062e0ed46bde530f6d92d415bf84027b5ba9dc8290ebc8569e2",
+      "chars": 1718,
+      "source_chars": 1620
+    },
+    {
+      "kind": "text",
+      "key": "d0001",
+      "source": "training/10",
+      "source_sha256": "f61dafbc1908c0394e3f86143e57a35df5c0c0435b94b719746940e1078c50d6",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 288,
+      "prompt_tokens": 435,
+      "total_tokens": 723,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "aef056b65ce03e4b66f81e6fa3892b7173dc607649f5188bab6d830ba46a57c8",
+      "chars": 1418,
+      "source_chars": 1389
+    },
+    {
+      "kind": "text",
+      "key": "d0183",
+      "source": "training/11459",
+      "source_sha256": "d2d66d9379d028dc35895956bc81a226d4d9fea9f1cbe667eb0417afc3b41eac",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 369,
+      "prompt_tokens": 516,
+      "total_tokens": 885,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "52d4fea8e0386eb8f752c7573ea8111fb16888b82c08cfcbba71b74e92db0199",
+      "chars": 1891,
+      "source_chars": 1793
+    },
+    {
+      "kind": "text",
+      "key": "d0478",
+      "source": "training/2190",
+      "source_sha256": "b9f0f95c961d3b683e6bfedad78f2112d54def9ae810360aa324a3fa8da84ff9",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 274,
+      "prompt_tokens": 473,
+      "total_tokens": 747,
+      "prompt_tokens_details": {
+        "cached_tokens": 46
+      },
+      "sha256": "f625ef3cea2a30acd5f37046080dedc4a42c3840a8e48fdb31331618d5a1d23c",
+      "chars": 1430,
+      "source_chars": 1592
+    },
+    {
+      "kind": "text",
+      "key": "d0747",
+      "source": "training/4524",
+      "source_sha256": "a45db40be559c57e14f2061c89e05b88b03777ce30a5998f56ef6bceec11d6fb",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 244,
+      "prompt_tokens": 422,
+      "total_tokens": 666,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "c3f1e297552b9a69ec89956f53493be74145d927c2fbf862aea8fb5e9d1a0621",
+      "chars": 1440,
+      "source_chars": 1513
+    },
+    {
+      "kind": "text",
+      "key": "d0768",
+      "source": "training/4771",
+      "source_sha256": "0686f98be8c822a893d7623d0909a50b4022e29e82eb9ffc6e0332d143597552",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 495,
+      "prompt_tokens": 675,
+      "total_tokens": 1170,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "431710b4c9dc643900950d0074ef5d3baabed6251dc07df286327c5709430cb3",
+      "chars": 2316,
+      "source_chars": 2239
+    },
+    {
+      "kind": "text",
+      "key": "d0838",
+      "source": "training/5315",
+      "source_sha256": "77b8837cd82b4912bca78fd7e45265f3b0ae2dc85ccb1d8383902856495934d9",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 216,
+      "prompt_tokens": 378,
+      "total_tokens": 594,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "1ad129fdb5adb072a97981c9c732849c8d36fc46893e8c7e5cf463fb9dbac5f0",
+      "chars": 1250,
+      "source_chars": 1337
+    },
+    {
+      "kind": "text",
+      "key": "d0516",
+      "source": "training/2480",
+      "source_sha256": "de6791784e9a466bfe9f39e86b18b3e46e0905bf73e79cc46e885921a21ae6fa",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 250,
+      "prompt_tokens": 428,
+      "total_tokens": 678,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "fcb50f4180bec9cfa33e8d34f17f7cbf2513923f10a2a4a83176e21d7b61c0a7",
+      "chars": 1424,
+      "source_chars": 1561
+    },
+    {
+      "kind": "text",
+      "key": "d0548",
+      "source": "training/2799",
+      "source_sha256": "ddad34e71d8360e2bdb45847e7f8992c5238d5ce51143aa200045b66331c08fd",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 345,
+      "prompt_tokens": 532,
+      "total_tokens": 877,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "daa15fab266ef44cef395c8ddad9ad0993bb37d003f4285d9b9c417ae7834a6b",
+      "chars": 1639,
+      "source_chars": 1721
+    },
+    {
+      "kind": "text",
+      "key": "d0739",
+      "source": "training/4407",
+      "source_sha256": "7e3a6850ed9b8a375e59efb1f2bd78802f4f68d2b29e5f984d321b9d813bf3b5",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 319,
+      "prompt_tokens": 500,
+      "total_tokens": 819,
+      "prompt_tokens_details": {
+        "cached_tokens": 17
+      },
+      "sha256": "eef08b1400f3f7df9367f4477a9163a0492f9677dd88af7fb2293b9a9a5a23f4",
+      "chars": 1663,
+      "source_chars": 1738
+    },
+    {
+      "kind": "text",
+      "key": "d0926",
+      "source": "training/6128",
+      "source_sha256": "df7c453d44b34644fcb241a2137fb735de9526ed64bdba1fa36da5e1fa5d4712",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 236,
+      "prompt_tokens": 432,
+      "total_tokens": 668,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "76eab39af49e435cd3254fc34faeb3bb7b4b463b2721ece36955bba27314df29",
+      "chars": 1283,
+      "source_chars": 1574
+    },
+    {
+      "kind": "text",
+      "key": "d0403",
+      "source": "training/1498",
+      "source_sha256": "a2dc3d0938ce53bd3d205ed79ba16c249582fb929ba9a3ec8f2d92aeff622b3f",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 420,
+      "prompt_tokens": 536,
+      "total_tokens": 956,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "a863a1eada436d912d50892a0d740ac6a056f44ba843a55f31a6213dc6113eb9",
+      "chars": 2009,
+      "source_chars": 1725
+    },
+    {
+      "kind": "text",
+      "key": "d0641",
+      "source": "training/3524",
+      "source_sha256": "a96c1a72740e76a5ae8dcd93c3a2b99ba27c4bbd9fbf3fe40bb475afd09865da",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 430,
+      "prompt_tokens": 575,
+      "total_tokens": 1005,
+      "prompt_tokens_details": {
+        "cached_tokens": 20
+      },
+      "sha256": "2121ee04b2bb87fe1e9b243c13a2a0870379d24074b50a2e291454ee3d158ea8",
+      "chars": 2158,
+      "source_chars": 2140
+    },
+    {
+      "kind": "text",
+      "key": "d0583",
+      "source": "training/3072",
+      "source_sha256": "bb78d7deadfda3042d4251fd6b1ae0912b23589c63b207523030a0c167e474d1",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 229,
+      "prompt_tokens": 455,
+      "total_tokens": 684,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "dd117d86ad427935064a611447a3f5fafbcb3afcf9cf1a3fa5479e15ffae4ae4",
+      "chars": 1123,
+      "source_chars": 1544
+    },
+    {
+      "kind": "text",
+      "key": "d0994",
+      "source": "training/6744",
+      "source_sha256": "138e66424483f77be85c5fd9998a855309f13699618894c9c5c85988fd48be63",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 192,
+      "prompt_tokens": 395,
+      "total_tokens": 587,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "04aff41e5de1736ffa3adbfb993fe3e6a9a055af8e469ee236f4697840c453bc",
+      "chars": 1141,
+      "source_chars": 1427
+    },
+    {
+      "kind": "text",
+      "key": "d0167",
+      "source": "training/11291",
+      "source_sha256": "a90e4491472f32043410c7b666e9a677940f4524f795af3b673708430bcee26b",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 362,
+      "prompt_tokens": 486,
+      "total_tokens": 848,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "a022be79656202dc94959ad9ef8a5899d518d0a5bccc9daba722b5eb8ed5c912",
+      "chars": 1731,
+      "source_chars": 1582
+    },
+    {
+      "kind": "text",
+      "key": "d0223",
+      "source": "training/11861",
+      "source_sha256": "1d604f8f087921e147dc18a303534275ed7db5461589441e1da552cdf288fcf1",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 215,
+      "prompt_tokens": 386,
+      "total_tokens": 601,
+      "prompt_tokens_details": {
+        "cached_tokens": 46
+      },
+      "sha256": "c90fb276430b62f166c47b5f6897b46c64e18c8344cfc25c93b9aa811a3ce114",
+      "chars": 1185,
+      "source_chars": 1271
+    },
+    {
+      "kind": "text",
+      "key": "d0096",
+      "source": "training/10717",
+      "source_sha256": "c7c8d6470fe106397a8aa88a9efe2f6b6cb14fcfd7b41b6b3d4e0622ece1608b",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 271,
+      "prompt_tokens": 401,
+      "total_tokens": 672,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "dfa76bbd573f1f0223c7ae7fcf7e675c0cf68057e9499a891861ccf6a203fe2e",
+      "chars": 1335,
+      "source_chars": 1337
+    },
+    {
+      "kind": "text",
+      "key": "d0015",
+      "source": "training/1019",
+      "source_sha256": "fcf24dab9476ccd1b160a6b3833bf8ea39fc2b790062e940ae2b095cf1c81b9e",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 463,
+      "prompt_tokens": 750,
+      "total_tokens": 1213,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "1162d63c513a5a1398334a85b4958ac7d3b7b4cfeeec7879afbf511534314555",
+      "chars": 1917,
+      "source_chars": 2519
+    },
+    {
+      "kind": "text",
+      "key": "d0915",
+      "source": "training/6060",
+      "source_sha256": "38ddeae2976b1534a9b1de477ac4dc8b571a8147a3ba94fc8edfd61607f4f3d7",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 402,
+      "prompt_tokens": 597,
+      "total_tokens": 999,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "4cee98d72fe96ccb29239aa3be0f6c9f591efb2568a9f28f9beced20200d9bd7",
+      "chars": 2190,
+      "source_chars": 2237
+    },
+    {
+      "kind": "text",
+      "key": "d0868",
+      "source": "training/5643",
+      "source_sha256": "382dfbcc587c1438fa33f21ab2007fd30bf47b8931d152d94507d505e298eb03",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 315,
+      "prompt_tokens": 550,
+      "total_tokens": 865,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "2b8a22685afe210b03d76a1be0805b0ac471e54c5a0729a1cd3fae0eaa3eb552",
+      "chars": 1668,
+      "source_chars": 2021
+    },
+    {
+      "kind": "text",
+      "key": "d0055",
+      "source": "training/10445",
+      "source_sha256": "2d682a8e2bac1a3381327b5580f93da02462ce5a354834827c987cddf7d58baf",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 492,
+      "prompt_tokens": 707,
+      "total_tokens": 1199,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "3a79c030b9fbdd474da842716a85a41470152051eb42ce2156c08f1817ea96a1",
+      "chars": 2369,
+      "source_chars": 2406
+    },
+    {
+      "kind": "code",
+      "key": "r0274",
+      "source": "urllib/response.py",
+      "source_sha256": "7e6c3b6d7a95f0d74f5968f51a87adae8a51bf42390cdfec98c7a99203e7bb76",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 729,
+      "prompt_tokens": 750,
+      "total_tokens": 1479,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "2abda56e35fe0070a7ff2ad21211efc7625853a1f91bec19119daf42ada42637",
+      "chars": 3023,
+      "source_chars": 2361
+    },
+    {
+      "kind": "code",
+      "key": "r0297",
+      "source": "xml/sax/__init__.py",
+      "source_sha256": "bec5ad15ee1d57f7146706dcc61354fab0e30cdb4916f493a7fb1d4ce1417049",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1084,
+      "prompt_tokens": 954,
+      "total_tokens": 2038,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "f8a9c190985ba57579673f9fa19abb31322962388adadc5fd928f615a8f5ef86",
+      "chars": 4866,
+      "source_chars": 3663
+    },
+    {
+      "kind": "code",
+      "key": "r0163",
+      "source": "importlib/resources/_adapters.py",
+      "source_sha256": "be9ac919b51e1db6a35fa5c2b8c3fa27794caea0a2f8ffcc4e5ce225447b8df9",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1047,
+      "prompt_tokens": 1202,
+      "total_tokens": 2249,
+      "prompt_tokens_details": {
+        "cached_tokens": 686
+      },
+      "sha256": "0c20cd58c40583042a3fad6719bd8d826fb523c5c6094baef2b156e28694d07a",
+      "chars": 4516,
+      "source_chars": 4482
+    },
+    {
+      "kind": "text",
+      "key": "d1372",
+      "source": "training/9763",
+      "source_sha256": "7383e60aaede6b8970c0f58644a0c9c542519ff105a0959a2494389f2f386005",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 337,
+      "prompt_tokens": 514,
+      "total_tokens": 851,
+      "prompt_tokens_details": {
+        "cached_tokens": 510
+      },
+      "sha256": "645b1e35d5105ecd7dd37107538db626472cfc0d3b078c04865b3ff3549730bf",
+      "chars": 1811,
+      "source_chars": 1889
+    },
+    {
+      "kind": "code",
+      "key": "r0040",
+      "source": "asyncio/format_helpers.py",
+      "source_sha256": "c02f2f8c1e2508ddb2f8d8c1bef452be1f6b9a1d2a998b89a56d153e42a5f1ef",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 644,
+      "prompt_tokens": 802,
+      "total_tokens": 1446,
+      "prompt_tokens_details": {
+        "cached_tokens": 286
+      },
+      "sha256": "ca4efc022f9a2cf968bf096f55bb8093821f02027da5493d1817d4f2c43e0055",
+      "chars": 2770,
+      "source_chars": 2727
+    },
+    {
+      "kind": "text",
+      "key": "d1126",
+      "source": "training/7904",
+      "source_sha256": "3e0ed799ac42eacecd7c12f8205841a9b1930f8589b6cdf271f8634471eba4fb",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 447,
+      "prompt_tokens": 649,
+      "total_tokens": 1096,
+      "prompt_tokens_details": {
+        "cached_tokens": 645
+      },
+      "sha256": "5f9764abb70493fcdfb1ac6f3820e6e8155c618ac7823641f45602d941f6ac07",
+      "chars": 1763,
+      "source_chars": 1764
+    },
+    {
+      "kind": "code",
+      "key": "r0086",
+      "source": "curses/__init__.py",
+      "source_sha256": "d8730e360dd00ec046bdd85cae41fe83c907c6ae3716a964158fce8f31ab28b0",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1020,
+      "prompt_tokens": 1009,
+      "total_tokens": 2029,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "41853fbc560fcbe983ad7e87a5bd271cb4405bbb8361417bcfaa36be3f87cb0b",
+      "chars": 4188,
+      "source_chars": 3369
+    },
+    {
+      "kind": "text",
+      "key": "d1254",
+      "source": "training/8778",
+      "source_sha256": "91ddc2e545b5f7040a69bc9c6fd64864dbecb51a1c8c2f2c0c70d5987a1bd44b",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 310,
+      "prompt_tokens": 488,
+      "total_tokens": 798,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "b22ead64cba98a6bb1ab96692f7d40ee60f8600050f718a5be07b606db54417e",
+      "chars": 1337,
+      "source_chars": 1482
+    },
+    {
+      "kind": "code",
+      "key": "r0103",
+      "source": "email/errors.py",
+      "source_sha256": "dbfb4bbfc85e9d556d3385dc6356518846d8a122bc643b171ea61b6e8dc42c8b",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 924,
+      "prompt_tokens": 1037,
+      "total_tokens": 1961,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "c95664600e30f50d42aefbdd4b83ee5a11729fb38602ba0a98a5f800f6b7eb94",
+      "chars": 4164,
+      "source_chars": 3814
+    },
+    {
+      "kind": "text",
+      "key": "d1298",
+      "source": "training/9149",
+      "source_sha256": "653bac60d7ab7682f7a703a6a97c08e92cc32d748724fb82f2cbb2bf5a6ff0cb",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 396,
+      "prompt_tokens": 663,
+      "total_tokens": 1059,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "a056639379598a809572de466053c3800e6ac291a1f19da0741196f5100c38d9",
+      "chars": 1999,
+      "source_chars": 2360
+    },
+    {
+      "kind": "code",
+      "key": "r0127",
+      "source": "encodings/utf_8_sig.py",
+      "source_sha256": "1ef3da8d8aa08149e7f274dc64dbfce2155da812e5258ca8e8f832428d3b5c2d",
+      "attempts": 2,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 2166,
+      "prompt_tokens": 1174,
+      "total_tokens": 3340,
+      "prompt_tokens_details": {
+        "cached_tokens": 1170
+      },
+      "sha256": "0114a49a6732057d31c57671498a5560c67eb9bf856f34b3bfa40fc630173bae",
+      "chars": 9183,
+      "source_chars": 4133
+    },
+    {
+      "kind": "text",
+      "key": "d1136",
+      "source": "training/7977",
+      "source_sha256": "2bb5030e08ebe7d1e52278853e8877694412a4f383e02849a4066f825c788f2a",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 286,
+      "prompt_tokens": 532,
+      "total_tokens": 818,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "e6a28bf09ec05383ec835b0a7c5f0ef254c2daf23c3f4c82912a583822ffa8de",
+      "chars": 1370,
+      "source_chars": 1647
+    },
+    {
+      "kind": "code",
+      "key": "r0287",
+      "source": "xml/dom/__init__.py",
+      "source_sha256": "b415a6f3d3663c3ac332ee4a0f4213eadad9281508dc97410e258a03633b063a",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1067,
+      "prompt_tokens": 1137,
+      "total_tokens": 2204,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "5b8f7a0b3157f4ffba7c0be6bd6577fdfed9369a9ea26bf5d498c997ed7496db",
+      "chars": 5258,
+      "source_chars": 4019
+    },
+    {
+      "kind": "text",
+      "key": "d1097",
+      "source": "training/7605",
+      "source_sha256": "406634f21ee4818db14059bdc0dd32816a0f421a7f2a445d2e5046fd4098a311",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 318,
+      "prompt_tokens": 537,
+      "total_tokens": 855,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "41c274099df1038d032ea0fc07eebe5aa06b3c369b92e13ba441c26636f9c48b",
+      "chars": 1877,
+      "source_chars": 1997
+    },
+    {
+      "kind": "code",
+      "key": "r0187",
+      "source": "multiprocessing/dummy/__init__.py",
+      "source_sha256": "9127a40ea0ff342cb414383b5e7c594a05be2dd835fe246bd3bb0dc036a32a90",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1543,
+      "prompt_tokens": 955,
+      "total_tokens": 2498,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "2a0cd050fb6328684ff22a7a8ea96e39cdf20aebe9e1b92ca5ceda0e396fd01e",
+      "chars": 6249,
+      "source_chars": 3061
+    },
+    {
+      "kind": "text",
+      "key": "d1242",
+      "source": "training/8711",
+      "source_sha256": "f43731821eef3110f13b4760726ed749d46bde917ef510d92f56bd80aec94faf",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 325,
+      "prompt_tokens": 550,
+      "total_tokens": 875,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "401614aa257cdc4c6ab953018b5a1c4945db576d981a6cab4c2d5466d2a0317e",
+      "chars": 1411,
+      "source_chars": 1743
+    },
+    {
+      "kind": "code",
+      "key": "r0038",
+      "source": "asyncio/coroutines.py",
+      "source_sha256": "2feec17557c230a80cc2a6391bbb1c44b9f3341820b05667e36a4eb12b749436",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1051,
+      "prompt_tokens": 1009,
+      "total_tokens": 2060,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "e57954c6219c4899fec82b1778fefcfaa0e419cd390ea138a94721f2b90b9e1e",
+      "chars": 4389,
+      "source_chars": 3342
+    },
+    {
+      "kind": "text",
+      "key": "d1312",
+      "source": "training/9230",
+      "source_sha256": "e1c5b616bbc14b5c141fa04b6593ef23fe04514bdc6fc5d403c5b8d7b086aee1",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 233,
+      "prompt_tokens": 426,
+      "total_tokens": 659,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "cdc3467d3a5dfb2f5475c8de29f221797cf4dda8ef70f5d3f8eabb9f10383749",
+      "chars": 1214,
+      "source_chars": 1455
+    },
+    {
+      "kind": "code",
+      "key": "r0027",
+      "source": "_sitebuiltins.py",
+      "source_sha256": "f688c89b860d5839aff1047d4f3df6c9695f136e2ae8a167bbbfa51846bbdaa5",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 669,
+      "prompt_tokens": 831,
+      "total_tokens": 1500,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "f5124a3d7bf796f4bc2136fdcbd76b9de61ec20c920353abbf94e85d3ba4b8fb",
+      "chars": 2702,
+      "source_chars": 2699
+    },
+    {
+      "kind": "text",
+      "key": "d1262",
+      "source": "training/8854",
+      "source_sha256": "931f199a38d1c8a489fb4753b556b463ba86b337c8de87eda0e88ff9b3dc78a2",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 249,
+      "prompt_tokens": 430,
+      "total_tokens": 679,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "004b47f13b75ecef2061f7c84adba22f488baaa803c1ba581d8e25d4b5bed38b",
+      "chars": 1166,
+      "source_chars": 1239
+    },
+    {
+      "kind": "code",
+      "key": "r0037",
+      "source": "asyncio/base_tasks.py",
+      "source_sha256": "56efac65b63db927af336fa55eb5bda93c97a2defa4734ea8d695ed20fd6712a",
+      "attempts": 2,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1065,
+      "prompt_tokens": 882,
+      "total_tokens": 1947,
+      "prompt_tokens_details": {
+        "cached_tokens": 878
+      },
+      "sha256": "52d18f77ea6c7d50be440b935b9348008f7b16d904fd5cf963dae88e0f66ce6d",
+      "chars": 4407,
+      "source_chars": 2672
+    },
+    {
+      "kind": "text",
+      "key": "d1042",
+      "source": "training/7102",
+      "source_sha256": "12fd4c5360466a390d8ba7a124e3a11264018981bfe9b44f5c5ce8e1570927d1",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 497,
+      "prompt_tokens": 617,
+      "total_tokens": 1114,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "17af0fe376db9471632b42e2eab984e354d940ba46b3faabaca906fe9d11a12f",
+      "chars": 2102,
+      "source_chars": 1851
+    },
+    {
+      "kind": "code",
+      "key": "r0109",
+      "source": "email/mime/audio.py",
+      "source_sha256": "542038f257c2111cf9c74c2be89e417c05400922128c504dde9dafbccb7352b5",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 863,
+      "prompt_tokens": 961,
+      "total_tokens": 1824,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "ee28459538673d52c4c74f1b97f4ad0a3f6b18cba9239a59b723377a832b40ed",
+      "chars": 3926,
+      "source_chars": 3004
+    },
+    {
+      "kind": "text",
+      "key": "d1265",
+      "source": "training/8882",
+      "source_sha256": "88b4c4786c7f1e0f87cc81ec057ea94653d0fb3b16bec24af5a925ad1247e2a0",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 469,
+      "prompt_tokens": 631,
+      "total_tokens": 1100,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "c16870a7e8f5d4872f26a1a97092fff9741571ce7e81ba352baa3ffd19ebea75",
+      "chars": 2380,
+      "source_chars": 2285
+    },
+    {
+      "kind": "code",
+      "key": "r0250",
+      "source": "sqlite3/dump.py",
+      "source_sha256": "ebbe93df602f6bde103d48835df31a099924d1564e2b393556189f22c2d27bc2",
+      "attempts": 2,
+      "valid": false,
+      "finish": "stop",
+      "completion_tokens": 1038,
+      "prompt_tokens": 1220,
+      "total_tokens": 2258,
+      "prompt_tokens_details": {
+        "cached_tokens": 1216
+      },
+      "sha256": "53c83e5884b0979903c0170292c3c47cfdfdbefcebfa89f93468efd941b7c7b2",
+      "chars": 4348,
+      "source_chars": 4370
+    },
+    {
+      "kind": "text",
+      "key": "d1194",
+      "source": "training/8427",
+      "source_sha256": "3289bb4730db163fc2c3d03dda43d7d1161a9ddd2f445019d5abc1cd3bf9840c",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 386,
+      "prompt_tokens": 639,
+      "total_tokens": 1025,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "50389757ff6dc503163fb2f2b1cf2ba3bfcb14a84d43ec06dc9d4393328a6b0e",
+      "chars": 1900,
+      "source_chars": 2238
+    },
+    {
+      "kind": "code",
+      "key": "r0004",
+      "source": "_colorize.py",
+      "source_sha256": "0d0c7ff11790f420c2a4d1c0c17bfe0f797b273e7e79e5c598ef17d1df0f2eaa",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1295,
+      "prompt_tokens": 1255,
+      "total_tokens": 2550,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "4ff84909abab9eee67cda34a5d0453e8830051160b5567743a62f3fc7da8bfc2",
+      "chars": 4069,
+      "source_chars": 3068
+    },
+    {
+      "kind": "text",
+      "key": "d1256",
+      "source": "training/8799",
+      "source_sha256": "94226f26667fba992cd53329fba00143eed24d3c1459e346b79b78cdf06a24d0",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 305,
+      "prompt_tokens": 430,
+      "total_tokens": 735,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "a9a6caeb1e6841854f097cdf78e90c33b3b9a038e716f21ab0b3f658c9292e31",
+      "chars": 1510,
+      "source_chars": 1330
+    },
+    {
+      "kind": "code",
+      "key": "r0298",
+      "source": "xml/sax/_exceptions.py",
+      "source_sha256": "26564d5742496196d17a4a0ee135d28f652ec81742cf2fa4bff83e64323578ac",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1116,
+      "prompt_tokens": 1191,
+      "total_tokens": 2307,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "473427cf6fd62d9d95d923294ec35d28496062983b3c4d3653c56ea7192a4599",
+      "chars": 5370,
+      "source_chars": 4699
+    },
+    {
+      "kind": "text",
+      "key": "d1279",
+      "source": "training/8974",
+      "source_sha256": "7a89b212e6878370cc3d64535ebb90d30901286bfe74983f9771ae6b1be44f3b",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 445,
+      "prompt_tokens": 690,
+      "total_tokens": 1135,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "00a7bcf100687ce2c78eef9878e9b326ed909b3d0c9e3bc650586cb51d695022",
+      "chars": 2160,
+      "source_chars": 2316
+    },
+    {
+      "kind": "code",
+      "key": "r0025",
+      "source": "_pyrepl/utils.py",
+      "source_sha256": "60301bfe8fe6199354f2b7dc6ff616b08d539251e8041c4c257c73aa683182b0",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1071,
+      "prompt_tokens": 913,
+      "total_tokens": 1984,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "4364d3e9023929de08da78726c777cacc88c2f58fa382077e575858819a54640",
+      "chars": 4101,
+      "source_chars": 2444
+    },
+    {
+      "kind": "text",
+      "key": "d1232",
+      "source": "training/8661",
+      "source_sha256": "37a49c69ca82403fd7fa25b1b5b9ba38fbab12053a171b4ffcfeb175ab26b065",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 342,
+      "prompt_tokens": 556,
+      "total_tokens": 898,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "d0dae25f36bf1b1ee60e1694d4df5687d9081774e1c5a21d79b619a41545df4b",
+      "chars": 1638,
+      "source_chars": 1894
+    },
+    {
+      "kind": "code",
+      "key": "r0147",
+      "source": "html/__init__.py",
+      "source_sha256": "923d82d821e75e8d235392c10c145ab8587927b3faf9c952bbd48081eebd8522",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 2111,
+      "prompt_tokens": 2370,
+      "total_tokens": 4481,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "ae210c352ae2ab2fdd5dce60f4db83c6ff36134acd5eb0d8db71d4e5b424329e",
+      "chars": 5117,
+      "source_chars": 4775
+    },
+    {
+      "kind": "text",
+      "key": "d1402",
+      "source": "training/9947",
+      "source_sha256": "142c94e5a0238d3225e7875079afadb46635bb7453d6b3120de82d0587204bf4",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 484,
+      "prompt_tokens": 611,
+      "total_tokens": 1095,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "8c3318eaed09bc44926a4dd3188a11aba1f3c500241907d707a147d943a1f3dd",
+      "chars": 1818,
+      "source_chars": 1699
+    },
+    {
+      "kind": "code",
+      "key": "r0018",
+      "source": "_pyrepl/input.py",
+      "source_sha256": "182bf1a99c86e95798e443de79f0f02a0b7d6e5bd2b8d51015dcfe64b5267ab3",
+      "attempts": 2,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1046,
+      "prompt_tokens": 1044,
+      "total_tokens": 2090,
+      "prompt_tokens_details": {
+        "cached_tokens": 1040
+      },
+      "sha256": "b777d9d3db3dcf4d436aa581dd383d68980d6cf86d93a4d997668e363dffdfc2",
+      "chars": 4754,
+      "source_chars": 3779
+    },
+    {
+      "kind": "text",
+      "key": "d1234",
+      "source": "training/8671",
+      "source_sha256": "7aedc098ea0d047e3c6736a076d9cb3709d2e82f4344f325a7a8a98e31dbeea7",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 301,
+      "prompt_tokens": 424,
+      "total_tokens": 725,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "7fc2b5092d173c09b371aa3f7a31fead9d6dd306fb3baf133f5575d417762340",
+      "chars": 1600,
+      "source_chars": 1476
+    },
+    {
+      "kind": "code",
+      "key": "r0192",
+      "source": "multiprocessing/popen_fork.py",
+      "source_sha256": "93fe4644c2495bd5616ef0f32d53aed3c4f9cb473c01d64128db9aa790c6dec5",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 723,
+      "prompt_tokens": 881,
+      "total_tokens": 1604,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "363e96e1a5a5106add7e91f69ad37d1c7193c599b73a356d42ca2038aa1d657c",
+      "chars": 3079,
+      "source_chars": 3043
+    },
+    {
+      "kind": "text",
+      "key": "d1309",
+      "source": "training/921",
+      "source_sha256": "ef98b2dd6edb884ed456247c01d1358fe7d59afd47b17eba541c9dd3f636a623",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 426,
+      "prompt_tokens": 557,
+      "total_tokens": 983,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "8f7f5cec08b0dba5cb213b10dcdc98a25f633745211b5e8cf4df285ae0c12bcd",
+      "chars": 2097,
+      "source_chars": 1821
+    },
+    {
+      "kind": "code",
+      "key": "r0128",
+      "source": "encodings/uu_codec.py",
+      "source_sha256": "45ba92000718abf85f158563c755205e100356ce1b4ab9444b4d0a3d21f061a3",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1487,
+      "prompt_tokens": 921,
+      "total_tokens": 2408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "07cebe21c7ba69638825c50a3e90dd9811ce5e3f235b5f2397ec59c0a3f8197f",
+      "chars": 6498,
+      "source_chars": 2851
+    },
+    {
+      "kind": "text",
+      "key": "d1322",
+      "source": "training/940",
+      "source_sha256": "faaebc75f9a8ae266ea230ec022e9533db2ba75b4e2332cae2ed3d88f1569ac7",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 400,
+      "prompt_tokens": 516,
+      "total_tokens": 916,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "3bdfed7644e997d1476f78897b96e8ad4cc1e545486356d1b21139679c215de0",
+      "chars": 1334,
+      "source_chars": 1204
+    },
+    {
+      "kind": "code",
+      "key": "r0155",
+      "source": "importlib/__init__.py",
+      "source_sha256": "72b07de4133a7e39b2f6a7920465669aa04626f217e800779587bc0713fe002e",
+      "attempts": 1,
+      "valid": true,
+      "finish": "stop",
+      "completion_tokens": 1278,
+      "prompt_tokens": 1260,
+      "total_tokens": 2538,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "sha256": "cafb2b7d33e39344b9034b372e5b2c0bad6f21f1b018b71b7caae29846baeb52",
+      "chars": 5835,
+      "source_chars": 4767
+    }
+  ]
+}

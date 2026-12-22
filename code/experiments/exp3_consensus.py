@@ -6,33 +6,30 @@
   (c) crash faults up to and beyond f = floor((N-1)/3), and leader failure with
       view change
   (d) uplink bandwidth sensitivity
-CPU costs (signature verification/signing) are the values measured in
-Experiment 2 on the evaluation machine (results/crypto_costs.json).
+The CPU costs of Ed25519 are fixed at values measured by Experiment 2 on the
+evaluation machine, so that the simulation does not change with a new
+measurement.
 """
 
 from __future__ import annotations
 
-import json
-import os
 import random
 import statistics
-import sys
 
 import numpy as np
 
-from common import RESULTS, SEED, env_info, save_json
+from common import SEED, env_info, save_json
 from outshine.ledger.netsim import GossipMesh, LatencyModel, PBFTParams, PBFTSimulation, direct_broadcast
 
 REGIONAL = (0, 1, 2)          # Dhaka, Mumbai, Singapore
 GLOBAL = (0, 1, 2, 3, 4, 5)   # + Tokyo, Frankfurt, Virginia
 
 
+VERIFY_S, SIGN_S = 131.2431585001832e-6, 40.540601999964565e-6
+
+
 def costs():
-    try:
-        c = json.load(open(os.path.join(RESULTS, "crypto_costs.json")))
-        return c["ed25519"]["verify_us"] * 1e-6, c["ed25519"]["sign_us"] * 1e-6
-    except (OSError, KeyError):
-        return 100e-6, 60e-6
+    return VERIFY_S, SIGN_S
 
 
 def q(v, p):

@@ -2,7 +2,7 @@
 
 A project is a set of files.  Each file contributes one *leaf*:
 
-    leaf_data = uint16_be(len(path)) || utf8(path) || SHA-256(file bytes)
+    leaf_data = uint16_be(len(path)) || utf8(path) || uint64_be(size) || SHA-256(file bytes)
     leaf_hash = SHA-256(0x00 || leaf_data)
     node_hash = SHA-256(0x01 || left || right)
 
@@ -10,7 +10,10 @@ The 0x00 / 0x01 prefixes provide domain separation between leaves and
 interior nodes, which prevents the classic second-pre-image attack in
 which an interior node is presented as a leaf (RFC 6962, Sec. 2.1).
 Leaves are sorted by path so that the root (the *project digest*) is
-independent of file-system enumeration order.
+independent of file-system enumeration order.  The file size is part of the
+leaf so that verifiers can sample files in proportion to their size when they
+audit sketches (outshine.oracle.audit) without trusting the creator: a file
+registered with a false size can never be verified against the root.
 
 The tree shape is the left-balanced tree of RFC 6962: it is built bottom-up
 and an unpaired last node is promoted unchanged to the next level.  Proofs
@@ -33,13 +36,13 @@ def _h(data: bytes) -> bytes:
     return hashlib.sha256(data).digest()
 
 
-def leaf_data(path: str, file_digest: bytes) -> bytes:
+def leaf_data(path: str, size: int, file_digest: bytes) -> bytes:
     p = path.encode("utf-8")
     if len(p) > 0xFFFF:
         raise ValueError("path too long")
     if len(file_digest) != 32:
         raise ValueError("file digest must be 32 bytes")
-    return len(p).to_bytes(2, "big") + p + file_digest
+    return len(p).to_bytes(2, "big") + p + size.to_bytes(8, "big") + file_digest
 
 
 def leaf_hash(data: bytes) -> bytes:
@@ -73,14 +76,14 @@ class MerkleTree:
     @classmethod
     def from_files(cls, files: Iterable[Tuple[str, bytes]]) -> "MerkleTree":
         """Build the project tree from ``(path, content_bytes)`` pairs."""
-        entries = sorted(((p, _h(c)) for p, c in files), key=lambda e: e[0])
-        return cls([leaf_hash(leaf_data(p, d)) for p, d in entries])
+        entries = sorted(((p, len(c), _h(c)) for p, c in files), key=lambda e: e[0])
+        return cls([leaf_hash(leaf_data(p, n, d)) for p, n, d in entries])
 
     @classmethod
-    def from_digests(cls, entries: Iterable[Tuple[str, bytes]]) -> "MerkleTree":
-        """Build from ``(path, sha256_digest)`` pairs (content already hashed)."""
+    def from_digests(cls, entries: Iterable[Tuple[str, int, bytes]]) -> "MerkleTree":
+        """Build from ``(path, size, sha256_digest)`` triples (content already hashed)."""
         entries = sorted(entries, key=lambda e: e[0])
-        return cls([leaf_hash(leaf_data(p, d)) for p, d in entries])
+        return cls([leaf_hash(leaf_data(p, n, d)) for p, n, d in entries])
 
     # ------------------------------------------------------------- accessors
     @property

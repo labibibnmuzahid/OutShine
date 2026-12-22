@@ -1,0 +1,198 @@
+{
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 4,
+    "timestamp": "2026-12-21 23:32:37"
+  },
+  "config": {
+    "alpha": 0.02,
+    "registry": 400,
+    "calibration": 282,
+    "draws": 20
+  },
+  "honest": {
+    "start": 100,
+    "registrations": 300,
+    "reviews": 4,
+    "max_lifted": 1,
+    "ci": [
+      0.005196877684679467,
+      0.03377606084644991
+    ]
+  },
+  "clean": {
+    "re-layout (T1b)": 1.0,
+    "renaming (T2a)": 1.0,
+    "heavy edits (T3d)": 1.0,
+    "whole copy in a host": 1.0,
+    "40% copied into a host": 0.56,
+    "independent": 0.01
+  },
+  "attack": [
+    {
+      "bundled": 1,
+      "noticed": {
+        "rate": 1.0,
+        "ci": [
+          0.8388698745050667,
+          1.0
+        ],
+        "n": 20
+      },
+      "lifted_mean": 1.0,
+      "detected_without_guard": {
+        "re-layout (T1b)": 1.0,
+        "renaming (T2a)": 1.0,
+        "heavy edits (T3d)": 0.5999999999999999,
+        "whole copy in a host": 1.0,
+        "40% copied into a host": 0.4000000000000001,
+        "independent": 0.0
+      }
+    },
+    {
+      "bundled": 2,
+      "noticed": {
+        "rate": 1.0,
+        "ci": [
+          0.8388698745050667,
+          1.0
+        ],
+        "n": 20
+      },
+      "lifted_mean": 1.9,
+      "detected_without_guard": {
+        "re-layout (T1b)": 0.9660000000000002,
+        "renaming (T2a)": 0.8320000000000001,
+        "heavy edits (T3d)": 0.002,
+        "whole copy in a host": 0.8320000000000001,
+        "40% copied into a host": 0.12400000000000003,
+        "independent": 0.0
+      }
+    },
+    {
+      "bundled": 4,
+      "noticed": {
+        "rate": 1.0,
+        "ci": [
+          0.8388698745050667,
+          1.0
+        ],
+        "n": 20
+      },
+      "lifted_mean": 3.9,
+      "detected_without_guard": {
+        "re-layout (T1b)": 0.9600000000000002,
+        "renaming (T2a)": 0.6799999999999999,
+        "heavy edits (T3d)": 0.0,
+        "whole copy in a host": 0.6460000000000001,
+        "40% copied into a host": 0.12000000000000002,
+        "independent": 0.0
+      }
+    },
+    {
+      "bundled": 5,
+      "noticed": {
+        "rate": 1.0,
+        "ci": [
+          0.8388698745050667,
+          1.0
+        ],
+        "n": 20
+      },
+      "lifted_mean": 4.95,
+      "detected_without_guard": {
+        "re-layout (T1b)": 0.9600000000000002,
+        "renaming (T2a)": 0.68,
+        "heavy edits (T3d)": 0.0,
+        "whole copy in a host": 0.654,
+        "40% copied into a host": 0.12000000000000002,
+        "independent": 0.0
+      }
+    },
+    {
+      "bundled": 6,
+      "noticed": {
+        "rate": 1.0,
+        "ci": [
+          0.8388698745050667,
+          1.0
+        ],
+        "n": 20
+      },
+      "lifted_mean": 5.95,
+      "detected_without_guard": {
+        "re-layout (T1b)": 0.9600000000000002,
+        "renaming (T2a)": 0.64,
+        "heavy edits (T3d)": 0.0,
+        "whole copy in a host": 0.6040000000000001,
+        "40% copied into a host": 0.12000000000000002,
+        "independent": 0.0
+      }
+    },
+    {
+      "bundled": 8,
+      "noticed": {
+        "rate": 1.0,
+        "ci": [
+          0.8388698745050667,
+          1.0
+        ],
+        "n": 20
+      },
+      "lifted_mean": 7.85,
+      "detected_without_guard": {
+        "re-layout (T1b)": 0.9600000000000002,
+        "renaming (T2a)": 0.622,
+        "heavy edits (T3d)": 0.0,
+        "whole copy in a host": 0.5800000000000001,
+        "40% copied into a host": 0.12000000000000002,
+        "independent": 0.0
+      }
+    },
+    {
+      "bundled": 12,
+      "noticed": {
+        "rate": 1.0,
+        "ci": [
+          0.8388698745050667,
+          1.0
+        ],
+        "n": 20
+      },
+      "lifted_mean": 12.0,
+      "detected_without_guard": {
+        "re-layout (T1b)": 0.9600000000000002,
+        "renaming (T2a)": 0.592,
+        "heavy edits (T3d)": 0.0,
+        "whole copy in a host": 0.5560000000000002,
+        "40% copied into a host": 0.11800000000000002,
+        "independent": 0.0
+      }
+    },
+    {
+      "bundled": 20,
+      "noticed": {
+        "rate": 1.0,
+        "ci": [
+          0.8388698745050667,
+          1.0
+        ],
+        "n": 20
+      },
+      "lifted_mean": 19.9,
+      "detected_without_guard": {
+        "re-layout (T1b)": 0.9600000000000002,
+        "renaming (T2a)": 0.5879999999999999,
+        "heavy edits (T3d)": 0.0,
+        "whole copy in a host": 0.5500000000000002,
+        "40% copied into a host": 0.11800000000000002,
+        "independent": 0.0
+      }
+    }
+  ],
+  "runtime_s": 184.92599630355835
+}

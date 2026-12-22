@@ -24,7 +24,7 @@ import statistics as st
 import sys
 import time
 import warnings
-from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor
 
 warnings.filterwarnings("ignore")
 
@@ -33,11 +33,11 @@ from common import CODE, RESULTS, SEED, env_info, save_json  # noqa: E402
 sys.path.insert(0, os.path.join(CODE, "contracts"))
 import harness as H  # noqa: E402
 from eth_account import Account  # noqa: E402
-from outshine.fingerprint.merkle import MerkleTree, leaf_hash  # noqa: E402
-from outshine.oracle import Committee, cid_v1_raw  # noqa: E402
+from outshine.fingerprint.merkle import MerkleTree, leaf_data, leaf_hash  # noqa: E402
+from outshine.oracle import Committee  # noqa: E402
 from scipy.stats import hypergeom  # noqa: E402
 
-M = 7  # committee size used for the gas profile
+M, T = 7, 5  # committee of the gas profile and the front-running experiment
 
 
 def fresh_account(env, funder, eth=10):
@@ -51,89 +51,93 @@ def random_tree(n, rng):
     return MerkleTree([leaf_hash(rng.randbytes(32)) for _ in range(n)])
 
 
+def deploy_committee(env, m, t, seed):
+    chain_id = env.w3.eth.chain_id
+    probe = Committee.generate(m, chain_id, "0x" + "00" * 20, seed=seed)
+    reg, dep = H.deploy(env, probe.addresses, t, sender=env.accounts[0])
+    return reg, Committee(probe.accounts, chain_id, reg.address), dep["gasUsed"]
+
+
 def gas_profile():
     env = H.new_env()
     gov = env.accounts[0]
-    chain_id = env.w3.eth.chain_id
-    probe = Committee.generate(M, chain_id, "0x" + "00" * 20, seed=11)
-    reg, dep = H.deploy(env, probe.addresses, 1, sender=gov)
-    cm = Committee(probe.accounts, chain_id, reg.address)
     rng = random.Random(SEED)
-    out = {"deploy": dep["gasUsed"], "committee_size": M}
+    out = {"committee_size": M, "threshold": T}
 
-    # reveal vs threshold (each registration by a fresh creator: worst case, balance 0 -> 1)
+    # reveal vs threshold: for every t the largest committee allowed by 3t > 2m
+    # (each registration by a fresh creator: worst case, balance 0 -> 1)
     rev, com = {}, []
-    tokens = []
-    for t in (1, 2, 3, 4, 5, 6, 7):
-        H.send(env, reg.functions.setThreshold(t), gov)
+    for t in (1, 2, 3, 4, 5, 6, 7, 11, 21):
+        m = -(-3 * t // 2) - 1
+        reg, cm, dep = deploy_committee(env, m, t, 11 + t)
         g = []
-        for _ in range(5):
-            creator = fresh_account(env, gov)
+        for _ in range(3):
             tree = random_tree(16, rng)
-            tid, r1, r2 = H.register(env, reg, cm, cm.accounts[:t], creator, tree.root, tree.size)
+            _, r1, r2 = H.register(env, reg, cm, cm.accounts[:t], fresh_account(env, gov), tree.root, tree.size)
             com.append(r1["gasUsed"])
             g.append(r2["gasUsed"])
-            tokens.append((tid, creator))
-        rev[t] = st.mean(g)
+        rev[t] = {"m": m, "gas": st.mean(g)}
     out["commit"] = st.mean(com)
     out["reveal_by_threshold"] = rev
-    print("deploy", out["deploy"], "commit", out["commit"], "reveal", rev, flush=True)
 
+    reg, cm, out["deploy"] = deploy_committee(env, M, T, 21)
+    signers = cm.accounts[:T]
+    tokens = []
+    for _ in range(3):
+        creator = fresh_account(env, gov)
+        tree = random_tree(16, rng)
+        tid, _, _ = H.register(env, reg, cm, signers, creator, tree.root, tree.size)
+        tokens.append((tid, creator))
+    print("deploy", out["deploy"], "commit", out["commit"], "reveal", rev, flush=True)
     # second registration by the same creator (balance 1 -> 2)
-    H.send(env, reg.functions.setThreshold(5), gov)
-    creator = tokens[-1][1]
     tree = random_tree(16, rng)
-    _, _, r2 = H.register(env, reg, cm, cm.accounts[:5], creator, tree.root, tree.size)
-    out["reveal_t5_returning_creator"] = r2["gasUsed"]
+    _, _, r2 = H.register(env, reg, cm, signers, tokens[-1][1], tree.root, tree.size)
+    out["reveal_returning_creator"] = r2["gasUsed"]
     # derivative with a declared parent
-    parent = tokens[0][0]
     tree = random_tree(16, rng)
-    _, _, r2 = H.register(env, reg, cm, cm.accounts[:5], fresh_account(env, gov), tree.root, tree.size,
-                          verdict=2, parent=parent)
-    out["reveal_t5_derivative"] = r2["gasUsed"]
+    _, _, r2 = H.register(env, reg, cm, signers, fresh_account(env, gov), tree.root, tree.size, verdict=2,
+                          parent=tokens[0][0])
+    out["reveal_derivative"] = r2["gasUsed"]
 
     # file verification vs Merkle depth (gas of a transaction calling verifyFile)
     vf = []
-    for d in range(0, 21):
+    path, content = "src/main.py", b"print('hello')\n"
+    dig = hashlib.sha256(content).digest()
+    for d in range(0, 21, 2):
         n = 2 ** d
-        tree = random_tree(n, rng)
-        creator = fresh_account(env, gov)
-        # use a real file leaf at index n-1 so fileLeaf() is exercised
-        path, content = "src/main.py", b"print('hello')\n"
-        dig = hashlib.sha256(content).digest()
-        leaves = list(tree.leaves)
-        leaves[-1] = leaf_hash(len(path.encode()).to_bytes(2, "big") + path.encode() + dig)
+        leaves = list(random_tree(n, rng).leaves)
+        leaves[-1] = leaf_hash(leaf_data(path, len(content), dig))     # a real file leaf at index n - 1
         tree = MerkleTree(leaves)
-        tid, _, _ = H.register(env, reg, cm, cm.accounts[:5], creator, tree.root, tree.size)
+        tid, _, _ = H.register(env, reg, cm, signers, fresh_account(env, gov), tree.root, tree.size)
         proof = tree.proof(n - 1)
-        ok = reg.functions.verifyFile(tid, path, dig, n - 1, proof).call()
-        fn = reg.functions.verifyFile(tid, path, dig, n - 1, proof)
-        est = fn.estimate_gas({"from": gov})
-        used = H.send(env, fn, gov, gas=1_000_000)["gasUsed"]   # executed as a transaction
-        raw = bytes.fromhex(fn._encode_transaction_data()[2:])
-        zero = raw.count(0)
-        calldata_gas = 4 * zero + 16 * (len(raw) - zero)
-        vf.append({"depth": d, "leaves": n, "proof_len": len(proof), "valid": ok, "tx_gas": used,
-                   "estimate_gas": est, "calldata_bytes": len(raw), "calldata_gas": calldata_gas,
-                   "execution_gas": used - 21000 - calldata_gas})
+        fn = reg.functions.verifyFile(tid, path, len(content), dig, n - 1, proof)
+        used = H.send(env, fn, gov, gas=1_000_000)["gasUsed"]          # executed as a transaction
+        vf.append({"depth": d, "leaves": n, "proof_len": len(proof), "valid": fn.call(), "tx_gas": used})
     out["verify_file"] = vf
-    print("verifyFile", [(v["depth"], v["tx_gas"]) for v in vf], flush=True)
+    print("verifyFile", [(v["depth"], v["tx_gas"], v["valid"]) for v in vf], flush=True)
 
     # disputes and key recovery
     stake = reg.functions.challengeStake().call()
-    tid, owner = tokens[1]
+    challenger = fresh_account(env, gov)
+    tid, _ = tokens[1]
     ev = secrets.token_bytes(32)
-    out["challenge"] = H.send(env, reg.functions.challenge(tid, ev), gov, value=stake)["gasUsed"]
-    dl = env.now() + 3600
-    sigs = cm.resolution(cm.accounts[:5], token_id=tid, upheld=False, evidence=ev, round_=0, deadline=dl)
-    out["resolve_dismissed_t5"] = H.send(env, reg.functions.resolve(tid, False, dl, sigs), gov)["gasUsed"]
-    H.send(env, reg.functions.challenge(tid, ev), gov, value=stake)
-    sigs = cm.resolution(cm.accounts[:5], token_id=tid, upheld=True, evidence=ev, round_=1, deadline=dl)
-    out["resolve_upheld_t5"] = H.send(env, reg.functions.resolve(tid, True, dl, sigs), gov)["gasUsed"]
-    tid, owner = tokens[2]
+    out["challenge"] = H.send(env, reg.functions.challenge(tid, ev), challenger, value=stake)["gasUsed"]
+    dl = env.now() + 10 ** 6
+    sigs = cm.resolution(signers, token_id=tid, upheld=False, evidence=ev, round_=0, deadline=dl)
+    out["resolve_dismissed"] = H.send(env, reg.functions.resolve(tid, False, dl, sigs), gov)["gasUsed"]
+    H.send(env, reg.functions.challenge(tid, ev), challenger, value=stake)
+    sigs = cm.resolution(signers, token_id=tid, upheld=True, evidence=ev, round_=1, deadline=dl)
+    out["resolve_upheld"] = H.send(env, reg.functions.resolve(tid, True, dl, sigs), gov)["gasUsed"]
+    out["withdraw"] = H.send(env, reg.functions.withdraw(), challenger)["gasUsed"]
+    tid, _ = tokens[0]
+    H.send(env, reg.functions.challenge(tid, ev), challenger, value=stake)
+    env.mine(H.RESOLUTION + 1)
+    out["expire_challenge"] = H.send(env, reg.functions.expireChallenge(tid), gov)["gasUsed"]
+    tid, _ = tokens[2]
     new_owner = fresh_account(env, gov)
-    sigs = cm.rebind(cm.accounts[:5], token_id=tid, new_owner=new_owner, nonce=0, deadline=dl)
-    out["rebind_t5"] = H.send(env, reg.functions.rebind(tid, new_owner, dl, sigs), gov)["gasUsed"]
+    dl = env.now() + 10 ** 6
+    sigs = cm.rebind(signers, token_id=tid, new_owner=new_owner, nonce=0, deadline=dl)
+    out["rebind"] = H.send(env, reg.functions.rebind(tid, new_owner, dl, sigs), gov)["gasUsed"]
 
     # hash-only baseline (white paper design)
     naive, ndep = H.deploy_plain(env, "NaiveRegistry", "test/NaiveRegistry.sol")
@@ -147,49 +151,41 @@ def front_running(trials=200):
     """An adversary that always wins ordering copies every registration it observes."""
     env = H.new_env()
     gov, mallory = env.accounts[0], env.accounts[9]
-    chain_id = env.w3.eth.chain_id
-    probe = Committee.generate(5, chain_id, "0x" + "00" * 20, seed=12)
-    reg, _ = H.deploy(env, probe.addresses, 3, sender=gov)
-    cm = Committee(probe.accounts, chain_id, reg.address)
+    reg, cm, _ = deploy_committee(env, M, T, 12)
     naive, _ = H.deploy_plain(env, "NaiveRegistry", "test/NaiveRegistry.sol")
     rng = random.Random(SEED + 1)
     res = {"trials": trials, "naive": {"stolen": 0, "victim_owns": 0},
            "outshine": {"replay_reverted": 0, "own_commit_reverted": 0, "stolen": 0, "victim_owns": 0}}
     victims = [fresh_account(env, gov) for _ in range(8)]
+
+    def reverted(fn, sender):
+        try:
+            H.send(env, fn, sender)
+            return False
+        except Exception:
+            return True
+
     for i in range(trials):
         alice = victims[i % len(victims)]
         tree = random_tree(rng.randint(2, 64), rng)
         # --- naive registry: Mallory copies register(root) with a higher fee and is mined first
-        try:
-            H.send(env, naive.functions.register(tree.root), mallory)
-        except Exception:
-            pass
-        try:
-            H.send(env, naive.functions.register(tree.root), alice)
-        except Exception:
-            pass
+        for who in (mallory, alice):
+            reverted(naive.functions.register(tree.root), who)
         own = naive.functions.ownerOf(tree.root).call()
         res["naive"]["stolen"] += own == mallory
         res["naive"]["victim_owns"] += own == alice
-        # --- OutShine: commit (hiding) -> reveal; Mallory sees the reveal in the mempool
-        salt, meta, sketch = (secrets.token_bytes(32) for _ in range(3))
-        H.send(env, reg.functions.commit(H.commitment(tree.root, meta, alice, salt)), alice)
-        dl = env.now() + 3600
-        sigs = cm.attest(cm.accounts[:3], root=tree.root, sketch_digest=sketch, meta_hash=meta, creator=alice,
-                         verdict=1, parent=0, tree_size=tree.size, deadline=dl)
-        args = H.reveal_args(tree.root, sketch, meta, salt, tree.size, 1, 0, dl, "ipfs://" + cid_v1_raw(meta))
-        try:   # attack 1: verbatim replay of Alice's reveal, ordered first
-            H.send(env, reg.functions.reveal(args, sigs), mallory)
-        except Exception:
-            res["outshine"]["replay_reverted"] += 1
-        try:   # attack 2: commit to the same root under Mallory's address, then reveal with the copied sigs
-            H.send(env, reg.functions.commit(H.commitment(tree.root, meta, mallory, salt)), mallory)
-            H.send(env, reg.functions.reveal(args, sigs), mallory)
-        except Exception:
-            res["outshine"]["own_commit_reverted"] += 1
-        H.send(env, reg.functions.reveal(args, sigs), alice)
-        tid = reg.functions.tokenOfRoot(tree.root).call()
-        o = reg.functions.ownerOf(tid).call()
+        # --- OutShine: Mallory sees the pending reveal, including the salt and all signatures
+        p = H.prepare(env, reg, cm, cm.accounts[:T], alice, tree.root, tree.size)
+        # attack 1: verbatim replay of Alice's reveal, ordered first
+        res["outshine"]["replay_reverted"] += reverted(reg.functions.reveal(p.args, p.sigs), mallory)
+        # attack 2: her own commitment to the same project, revealed with the copied signatures
+        root, sketch, meta, salt = p.args[:4]
+        H.send(env, reg.functions.commit(H.commitment(root, sketch, meta, mallory, salt)), mallory)
+        env.mine(H.CONTEST_WINDOW + 1)
+        late = p.args[:7] + (env.block() - 1,) + p.args[8:]
+        res["outshine"]["own_commit_reverted"] += reverted(reg.functions.reveal(late, p.sigs), mallory)
+        H.send(env, reg.functions.reveal(p.args, p.sigs), alice)
+        o = reg.functions.ownerOf(reg.functions.tokenOfRoot(tree.root).call()).call()
         res["outshine"]["stolen"] += o == mallory
         res["outshine"]["victim_owns"] += o == alice
     print("front-running", res, flush=True)
@@ -198,7 +194,7 @@ def front_running(trials=200):
 
 def committee_capture():
     pool = 100
-    configs = [(4, 3), (7, 5), (10, 7), (16, 11), (31, 21), (7, 4), (16, 9)]
+    configs = [(4, 3), (7, 5), (10, 7), (16, 11), (31, 21), (7, 4), (16, 9)]   # the last two violate 3t > 2m
     betas = [round(0.05 * i, 2) for i in range(0, 11)]
     rows = []
     for m, t in configs:
@@ -211,7 +207,7 @@ def committee_capture():
 
 
 def fee_model(g):
-    reg_gas = g["commit"] + g["reveal_by_threshold"][5]
+    reg_gas = g["commit"] + g["reveal_by_threshold"][5]["gas"]
     scenarios = {
         "Ethereum L1": {"token_usd": 3000.0, "gwei": [0.5, 2.0, 10.0]},
         "Polygon PoS": {"token_usd": 0.25, "gwei": [30.0, 100.0, 300.0]},
@@ -229,8 +225,9 @@ def fee_model(g):
 
 def main():
     t0 = time.time()
-    g = gas_profile()
-    fr = front_running()
+    with ProcessPoolExecutor(2) as ex:
+        jobs = [ex.submit(gas_profile), ex.submit(front_running)]
+        g, fr = (j.result() for j in jobs)
     cc = committee_capture()
     fm = fee_model(g)
     for r in fm["rows"]:

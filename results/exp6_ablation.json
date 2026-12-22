@@ -1,0 +1,466 @@
+{
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 4,
+    "timestamp": "2026-12-22 03:00:48"
+  },
+  "config": {
+    "alpha": 0.02,
+    "registry": 400,
+    "calibration": 282,
+    "test": 231,
+    "sources": 25,
+    "divisions": 1000
+  },
+  "variants": [
+    {
+      "variant": "no chance correction",
+      "fpr": {
+        "mean": 0.011372294372294374,
+        "sd": 0.009816317764365798
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 0.61968,
+          "sd": 0.385318436620933
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.3880000000000001,
+          "sd": 0.04619956709753891
+        }
+      }
+    },
+    {
+      "variant": "complete",
+      "fpr": {
+        "mean": 0.014437229437229438,
+        "sd": 0.010079029371935553
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 0.8536800000000001,
+          "sd": 0.18390882958683633
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.4804400000000001,
+          "sd": 0.08303135793180791
+        }
+      }
+    },
+    {
+      "variant": "no anchors",
+      "fpr": {
+        "mean": 0.016502164502164504,
+        "sd": 0.011240963087675002
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.5306000000000002,
+          "sd": 0.11563234841513857
+        }
+      }
+    },
+    {
+      "variant": "no raw text",
+      "fpr": {
+        "mean": 0.015891774891774894,
+        "sd": 0.010674976207609979
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.6122799999999999,
+          "sd": 0.10443563376549214
+        }
+      }
+    },
+    {
+      "variant": "no normalised tokens",
+      "fpr": {
+        "mean": 0.01634199134199134,
+        "sd": 0.010744633220568567
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 0.08532000000000002,
+          "sd": 0.04101338318159086
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.44136000000000014,
+          "sd": 0.04177739101475819
+        }
+      }
+    },
+    {
+      "variant": "normalised only",
+      "fpr": {
+        "mean": 0.01740692640692641,
+        "sd": 0.012019173945977287
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.71528,
+          "sd": 0.04414659216745954
+        }
+      }
+    },
+    {
+      "variant": "raw only",
+      "fpr": {
+        "mean": 0.017670995670995674,
+        "sd": 0.011666868256777811
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 0.9615600000000004,
+          "sd": 0.00774379751801402
+        },
+        "renaming (T2a)": {
+          "mean": 0.8126,
+          "sd": 0.09629766352305752
+        },
+        "heavy edits (T3d)": {
+          "mean": 0.012280000000000001,
+          "sd": 0.03601668502236151
+        },
+        "whole copy in a host": {
+          "mean": 0.7944399999999999,
+          "sd": 0.07995677832429218
+        },
+        "40% copied into a host": {
+          "mean": 0.32244,
+          "sd": 0.10883586908735557
+        }
+      }
+    },
+    {
+      "variant": "anchors only",
+      "fpr": {
+        "mean": 0.017151515151515154,
+        "sd": 0.011210830793715714
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 0.17216000000000004,
+          "sd": 0.04209672671360566
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.4823600000000001,
+          "sd": 0.009758606457891422
+        }
+      }
+    }
+  ],
+  "calibration_size": [
+    {
+      "calibration": 50,
+      "bound": 0.0196078431372549,
+      "fpr": {
+        "mean": 0.01949460043196544,
+        "sd": 0.020451559333528293
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 0.9947600000000001,
+          "sd": 0.013496014226429978
+        },
+        "renaming (T2a)": {
+          "mean": 0.96904,
+          "sd": 0.10507843927276422
+        },
+        "heavy edits (T3d)": {
+          "mean": 0.68328,
+          "sd": 0.43040683265951996
+        },
+        "whole copy in a host": {
+          "mean": 0.96404,
+          "sd": 0.1140020982263046
+        },
+        "40% copied into a host": {
+          "mean": 0.41124,
+          "sd": 0.21259553711214166
+        }
+      }
+    },
+    {
+      "calibration": 100,
+      "bound": 0.019801980198019802,
+      "fpr": {
+        "mean": 0.018549636803874094,
+        "sd": 0.014831784102870074
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 0.8624400000000001,
+          "sd": 0.2921541483532281
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.4988000000000001,
+          "sd": 0.15456312626237864
+        }
+      }
+    },
+    {
+      "calibration": 150,
+      "bound": 0.019867549668874173,
+      "fpr": {
+        "mean": 0.017867768595041328,
+        "sd": 0.012214704554502256
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 0.8892,
+          "sd": 0.17235823159918995
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.52156,
+          "sd": 0.12919120093876363
+        }
+      }
+    },
+    {
+      "calibration": 200,
+      "bound": 0.01990049751243781,
+      "fpr": {
+        "mean": 0.016028753993610225,
+        "sd": 0.010657100625924693
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 0.854,
+          "sd": 0.18515939079614624
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.49672000000000005,
+          "sd": 0.12499776638004376
+        }
+      }
+    },
+    {
+      "calibration": 282,
+      "bound": 0.0176678445229682,
+      "fpr": {
+        "mean": 0.014437229437229438,
+        "sd": 0.010079029371935553
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 0.8536800000000001,
+          "sd": 0.18390882958683633
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.4804400000000001,
+          "sd": 0.08303135793180791
+        }
+      }
+    },
+    {
+      "calibration": 400,
+      "bound": 0.0199501246882793,
+      "fpr": {
+        "mean": 0.01731858407079646,
+        "sd": 0.013775640344332079
+      },
+      "detected": {
+        "re-layout (T1b)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "renaming (T2a)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "heavy edits (T3d)": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "whole copy in a host": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "40% copied into a host": {
+          "mean": 0.5166400000000001,
+          "sd": 0.06571385242093178
+        }
+      }
+    }
+  ],
+  "without_rule": {
+    "packages": 542,
+    "calibration": 300,
+    "fpr": {
+      "mean": 0.01665289256198347,
+      "sd": 0.010611953212625584
+    },
+    "detected": {
+      "re-layout (T1b)": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "renaming (T2a)": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "heavy edits (T3d)": {
+        "mean": 0.22164,
+        "sd": 0.2556507586532846
+      },
+      "whole copy in a host": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "40% copied into a host": {
+        "mean": 0.33592000000000005,
+        "sd": 0.04742313359532455
+      }
+    }
+  },
+  "runtime_s": 157.5472390651703
+}

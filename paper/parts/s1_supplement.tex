@@ -1,0 +1,267 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite,amsmath,amssymb,graphicx,booktabs,array,url,makecell,xcolor}
+\graphicspath{{figures/}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\begin{document}
+\title{Supplementary Material for ``OutShine: A Similarity-Aware Blockchain Framework for Verifiable Originality and Ownership of Technology Project Portfolios''}
+\author{Labib Ibn Muzahid and Abdullah Al Junayed}
+\maketitle
+
+This document contains details that the article summarizes: the data sets, complete tables for all methods, parameter studies, cryptographic costs, the sampling of committees, the simulation of a consortium network, and the lists behind the contract tests. Unless stated otherwise, the target error rate is $\alpha=2\%$, and all rates are percentages. All tables are generated from the released result files.
+
+\section{Data Sets}
+\label{s:data}
+\emph{Code.} The registry holds the 313 modules of the CPython~3.13 standard library with 80--2,500 lines (178,145 lines in total) that remain after removing tests and duplicates. The 1,000 independent modules come from 23 third-party packages; another 500 modules of these packages form the background corpus. The host modules used for excerpts are third-party modules that occur nowhere else. All 2,400 attacked modules are valid Python.
+
+\emph{Documents.} The registry holds the 1,408 stories of at least 200 words in the ModApte training split of Reuters-21578~\cite{lewis1997reuters}, read through NLTK~\cite{bird2009nltk} (513,906 words). Synonyms for the obfuscations come from WordNet~\cite{miller1995wordnet}. The 489 stories of at least 200 words in the test split serve as independent works; they were published later. The background corpus consists of 1,000 shorter stories.
+
+\emph{Images.} The TF Flowers collection~\cite{tfflowers2019} contains 3,670 photographs, of which 19 near-duplicates were removed; 2,000 are registered and 1,000 are independent. The 700 synthetic designs (500 registered, 200 independent) are generated from random layouts, palettes and texts. We attacked 250 photographs and 150 designs.
+
+\emph{PyPI corpus.} Starting from a public list of the most downloaded packages, we downloaded the latest wheel or source distribution of 1,500 packages, at most one per repository owner. We used the Python files of 20--5,000 lines outside directories for tests, documentation, examples and benchmarks, at most 400 per package. Directories with vendored copies of other packages were separated and are used in the experiment on copies made by developers. Projects with fewer than three files or 1,000 tokens were not used. For 58 packages with at least five usable yearly releases we also downloaded the last release of each year.
+
+\emph{Student programs.} IR-Plag~\cite{karnalim2019source} contains seven tasks from an introductory Java course. Each task comes with one original program, 5--9 plagiarized versions per level, and 15 independent solutions.
+
+\section{Complete Results for Code and Documents}
+Tables~\ref{t:code} and~\ref{t:text} list all methods, including the single views of the oracle and the oracle without the anchor view. AUC is the area under the ROC curve, computed with the Mann--Whitney statistic~\cite{mann1947test,hanley1982meaning}. JPlag~6.2.0 and Dolos~3.6.0 were run with their default parameters on the same files. JPlag could not parse 3--4 of the 200 queries for each transformation of whole files and 7 of the 1,000 independent modules; these count as score 0. Its maximum similarity is not listed because it detects nothing at this error rate. Table~\ref{t:irplag} gives the results on student programs per level.
+
+\begin{table*}[!t]
+\caption{Code: Detected Copies per Transformation}
+\label{t:code}
+\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
+\input{tables/code}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Documents: Detected Copies per Transformation}
+\label{t:text}
+\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\input{tables/text}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Student Programs (IR-Plag): Area Under the ROC Curve Averaged Over the Seven Tasks, Independent Solutions Flagged When Tested Against the Other 14 (FPR), and Detected Programs at a False-Positive Probability of 1/16, in Total and per Level}
+\label{t:irplag}
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\input{tables/irplag}
+\end{table*}
+
+\emph{Which works are independent?} The calibration requires works that are independent of the registry. After the first evaluation we looked at the independent works that resemble registered ones most. Among the modules, two contain copied code; they share 20 identical lines of code with a registered module, and leaving them out changes no result noticeably. Among the stories, we found recurring reports that the agency produces from the text of the previous week. Table~\ref{t:textrules} shows what happens if independent stories are left out that share a verbatim passage with a registered story, for four lengths of the passage. The more of these stories are left out, the more copies are found, while the false-positive rate on the remaining stories stays the same. For the three difficult attacks it largely suffices to leave out 17 of the 489 stories. We made this analysis after we had seen the first results. All other results are therefore based on the complete set of stories.
+
+\begin{table}[!t]
+\caption{Documents: Results at $\alpha=2\%$ if Independent Stories Are Left Out That Share a Verbatim Passage With a Registered Story (Averages Over 200 Random Splits; Rewritten: Stories Rewritten by the Language Model)}
+\label{t:textrules}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\input{tables/text_rules}
+\end{table}
+
+\section{Parameters}
+The parameters of the oracle are the same for all data sets. We set them during development, without a search over their values. Tables~\ref{t:senscode} and~\ref{t:senstext} show how sensitive the lexical views are. For code, $k$-grams of fewer than 12 tokens match common idioms; for $k\geq12$ the results change little, and a larger window $w$ reduces the size of the index at a small cost. For documents, shorter shingles are more robust against synonyms.
+
+\begin{table}[!t]
+\caption{Code, Normalized View Only: AUC / Mean Detection Rate Over the Twelve Transformations}
+\label{t:senscode}
+\centering\footnotesize
+\input{tables/sens_code}
+\end{table}
+
+\begin{table}[!t]
+\caption{Documents, Shingle View Only}
+\label{t:senstext}
+\centering\footnotesize
+\input{tables/sens_text}
+\end{table}
+
+\emph{Candidate generation.} The inverted index compares a submission with every registered work. For registries with millions of works, candidates can be retrieved first with MinHash signatures~\cite{broder1997resemblance} of 128 permutations and banded locality-sensitive hashing~\cite{indyk1998approximate,leskovec2020mining}. With 64 bands of two rows, a code query retrieves 4.9 candidates on average (1.6\% of the registry). The true source is among them for at least 99\% of all edited copies of whole modules and for 93\% of the modules hidden in a host, but only for 62\% and 40\% of the 40\% and 15\% excerpts, because MinHash estimates resemblance and not containment. With 32 bands of four rows, 0.9 candidates are retrieved, and the sources of 78\% of the heavily edited copies are found. Such a filter is therefore suited to whole copies and not to excerpts.
+
+\section{Growth of the Registry}
+Table~\ref{t:growth} extends Fig.~5(a) and (b) of the article to three target error rates. The figure shows averages over random divisions of the independent packages; the table uses the one division on which the other project-level experiments are based, with 282 calibration packages (200 for the rule that judges file by file) and 231 test packages. The ``file by file'' rule accepts a file as a copy if its fused score exceeds a threshold calibrated for 1\% of independent files, and flags a project if the matched files make up a calibrated share of either project. ``Fixed'' thresholds are calibrated for 25 registered projects, ``following'' ones for the actual size of the registry.
+
+\begin{table*}[!t]
+\caption{False Positives on 231 Independent Packages and Detection of Copies of 25 Packages (T2: Renamed; T3: Heavily Edited; 40\%: Excerpt in a Host) as the Registry Grows}
+\label{t:growth}
+\centering\scriptsize\setlength{\tabcolsep}{2.9pt}
+\input{tables/growth}
+\end{table*}
+
+\section{Ablation of the Project-Level Oracle}
+Table~\ref{t:ablation} removes parts of the oracle in the experiment with 400 registered packages, and Table~\ref{t:calsize} varies the number $n_c$ of calibration packages. All rates are averages over 1,000 random divisions of the 513 independent packages into calibration and test packages. Without the chance correction, the detection of heavily edited copies falls from 85\% to 62\% and that of excerpts from 48\% to 39\%. The views share one error budget, so a view that adds no evidence costs power. In this experiment that is the raw text, which hardly survives renaming: without it, all heavily edited copies and 61\% of the excerpts are found, and with the normalized tokens alone 72\% of the excerpts. The other experiments give a different picture. The raw text finds the most excerpts from single modules (Table~\ref{t:code}), and the anchors find many student programs and rewritten stories that the lexical views miss. A deployment that handles one kind of work only can choose its views on a development set.
+
+More calibration packages reduce the fluctuation of the error rate and, on the whole, increase the power. With 50 packages, a submission is flagged only if it is more suspicious than all of them, and 68\% of the heavily edited copies are found; with 400 packages it is 100\%.
+
+\begin{table}[!t]
+\caption{Variants of the Oracle With 400 Registered Packages and 282 Calibration Packages (T1: Re-Laid Out; T2: Renamed; T3: Heavily Edited; Hidden: Renamed Copy in a Host; 40\%: Excerpt in a Host)}
+\label{t:ablation}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\input{tables/ablation}
+\end{table}
+
+\begin{table}[!t]
+\caption{Number of Calibration Packages; the Bound Is $\lfloor\alpha(n_c+1)\rfloor/(n_c+1)$}
+\label{t:calsize}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\input{tables/calibration_size}
+\end{table}
+
+\section{Images}
+Table~\ref{t:image} lists the results for every attack. The two stages complement each other: the perceptual fingerprint fails for rotations and off-center crops, and SIFT keypoints do not match in a mirror image. At $\alpha=2\%$, the geometric test demands 26 matches that agree on one transform for photographs and 65 for designs, whose buttons, cards and lines of text resemble each other. Over 200 random splits of the independent images, the measured FPR is 2.0\% on average for photographs (standard deviation 1.0 points, 1,000 images) and 1.9\% for designs (1.9 points, 200 images). The index holds 566,017 descriptors of 2,500 images, and a query takes 0.2\,s on one core.
+
+The top row of Fig.~\ref{f:sweeps} applies stronger geometric attacks to 60 photographs. It also shows the price of the fusion: of the crops that keep half of each side, the geometric test alone finds 72\% and the fused rule 28\%, because the fusion has to spend the error rate on two views. The bottom row varies compression and noise. Fig.~\ref{f:collisions} illustrates why perceptual fingerprints cannot separate designs that are filled into the same template.
+
+\begin{table*}[!t]
+\caption{Images: Detected Copies per Attack. The First Five Columns Refer to Photographs (250 Originals), the Last Three to Synthetic Designs (150 Originals)}
+\label{t:image}
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\input{tables/image}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_image_sweeps}
+\caption{Detection rate against the strength of an attack. Top: rotation and off-center crops of 60 photographs. Bottom: JPEG compression and noise, on 100 photographs and 50 designs. RPF: perceptual fingerprint only; OutShine: fused with geometric verification.}
+\label{f:sweeps}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.86\columnwidth]{fig_design_collisions}
+\caption{Template collisions among synthetic designs. Each column shows a registered design (top) and an independently generated design (bottom) at perceptual distance zero.}
+\label{f:collisions}
+\end{figure}
+
+\section{Rewriting by a Language Model}
+The attacker uses Qwen3.5-4B~\cite{qwen2026qwen35}, an open-weights model that runs on an ordinary computer (4-bit quantization, llama.cpp, temperature 0.7, thinking disabled). Each work is rewritten once; an answer that is cut off or, for code, does not parse is requested a second time. We selected registered stories of at most 2,600 characters and registered modules of at most 5,000 characters at random. They were processed in random order until a time limit, so that the finished part is a random sample: 91 of the 100 selected stories and 22 of the 40 selected modules, one of which was unusable. In the median, a rewritten story has 96\% and a rewritten module 128\% of the length of its source. The model does not always do what the prompt demands. Between 4\% and 35\% of the word triples of a story and between 6\% and 98\% of the lines of a module also occur in the source.
+
+The prompts were the following.
+
+\emph{Stories:} ``Rewrite the news story below completely in your own words, as if another journalist had reported the same facts. Keep every fact, name and number. Change the sentence structure, the order of the information and the vocabulary. Never copy more than three consecutive words of the original, except names. Answer with the rewritten story and nothing else.''
+
+\emph{Modules:} ``Below is a Python module. Rewrite the whole module so that it does exactly the same thing but looks as if a different programmer had written it from scratch. Rename variables, parameters, functions, methods and classes. Restructure the control flow wherever you can: replace loops with comprehensions or the other way round, invert conditions, use early returns, split or merge functions. Change the order of the definitions. Write new comments and docstrings in your own words, or leave them out. Do not leave anything out and do not add new features. Answer with the complete rewritten module in one Python code block and nothing else.''
+
+Tables~\ref{t:llmtext} and~\ref{t:llmcode} give the results for all methods at three error rates, for the single split of the independent works that Tables~\ref{t:code} and~\ref{t:text} use. Table~6 of the article shows averages over 200 random splits. The embedding is all-MiniLM-L6-v2~\cite{wang2020minilm,reimers2019sentence}, averaged over windows of 254 word pieces.
+
+\begin{table}[!t]
+\caption{Stories Rewritten by the Language Model: Detected at Three Error Rates, and Share for Which the Closest Registered Story Is the Source}
+\label{t:llmtext}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\input{tables/llm_text}
+\end{table}
+
+\begin{table}[!t]
+\caption{Modules Rewritten by the Language Model: Detected at Three Error Rates, and Share for Which the Closest Registered Module Is the Source}
+\label{t:llmcode}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\input{tables/llm_code}
+\end{table}
+
+\section{Cryptographic Costs and Tamper Evidence}
+\label{s:crypto}
+\emph{Costs.} On one core, SHA-256 processes 1.1--1.8\,GB/s for inputs of at least 16\,KB. The digests and the Merkle root of the whole CPython standard library (566 files, 12.5\,MB) take 14\,ms, and an inclusion proof for one of its files consists of ten hashes. For $2^{20}$ files, building the tree from the digests takes 0.46\,s and checking a proof 12\,\textmu s. Ed25519 needs 28\,\textmu s to sign and 89\,\textmu s to verify a message, and ECDSA on the curve secp256k1 268\,\textmu s and 253\,\textmu s.
+
+\emph{Tamper evidence.} We changed one random byte in one of 256 files in 10,000 trials. The root changed every time, and a comparison of the two trees from the root downwards located the file after eight steps. We also wrote up to 40,000 registrations to the signed append-only ledger of the Python library and manipulated one block. The audit found the block in all four runs. With 64-bit fingerprints, the probability that any two of $10^9$ distinct sequences collide is 2.7\%, and a single collision does not change a verdict.
+
+\section{Sampling the Committee}
+Assumption A2 of the article limits the number of corrupt members. If the $m$ members are drawn at random from a pool of $N$ candidates, for example with verifiable randomness~\cite{micali1999vrf,gilad2017algorand} as in sharded ledgers~\cite{luu2016secure,kokoris2018omniledger}, $K=\beta N$ of whom are corrupt, the number $X$ of corrupt members is hypergeometric,
+\begin{equation}
+\Pr[X=x]=\binom{K}{x}\binom{N-K}{m-x}\Big/\binom{N}{m}.
+\end{equation}
+The corrupt members can forge an attestation alone if $X\geq t$ and block every quorum if $X\geq m-t+1$. With $t=\lfloor2m/3\rfloor+1$, the latter is also the event that A2 fails. Fig.~\ref{f:committee} shows both probabilities for a pool of 100 candidates. With 20\% corrupt candidates, the probability of a forgery falls from 0.33\% for five of seven signatures to $3.2\times10^{-6}$ for 11 of 16, and is zero for 21 of 31, because the pool then contains fewer corrupt candidates than $t$. The probability of a blockade falls from 14.1\% to 6.4\% and 1.2\%.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_committee}
+\caption{Probability that corrupt verifiers (a) can forge an attestation and (b) can block every quorum, for committees sampled from a pool of 100 candidates with a fraction $\beta$ of corrupt ones. Exact zeros are not drawn.}
+\label{f:committee}
+\end{figure}
+
+\section{A Consortium Ledger}
+Institutions that already form the verification committee can also run the ledger, with a protocol of the PBFT family~\cite{castro1999pbft,buchman2018tendermint,yin2019hotstuff,androulaki2018fabric}, which is safe under asynchrony and live under partial synchrony~\cite{dwork1988consensus}. Such a ledger gives deterministic finality with $n\geq3f+1$ validators and needs no native token. Its integrity rests on the consortium, which can publish the hash of its latest block on a public chain from time to time.
+
+\emph{Model.} We wrote a discrete-event simulator of the PBFT normal case, of crash faults and of leader replacement. Validators are assigned in turn to six regions (Table~\ref{t:rtt}). The one-way delay between two validators is half the round-trip time of their regions, multiplied by a log-normal jitter factor ($\sigma=0.10$). Every validator has an uplink of 100\,Mb/s that serializes outgoing messages, and a processor that needs 131\,\textmu s to verify and 41\,\textmu s to sign a vote, about 1.5 times the costs of Ed25519 given in Section~\ref{s:crypto}. A transaction has 320 bytes, a vote 160 bytes, and a block 500 transactions. A block is final when $2f+1$ correct validators have committed it. Blocks are sent either directly by the leader or over a gossip mesh in the style of GossipSub~\cite{vyzovitis2020gossipsub}, in which every validator forwards a block once to its $D$ neighbors; epidemic dissemination of this kind reaches all nodes in a logarithmic number of rounds~\cite{demers1987epidemic,karp2000randomized}. How blocks propagate is known to affect the security of a ledger as well~\cite{decker2013propagation,gervais2016security,heilman2015eclipse}. The \emph{regional} scenario uses the first three regions. The round-trip times are representative values and not measurements of ours.
+
+\begin{table}[!t]
+\caption{Round-Trip Times (ms) Assumed in the Simulation}
+\label{t:rtt}
+\centering\footnotesize\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \textbf{DAC} & \textbf{BOM} & \textbf{SIN} & \textbf{NRT} & \textbf{FRA} & \textbf{IAD}\\
+\midrule
+Dhaka (DAC) & 5 & 50 & 60 & 120 & 165 & 240\\
+Mumbai (BOM) & 50 & 2 & 60 & 125 & 115 & 190\\
+Singapore (SIN) & 60 & 60 & 2 & 70 & 160 & 220\\
+Tokyo (NRT) & 120 & 125 & 70 & 2 & 230 & 150\\
+Frankfurt (FRA) & 165 & 115 & 160 & 230 & 2 & 90\\
+Virginia (IAD) & 240 & 190 & 220 & 150 & 90 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Dissemination.} Fig.~\ref{f:gossip} shows the time until a message has reached all validators. For small messages, direct broadcast and a mesh with $D=8$ perform similarly. For a block of 256\,KB, the uplink of the sender becomes the bottleneck: direct broadcast needs 5.4\,s for 256 nodes and 21.5\,s for 1,024 nodes, and the mesh 0.48\,s and 0.59\,s.
+
+\emph{Finality.} Fig.~\ref{f:pbft} shows the latency until a block is final. With direct dissemination it grows almost linearly with the number of validators, from 142\,ms with four to 1,098\,ms with 100 validators in the global scenario. The mesh adds a few hops but removes the bottleneck and needs 513\,ms with 100 validators. A consortium of 31 validators in six regions finalizes a block in 477\,ms (direct) or 447\,ms (mesh). The price is traffic: with 100 validators, one block causes 115.5\,MB of transmissions instead of 19.0\,MB.
+
+\emph{Faults.} Crashed validators raise the latency because the quorum has to include more distant ones (Fig.~\ref{f:faults}): from 339\,ms to 568\,ms with five of 16 validators crashed, and from 485\,ms to 738\,ms with ten of 31. One more crash stops progress, as expected. Replacing a crashed leader adds the timeout of the view change: with timeouts of 0.5, 1 and 2\,s, blocks became final after 1.09, 1.59 and 2.59\,s with 31 validators.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_gossip}
+\caption{Time until a message has reached all validators (global scenario, median of 20 runs).}
+\label{f:gossip}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_pbft}
+\caption{Median latency until a block of 500 transactions is final (ten runs per point).}
+\label{f:pbft}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig_faults}
+\caption{Median latency with crashed backup validators (global scenario, direct dissemination).}
+\label{f:faults}
+\end{figure}
+
+\section{Fees}
+Table~\ref{t:fees} converts the 364,042 gas of a registration into fees. Gas prices~\cite{eip1559} and token prices fluctuate; the prices are assumptions for illustration, and the figures for a rollup~\cite{kalodner2018arbitrum} do not include its fee for data availability~\cite{eip4844}. Fig.~\ref{f:gas} shows how the costs of a reveal and of an on-chain file check grow with the quorum and with the size of a project.
+
+\begin{table}[!t]
+\caption{Illustrative Fees of One Registration}
+\label{t:fees}
+\centering\footnotesize
+\input{tables/fees}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_gas}
+\caption{Gas of (a) the reveal transaction by quorum size $t$ and (b) of checking one file inside a transaction by the depth of the Merkle tree.}
+\label{f:gas}
+\end{figure}
+
+\section{Mutation Tests of the Contract}
+Each row of Table~\ref{t:mutants} is a version of the contract in which one statement was removed or weakened. The scenario tests stop at the first failure, whose name is given. The property-based tests run 40 random sequences of 150 calls per property for each mutant.
+
+\begin{table*}[!t]
+\caption{Mutants of the Registry Contract and the Tests That Detect Them}
+\label{t:mutants}
+\centering\scriptsize\setlength{\tabcolsep}{5pt}
+\input{tables/mutants}
+\end{table*}
+
+\section{Counterexamples of the Model Checker}
+Without the contest window, TLC finds the leak attack of the article as the shortest violation of priority:
+\begin{quote}\raggedright\small commit \code{P}; \emph{next block}; \code{P} reaches \code{c1}; commit \code{x1}; \emph{next block}; \code{x1} reaches \code{h1}; \code{h1} signs \code{x1}; \code{x1} reaches \code{h2}; \code{h2} signs \code{x1}; \code{c1} signs \code{x1}; reveal \code{x1}.\end{quote}
+Here \code{P} is the project of the honest creator, \code{x1} the edited copy, \code{h1}--\code{h3} are honest verifiers and \code{c1} is corrupt. The accomplice's copy collects two honest signatures and the one of the corrupt verifier before the honest verifiers know that an earlier commitment exists.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

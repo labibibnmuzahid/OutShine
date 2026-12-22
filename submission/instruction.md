@@ -52,24 +52,39 @@ If a form splits names into given name and surname, ask the user how to split th
 
 **Status:** manuscript, not yet peer reviewed.
 
-**Keywords:** Blockchain, Byzantine fault tolerance, commit–reveal scheme, copy detection, Merkle tree,
-plagiarism detection, smart contracts, soulbound token.
+**Keywords:** Blockchain, Byzantine quorum, commit–reveal scheme, conformal prediction, copy detection, large
+language models, plagiarism detection, smart contracts, software similarity, soulbound token.
 
-**One-sentence summary:** OutShine registers technology projects on a blockchain only after a calibrated
-similarity check and a committee quorum, so it catches edited copies that hash-only registries accept, at
-measured error rates, and blocks front-running attacks.
+**One-sentence summary:** OutShine registers technology projects on a blockchain only after a similarity check
+whose false-alarm rate is bounded at every registry size, and its contest window and Byzantine quorums keep
+leaked or front-run copies from being registered first.
 
 **Abstract** (copy exactly):
 
-> Students and early-career engineers increasingly compete through public project portfolios, yet little prevents someone from copying another person's repository, design or report, making superficial changes and presenting the result as original work. Registries that store only a file's cryptographic hash, as earlier blockchain timestamping and copyright systems do, recognize only byte-identical copies. This article presents OutShine, a framework that couples a similarity-aware verification oracle with threshold committee attestations and a non-transferable ownership token on an Ethereum-compatible ledger. A project is committed as a SHA-256 Merkle tree over its files and described by modality-specific sketches: winnowed fingerprints of normalized source code, word shingles for documents and a crop- and mirror-robust perceptual fingerprint for images. Creators register through a salted commit–reveal protocol, and the registry contract accepts a work only with a quorum of committee signatures over its originality verdict. We implemented the system in Python and Solidity, with 56 automated tests, and evaluated it on 3,400 source-code, 3,189 document and 7,600 image queries, calibrating decision thresholds on held-out independent works. At a measured false-positive rate of 0.2%, the code detector flagged 97%–100% of reformatted, renamed and edited copies, whereas exact hashing flagged only verbatim copies. A front-running adversary captured all 200 registrations on a hash-only baseline and none on OutShine. Registration costs about 355,000 gas, and a simulated 31-validator Byzantine fault-tolerant network spanning six regions finalized blocks with a median latency below 0.5 seconds. We also report limitations, notably template-based designs and works stolen before their author registers them.
+> Students and early-career engineers compete through public project portfolios, but projects are easy to
+> copy, and language models rewrite them at no cost. Registries that store cryptographic hashes recognize only
+> byte-identical copies. Comparing submissions with registered works is the obvious remedy, but it creates new
+> problems: a corrupt reviewer can leak a project to an accomplice before it is registered, and a similarity
+> threshold calibrated once produces ever more false accusations as the registry grows. This article presents
+> OutShine, a blockchain registry that addresses both problems. Creators commit to a project before they
+> disclose it. A contest window and a Byzantine quorum rule guarantee that conflicting works exclude each
+> other and that the earlier commitment wins; we prove both properties and verify the protocol with a model
+> checker. A similarity oracle pools lexical evidence and behavior-bearing anchors over all files, corrects it
+> for chance, and computes a conformal p-value that bounds the false-positive rate at every registry size. On
+> 1,500 packages of the Python Package Index, at a target rate of 2%, the oracle flagged 1.4% of independent
+> packages on average, where fixed thresholds flagged 18.1%. It detected 83% of 355 programs plagiarized by
+> people (Dolos: 42%, JPlag: 19%) and all 21 program modules, but only 31% of 91 news stories, that a language
+> model had rewritten. The leak attack succeeded in all 50 trials without the contest window and in none with
+> it. A registration costs 364,000 gas. Short excerpts and works stolen before their author commits remain
+> open.
 
 **Highlights** (each at most 85 characters):
 
-- Similarity-aware registry flags edited copies that hash-only registries accept
-- Salted commit-reveal with EIP-712 quorums stopped all 200 front-running attempts
-- Code detector flagged 97-100% of edited whole-file copies at 0.2% false positives
-- Robust image fingerprint caught at least 99.6% of copies in 14 of 16 photo attacks
-- Registration costs 355k gas; simulated 31-validator BFT finality is under 0.5 s
+- Contest window and Byzantine quorums stop copies that leak during review
+- Conformal calibration bounds false alarms at every registry size
+- Finds 83% of programs plagiarized by people; Dolos finds 42% and JPlag 19%
+- On 1,500 PyPI packages, fixed thresholds reach 18% false alarms, OutShine 1.4%
+- Protocol is proved and model-checked; a registration costs 364k gas
 
 **Funding:** none. **Competing interests:** none.
 
@@ -90,10 +105,11 @@ All files are in the public repository https://github.com/labibibnmuzahid/OutShi
 
 | File | Use | Direct link |
 |---|---|---|
-| Manuscript PDF (22 pages) | the article | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/paper/outshine_ieee_access.pdf |
+| Manuscript PDF (19 pages) | the article | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/paper/outshine_ieee_access.pdf |
+| Supplementary material, PDF | Tasks A and B | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/paper/outshine_supplement.pdf |
 | Cover letter, text to paste | Task A | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/submission/cover_letter.txt |
 | Cover letter, PDF | Task A | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/submission/cover_letter.pdf |
-| Graphical abstract, PNG (2145 × 834 px) | Tasks A and D | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/submission/graphical_abstract.png |
+| Graphical abstract, PNG (2145 × 744 px) | Tasks A and D | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/submission/graphical_abstract.png |
 | LaTeX source and figures | only if a journal asks for source files | https://github.com/labibibnmuzahid/OutShine/tree/main/paper |
 | Whole repository as a ZIP (code, results, figures) | supplementary material | https://github.com/labibibnmuzahid/OutShine/archive/refs/heads/main.zip |
 | Journal and fee guide | background for Task A | https://github.com/labibibnmuzahid/OutShine/blob/main/submission/journal_guide.md |
@@ -123,7 +139,7 @@ Then:
    corresponding author.
 4. Paste the cover letter from `cover_letter.txt`.
 5. Upload the manuscript PDF and the graphical abstract. If the form allows supplementary files, upload the
-   repository ZIP. If it asks for LaTeX source, ask the user first: the source still contains comments
+   supplementary PDF and the repository ZIP. If it asks for LaTeX source, ask the user first: the source still contains comments
    marked TODO about the author biographies.
 6. Answer the declarations with Section 1: funding, competing interests, prior work, use of AI and data
    availability.
@@ -138,7 +154,7 @@ the license chosen when it is posted.
 1. Ask the user which license to use, and confirm that both authors agree to post the preprint. CC BY 4.0
    matches the license of the results and figures.
 2. Let the user sign in with their IEEE account (create one only with approval).
-3. Submit the manuscript PDF with the title, abstract, authors, affiliations and keywords from Section 1, the
+3. Submit the manuscript PDF (and the supplementary PDF, if the site accepts one) with the title, abstract, authors, affiliations and keywords from Section 1, the
    chosen license and a link to https://github.com/labibibnmuzahid/OutShine.
 4. If IEEE or TechRxiv asks for a notice that the work has been submitted to an IEEE journal, add it as they
    instruct.
@@ -159,27 +175,26 @@ the license chosen when it is posted.
 Post only on the platforms the user names, and show each post to the user before posting it. Attach the
 graphical abstract with this alt text:
 
-> Diagram of OutShine: a project is committed with a SHA-256 Merkle root, checked by a similarity oracle, attested by a committee and registered as a soulbound token. Results: 97–100% of edited code copies flagged at 0.2% false positives; 0 of 200 registrations front-run.
+> Diagram of OutShine: a creator commits to a project first, a contest window reveals competing works, a committee compares them and signs, and a contract mints a soulbound token. Results: 0 of 50 leaked copies registered; 1.4% false alarms on average with 400 registered packages; 83% of programs plagiarized by people found.
 
 **Short post** (for X and similar):
 
-> New manuscript: OutShine checks a project for copies before registering it on a blockchain, so renamed or reformatted copies can't pass as originals. 97–100% of edited code copies were flagged at 0.2% false positives. Code and results: https://github.com/labibibnmuzahid/OutShine
+> New manuscript: OutShine checks a project for copies before registering it on a blockchain. It found 83% of programs plagiarized by people (Dolos 42%, JPlag 19%), with a bounded false-alarm rate. Code and results: https://github.com/labibibnmuzahid/OutShine
 
 **Long post** (for LinkedIn and Facebook):
 
-> Copying someone's project, renaming a few files and presenting it as your own is easy, and registries that
-> store only a file's hash cannot tell the difference.
+> Copying someone's project, rewriting it a little and presenting it as your own is easy, and language models have
+> made it effortless. Registries that store only a file's hash cannot tell the difference.
 >
 > Our manuscript, "OutShine: A Similarity-Aware Blockchain Framework for Verifiable Originality and Ownership of
-> Technology Project Portfolios", registers a project only after a calibrated similarity check and a committee
-> quorum.
+> Technology Project Portfolios", registers a project only after a similarity check and a committee quorum.
 >
-> What we measured:
-> - Code: 97–100% of reformatted, renamed and edited copies flagged at a 0.2% false-positive rate; exact hashing
->   caught only verbatim copies.
-> - Front-running: none of 200 registrations stolen, compared with all 200 on a hash-only baseline.
-> - Cost: about 355,000 gas per registration; a simulated 31-validator network finalized blocks with a median
->   latency under 0.5 seconds.
+> What we found:
+> - A corrupt reviewer can leak a project to an accomplice before it is registered. Without protection, the edited
+>   copy was registered in all 50 trials; with our contest window and quorum rule, in none.
+> - Similarity thresholds go stale. With 400 registered packages, fixed thresholds flagged 18.1% of independent
+>   packages on average; ours, which follow the registry, flagged 1.4% (target: 2%).
+> - It found 83% of programs that people had plagiarized; Dolos found 42% and JPlag 19%.
 >
 > The manuscript has not yet been peer reviewed. Code, results and the PDF: https://github.com/labibibnmuzahid/OutShine
 >

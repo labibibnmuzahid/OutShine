@@ -8,11 +8,16 @@ Protocol (per query, as the verification oracle operates):
                      for partial copies are third-party modules that are
                      never registered).
   Independent      : 1,000 modules from third-party libraries (never registered).
-  queries
+  queries            A secondary analysis leaves out those that share 20 consecutive
+                     identical lines of code with a registered module.
   Query score      : max over R of the similarity to each registered module;
                      the argmax gives the attributed source.
   Threshold        : calibrated on half of the independent queries for a target
                      per-query FPR, evaluated on the other half.
+
+The proposed oracle (outshine.oracle) treats every module as a project with one
+file: exact digests first, then the fusion of its three views.  Its weights come
+from a background of 500 further third-party modules that occur in no query.
 """
 
 from __future__ import annotations
@@ -27,10 +32,12 @@ import time
 
 import numpy as np
 
-from common import SEED, env_info, evaluate_queries, save_json
+from common import ALPHA, SEED, env_info, evaluate_fused, evaluate_queries, resplit, save_json, shares_passage, without_reuse
 import code_transforms as ct
-from outshine.fingerprint import CodeFingerprinter, MinHasher, MinHashLSH, TextFingerprinter
+from outshine.fingerprint import CodeFingerprinter, MinHasher, MinHashLSH
 from outshine.fingerprint.index import InvertedIndex as Registry, similarity as sims
+from outshine.oracle import Background, Sketcher, pool
+from pypi_corpus import verbatim_windows
 
 STDLIB = os.path.dirname(os.__file__)
 SITE = [p for p in sys.path if p.endswith("site-packages")][0]
@@ -80,7 +87,10 @@ def collect_third_party() -> list[tuple[str, str]]:
     return out
 
 
-def build(n_orig: int = 200, n_indep: int = 1000):
+N_ORIG, N_BACKGROUND = 200, 500
+
+
+def build(n_orig: int = N_ORIG, n_indep: int = 1000):
     rng = random.Random(SEED)
     fp0 = CodeFingerprinter()
     seen, reg = set(), []
@@ -101,17 +111,22 @@ def build(n_orig: int = 200, n_indep: int = 1000):
     idx = list(range(len(reg)))
     rng.shuffle(idx)
     originals = idx[:n_orig]
+    stream = lambda oi, t: random.Random((SEED * 1_000_003 + oi * 101 + ct.TRANSFORMS.index(t)) & 0xFFFFFFFF)
+    hosts = {stream(oi, t).randrange(len(host_pool)) for oi in idx[:N_ORIG] for t in ct.NEEDS_HOST}
+    background = [x for i, x in enumerate(host_pool) if i not in hosts][:N_BACKGROUND]      # occurs in no query
     queries = []  # (orig_idx, transform, src, host_idx)
     t0 = time.perf_counter()
     for oi in originals:
         for t in ct.TRANSFORMS:
-            r = random.Random((SEED * 1_000_003 + oi * 101 + ct.TRANSFORMS.index(t)) & 0xFFFFFFFF)
+            r = stream(oi, t)
             host = r.randrange(len(host_pool)) if t in ct.NEEDS_HOST else None
             q = ct.apply(t, reg[oi][1], r, host_pool[host][1] if host is not None else None)
             queries.append((oi, t, q, host))
     gen_s = time.perf_counter() - t0
     valid = sum(1 for _, _, q, _ in queries if _parses(q))
-    return reg, indep, queries, gen_s, valid
+    windows = lambda xs: [np.unique(verbatim_windows(s)) for _, s in xs]
+    remain = {"20 lines": ~shares_passage(windows(indep), windows(reg))}
+    return reg, indep, queries, gen_s, valid, background, remain
 
 
 def _parses(src: str) -> bool:
@@ -123,108 +138,86 @@ def _parses(src: str) -> bool:
 
 
 
-def score(reg, indep, queries, k: int, w: int, lam: float = 32.0, max_df: float | None = 0.05,
-          full: bool = True):
-    """Score all queries; returns per-method evaluation dictionaries."""
-    f = CodeFingerprinter(k=k, w=w)
-    t0 = time.perf_counter()
-    reg_fp = [f.fingerprint(s) for _, s in reg]
-    fp_ms = 1000 * (time.perf_counter() - t0) / len(reg)
-    sets = [x.fingerprints for x in reg_fp]
-    R_all = Registry(sets)                       # no boilerplate filter
-    R_df = Registry(sets, max_df=max_df)         # OutShine default
-    raw = {x.digest_raw for x in reg_fp}
-    canon = {x.digest_canonical for x in reg_fp}
-    tf = TextFingerprinter(k=5)
-    Rt = Registry([tf.fingerprint(s).shingles for _, s in reg], max_df=max_df) if full else None
+VIEWS = ("normalised", "raw", "anchors")
 
-    def q_scores(src: str):
-        qf = f.fingerprint(src)
-        t1 = time.perf_counter()
-        i_df, a_df, b_df = R_df.raw(qf.fingerprints)
-        s_df = sims(i_df, a_df, b_df, lam)
-        lk = time.perf_counter() - t1
-        o = {"raw_sha256": float(qf.digest_raw in raw),
-             "canon_sha256": float(qf.digest_canonical in canon),
-             "outshine": float(s_df["overlap"].max())}
-        arg = {"outshine": int(s_df["overlap"].argmax())}
-        if full:
-            i0, a0, b0 = R_all.raw(qf.fingerprints)
-            s0 = sims(i0, a0, b0, 0.0)
-            o["jaccard"] = float(s0["jaccard"].max()); arg["jaccard"] = int(s0["jaccard"].argmax())
-            o["overlap_unreg"] = float(s0["overlap"].max()); arg["overlap_unreg"] = int(s0["overlap"].argmax())
-            for L in (0.0, 8.0, 16.0, 64.0):
-                o[f"overlap_df_l{int(L)}"] = float(sims(i_df, a_df, b_df, L)["overlap"].max())
-            it, at, bt = Rt.raw(tf.fingerprint(src).shingles)
-            st = sims(it, at, bt, lam)["overlap"]
-            o["raw_token_overlap"] = float(st.max()); arg["raw_token_overlap"] = int(st.argmax())
-        return o, arg, lk
 
+def tabulate(M_q, M_n, queries):
+    """Maximum over the registry and attribution per query, grouped by attack."""
     pos, att, neg = {}, {}, {}
-    looks = []
-    for oi, t, src, host in queries:
-        o, arg, lk = q_scores(src)
-        looks.append(lk)
-        for m, v in o.items():
-            pos.setdefault(m, {tt: [] for tt in ct.TRANSFORMS})[t].append(v)
-            att.setdefault(m, {tt: [] for tt in ct.TRANSFORMS})[t].append(arg.get(m, oi) == oi)
-    neg_arg = []
-    for _, src in indep:
-        o, arg, lk = q_scores(src)
-        looks.append(lk)
-        neg_arg.append(arg.get("outshine", -1))
-        for m, v in o.items():
-            neg.setdefault(m, []).append(v)
-    if full:  # fused detector: max of the two ECDF-calibrated similarity scores
-        def ecdf(ref):
-            ref = np.sort(np.asarray(ref))
-            return lambda x: np.searchsorted(ref, x, side="left") / len(ref)
-        # ECDFs are fitted on the calibration half of the negatives only (the same
-        # split evaluate_queries uses), so the test half stays unseen.
-        cal_idx = np.random.default_rng(SEED).permutation(len(neg["outshine"]))[: len(neg["outshine"]) // 2]
-        fa = ecdf(np.asarray(neg["outshine"])[cal_idx])
-        fb = ecdf(np.asarray(neg["raw_token_overlap"])[cal_idx])
-        pos["fused"], att["fused"] = {}, {}
+    for v in M_q:
+        best, arg = M_q[v].max(axis=1), M_q[v].argmax(axis=1)
+        pos[v], att[v] = {}, {}
         for t in ct.TRANSFORMS:
-            a, b = np.array(pos["outshine"][t]), np.array(pos["raw_token_overlap"][t])
-            pos["fused"][t] = list(np.maximum(fa(a), fb(b)))
-            att["fused"][t] = [x or y for x, y in zip(att["outshine"][t], att["raw_token_overlap"][t])]
-        neg["fused"] = list(np.maximum(fa(np.array(neg["outshine"])), fb(np.array(neg["raw_token_overlap"]))))
-        # proposed detector: exact-digest cascade first, then fused similarity
-        pos["outshine_code"], att["outshine_code"] = {}, {}
-        for t in ct.TRANSFORMS:
-            ex = np.maximum(np.array(pos["raw_sha256"][t]), np.array(pos["canon_sha256"][t]))
-            pos["outshine_code"][t] = list(np.where(ex > 0, 2.0, np.array(pos["fused"][t])))
-            att["outshine_code"][t] = [bool(e) or a for e, a in zip(ex, att["fused"][t])]
-        exn = np.maximum(np.array(neg["raw_sha256"]), np.array(neg["canon_sha256"]))
-        neg["outshine_code"] = list(np.where(exn > 0, 2.0, np.array(neg["fused"])))
-    res = {}
+            i = [j for j, q in enumerate(queries) if q[1] == t]
+            pos[v][t], att[v][t] = best[i], np.array([arg[j] == queries[j][0] for j in i])
+        neg[v] = M_n[v].max(axis=1)
+    return pos, att, neg
+
+
+def score(reg, indep, queries, background, remain):
+    """Score all queries with the oracle and with the baselines."""
+    sk = Sketcher()
+    t0 = time.perf_counter()
+    R = [sk.file(r, s) for r, s in reg]
+    fp_ms = 1000 * (time.perf_counter() - t0) / len(reg)
+    Q, N = [sk.file("q", q[2]) for q in queries], [sk.file(r, s) for r, s in indep]
+    one = lambda xs: [pool([x]) for x in xs]
+    pR, pQ, pN = one(R), one(Q), one(N)
+    B = Background(one([sk.file(r, s) for r, s in background]))
+    t0 = time.perf_counter()
+    M_q, M_n = B.score_matrix(pQ, pR), B.score_matrix(pN, pR)
+    look_ms = 1000 * (time.perf_counter() - t0) / (len(Q) + len(N))
+    # baselines: exact digests, resemblance and plain containment of the winnowed fingerprints
+    I = Registry([x.normalised for x in R])
+    raw, canon = {x.digest for x in R}, {x.canonical for x in R}
+    for M, xs in ((M_q, Q), (M_n, N)):
+        S = [sims(*I.raw(x.normalised), 0.0) for x in xs]
+        M["jaccard"], M["containment"] = np.array([s["jaccard"] for s in S]), np.array([s["overlap"] for s in S])
+    pos, att, neg = tabulate(M_q, M_n, queries)
+    for name, known, get in (("raw_sha256", raw, lambda x: x.digest), ("canon_sha256", canon, lambda x: x.canonical)):
+        hit = np.array([float(get(x) in known) for x in Q])
+        pos[name] = {t: hit[[j for j, q in enumerate(queries) if q[1] == t]] for t in ct.TRANSFORMS}
+        neg[name] = np.array([float(get(x) in known) for x in N])
+        att[name] = {t: np.ones(len(v), bool) for t, v in pos[name].items()}
+    res = {"_without_reuse": without_reuse(pos, neg, remain, VIEWS, ct.TRANSFORMS)}
+    top = np.argsort(-neg["normalised"])[:5]
+    res["_top_independent_matches"] = [{"file": indep[i][0], "score": float(neg["normalised"][i]),
+                                        "attributed_to": reg[int(M_n["normalised"][i].argmax())][0]} for i in top]
+    for name, views in (("oracle", VIEWS), ("oracle_lexical", VIEWS[:2])):
+        fa = {t: np.any([att[v][t] for v in views], axis=0) for t in ct.TRANSFORMS}
+        res[name] = evaluate_fused(pos, neg, views, ct.TRANSFORMS, fa)
+    res["_resplit"] = resplit(pos, neg, VIEWS, ct.TRANSFORMS)
     for m in pos:
-        res[m] = evaluate_queries({t: np.array(v) for t, v in pos[m].items()}, np.array(neg[m]),
-                                  {t: np.array(v) for t, v in att[m].items()})
-        if full:
-            res[m]["neg_scores_quantiles"] = {str(q): float(np.quantile(neg[m], q)) for q in (0.5, 0.9, 0.99, 1.0)}
-            res[m]["pos_scores"] = {t: list(map(float, v)) for t, v in pos[m].items()}
-            res[m]["neg_scores"] = list(map(float, neg[m]))
-    res["_timing"] = {"fingerprint_ms_per_file": fp_ms, "lookup_ms_per_query": 1000 * float(np.mean(looks)),
-                      "stop_fingerprints": int(R_df.stop.size), "registry_fingerprints": int(sum(len(x) for x in sets))}
-    if full:
-        tops = sorted(((s_, i) for i, s_ in enumerate(neg["outshine"])), reverse=True)[:5]
-        res["_top_independent_matches"] = [{"file": indep[i][0], "score": s_,
-                                             "attributed_to": reg[neg_arg[i]][0]} for s_, i in tops]
-        tops0 = sorted(((s_, i) for i, s_ in enumerate(neg["overlap_unreg"])), reverse=True)[:5]
-        res["_top_independent_matches_unreg"] = [{"file": indep[i][0], "score": s_} for s_, i in tops0]
-    return res, reg_fp
+        res[m] = evaluate_queries(pos[m], neg[m], att[m])
+        res[m]["neg_scores_quantiles"] = {str(q): float(np.quantile(neg[m], q)) for q in (0.5, 0.9, 0.99, 1.0)}
+        res[m]["pos_scores"] = {t: list(map(float, v)) for t, v in pos[m].items()}
+        res[m]["neg_scores"] = list(map(float, neg[m]))
+    res["_timing"] = {"sketch_ms_per_file": fp_ms, "lookup_ms_per_query": look_ms,
+                      "registry_fingerprints": {v: int(sum(len(p[v]) for p in pR)) for v in VIEWS}}
+    return res, R
+
+
+def sensitivity_of(reg, indep, queries, background, k, w):
+    """The normalised view alone for other winnowing parameters."""
+    f = CodeFingerprinter(k=k, w=w)
+    fp = lambda xs: [{"normalised": f.fingerprint(s).fingerprints} for s in xs]
+    B = Background(fp([s for _, s in background]))
+    R = fp([s for _, s in reg])
+    pos, att, neg = tabulate(B.score_matrix(fp([q[2] for q in queries]), R), B.score_matrix(fp([s for _, s in indep]), R), queries)
+    o = evaluate_queries(pos["normalised"], neg["normalised"], att["normalised"])
+    tpr = {t: o["per_transform"][t][f"tpr@{ALPHA}"] for t in ct.TRANSFORMS}
+    return {"k": k, "w": w, "auc_all": o["auc_all"], "tpr": tpr, "tpr_mean": float(np.mean(list(tpr.values()))),
+            "test_fpr": o["thresholds"][str(ALPHA)]["test_fpr"], "fingerprints_per_file": float(np.mean([len(x["normalised"]) for x in R]))}
 
 
 def run(k: int = 12, w: int = 8, sensitivity: bool = True) -> dict:
-    reg, indep, queries, gen_s, valid = build()
-    main, reg_fp = score(reg, indep, queries, k, w)
+    reg, indep, queries, gen_s, valid, background, remain = build()
+    main, reg_fp = score(reg, indep, queries, background, remain)
 
     # MinHash-LSH candidate recall (fixed-size sketches, as published to IPFS)
     f = CodeFingerprinter(k=k, w=w)
     mh = MinHasher(128, seed=SEED)
-    reg_sig = [mh.signature(x.fingerprints) for x in reg_fp]
+    reg_sig = [mh.signature(x.normalised) for x in reg_fp]
     q_sig = [(oi, t, mh.signature(f.fingerprint(src).fingerprints)) for oi, t, src, _ in queries]
     lsh = {}
     for bands in (16, 32, 64):
@@ -245,21 +238,7 @@ def run(k: int = 12, w: int = 8, sensitivity: bool = True) -> dict:
     if sensitivity:
         for kk in (5, 8, 12, 16, 24):
             for ww in (4, 8, 16):
-                r, _ = score(reg, indep, queries, kk, ww, full=False)
-                o = r["outshine"]
-                sens[f"k{kk}_w{ww}"] = {
-                    "k": kk, "w": ww, "auc_all": o["auc_all"],
-                    "tpr1": {t: o["per_transform"][t]["tpr@0.01"] for t in ct.TRANSFORMS},
-                    "tpr1_mean": float(np.mean([o["per_transform"][t]["tpr@0.01"] for t in ct.TRANSFORMS])),
-                    "test_fpr": o["thresholds"]["0.01"]["test_fpr"],
-                    "fp_ms": r["_timing"]["fingerprint_ms_per_file"],
-                }
-        for mdf in (None, 0.02, 0.10):
-            r, _ = score(reg, indep, queries, k, w, max_df=mdf, full=False)
-            o = r["outshine"]
-            sens[f"maxdf_{mdf}"] = {"auc_all": o["auc_all"],
-                                    "tpr1_mean": float(np.mean([o["per_transform"][t]["tpr@0.01"] for t in ct.TRANSFORMS])),
-                                    "test_fpr": o["thresholds"]["0.01"]["test_fpr"]}
+                sens[f"k{kk}_w{ww}"] = sensitivity_of(reg, indep, queries, background, kk, ww)
     versions = {}
     for p in THIRD_PARTY:
         try:
@@ -267,7 +246,7 @@ def run(k: int = 12, w: int = 8, sensitivity: bool = True) -> dict:
         except md.PackageNotFoundError:
             pass
     out = {"env": env_info(),
-           "config": {"k": k, "w": w, "lambda": 32.0, "max_df": 0.05, "n_registry": len(reg), "n_originals": 200,
+           "config": {"k": k, "w": w, "mu": 50.0, "n_registry": len(reg), "n_originals": N_ORIG, "n_background": len(background),
                       "n_plagiarised_queries": len(queries), "n_independent_queries": len(indep),
                       "valid_python_queries": valid, "query_generation_s": gen_s,
                       "registry_lines_total": int(sum(s_.count("\n") for _, s_ in reg)),
@@ -286,13 +265,15 @@ if __name__ == "__main__":
     for m in [x for x in r if not x.startswith("_")]:
         x = r[m]
         pt = x["per_transform"]
-        print(f"{m:18s} AUC={x['auc_all']:.4f} thr={x['thresholds']['0.01']['t']:.3f} "
-              f"testFPR={x['thresholds']['0.01']['test_fpr']:.3f} ",
-              " ".join(f"{t.split('_')[0]}{t.split('_')[1][:3] if t.startswith('P') else ''}={pt[t]['tpr@0.01']:.2f}/{pt[t].get('attrib_tpr@0.01', 0):.2f}" for t in pt))
-    print(r["_timing"])
-    print("top indep (outshine):", r["_top_independent_matches"])
-    print("top indep (unreg):", r["_top_independent_matches_unreg"])
+        print(f"{m:18s} AUC={x['auc_all']:.4f} thr={x['thresholds'][str(ALPHA)]['t']:.3f} "
+              f"testFPR={x['thresholds'][str(ALPHA)]['test_fpr']:.3f} ",
+              " ".join(f"{t.split('_')[0]}{t.split('_')[1][:3] if t.startswith('P') else ''}={pt[t][f'tpr@{ALPHA}']:.2f}/{pt[t].get(f'attrib_tpr@{ALPHA}', 0):.2f}" for t in pt))
+    print(r["_timing"], r["_resplit"])
+    print("top independent:", r["_top_independent_matches"])
+    for rule, u in r["_without_reuse"].items():
+        print("without works that share", rule, "- excluded:", u["excluded"], "flagged", u.get("excluded_flagged"), "FPR", u["result"]["thresholds"][str(ALPHA)]["test_fpr"],
+              {t.split("_")[0]: round(x[f"tpr@{ALPHA}"], 3) for t, x in u["result"]["per_transform"].items()})
     for kk, v in o["minhash_lsh"].items():
         print(kk, round(v["mean_candidates"], 1), {t: round(x, 2) for t, x in v["recall"].items()})
     for kk, v in o["sensitivity"].items():
-        print(kk, round(v["auc_all"], 4), round(v["tpr1_mean"], 3), round(v.get("test_fpr", -1), 4))
+        print(kk, round(v["auc_all"], 4), round(v["tpr_mean"], 3), round(v["test_fpr"], 4))

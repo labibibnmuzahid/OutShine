@@ -3,7 +3,8 @@
 Pipeline (cf. MOSS [Schleimer et al., SIGMOD 2003] and Dolos):
 
 1. Lexing.  Python files are tokenised with the standard ``tokenize``
-   module; other languages fall back to a language-agnostic regex lexer.
+   module; other languages use a regex lexer for C-like syntax, in which line
+   breaks end statements only for languages where layout matters.
 2. Normalisation.  Comments and layout are dropped; keywords and operators
    are kept; every identifier becomes ``V``, numeric literals ``N`` and
    string literals ``S``; block structure is kept as ``{`` / ``}`` / ``;``.
@@ -105,8 +106,16 @@ def _python_tokens(src: str) -> list[str]:
     return out
 
 
-def _generic_tokens(src: str) -> list[str]:
+# C-like languages in which layout carries no meaning; '#' does not start a comment in Java or C#
+_LAYOUT_FREE = {"java", "c", "cpp", "csharp", "solidity"}
+_HASH_IS_CODE = {"java", "csharp", "solidity"}
+
+
+def _generic_tokens(src: str, language: str = "generic") -> list[str]:
     out: list[str] = []
+    layout_free = language in _LAYOUT_FREE
+    if language in _HASH_IS_CODE:
+        src = src.replace("#", " ")
     for m in _GENERIC_TOKEN_RE.finditer(src):
         kind = m.lastgroup
         if kind == "comment":
@@ -119,7 +128,9 @@ def _generic_tokens(src: str) -> list[str]:
             w = m.group()
             out.append(w if w in _GENERIC_KEYWORDS else "V")
         elif kind == "newline":
-            if out and out[-1] != ";":
+            # statements end at a line break in languages such as Go or JavaScript, but breaking
+            # lines differently must not change the token stream of a layout-free language
+            if not layout_free and out and out[-1] != ";":
                 out.append(";")
         else:
             out.append(m.group())
@@ -133,7 +144,7 @@ def normalise(src: str, language: str = "python") -> list[str]:
             return _python_tokens(src)
         except (tokenize.TokenError, IndentationError, SyntaxError):
             pass
-    return _generic_tokens(src)
+    return _generic_tokens(src, language)
 
 
 @dataclass

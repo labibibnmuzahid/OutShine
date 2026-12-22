@@ -47,6 +47,10 @@ T.~Folt{\'y}nek, N.~Meuschke, and B.~Gipp, ``Academic plagiarism detection: {A}
   systematic literature review,'' \emph{ACM Comput. Surv.}, vol.~52, no.~6, pp.
   112:1--112:42, 2019.
 
+\bibitem{park2026uncovering}
+S.~Park, S.~Han, and S.~Woo, ``Uncovering similar but different packages in
+  {PyPI} and potential security threats,'' \emph{Proc. ACM Softw. Eng.}, 2026.
+
 \bibitem{nakamoto2008bitcoin}
 \BIBentryALTinterwordspacing
 S.~Nakamoto, ``Bitcoin: {A} peer-to-peer electronic cash system,'' White paper,
@@ -91,24 +95,9 @@ A.~Rustemi, F.~Dalipi, V.~Atanasovski, and A.~Risteski, ``A systematic
   literature review on blockchain-based systems for academic certificate
   verification,'' \emph{IEEE Access}, vol.~11, pp. 64\,679--64\,696, 2023.
 
-\bibitem{alammary2019blockchain}
-A.~Alammary, S.~Alhazmi, M.~Almasri, and S.~Gillani, ``Blockchain-based
-  applications in education: {A} systematic review,'' \emph{Appl. Sci.},
-  vol.~9, no.~12, p. 2400, 2019.
-
 \bibitem{savelyev2018copyright}
 A.~Savelyev, ``Copyright in the blockchain era: {P}romises and challenges,''
   \emph{Comput. Law Secur. Rev.}, vol.~34, no.~3, pp. 550--561, 2018.
-
-\bibitem{finck2019copyright}
-M.~Finck and V.~Moscon, ``Copyright law on blockchains: {B}etween new forms of
-  rights administration and digital rights management 2.0,'' \emph{IIC -- Int.
-  Rev. Intellect. Prop. Compet. Law}, vol.~50, no.~1, pp. 77--108, 2019.
-
-\bibitem{bodo2018blockchain}
-B.~Bod{\'o}, D.~Gervais, and J.~P. Quintais, ``Blockchain and smart contracts:
-  {T}he missing link in copyright licensing?'' \emph{Int. J. Law Inf.
-  Technol.}, vol.~26, no.~4, pp. 311--336, 2018.
 
 \bibitem{xiao2020blockchain}
 L.~Xiao, W.~Huang, Y.~Xie, W.~Xiao, and K.-C. Li, ``A blockchain-based
@@ -129,18 +118,16 @@ L.~I. Muzahid and A.~A. Junayed, ``Solving technology project theft through
   {OutShine},'' White paper, Team NFT Hunters, submitted to the Blockchain
   Olympiad, Sep. 2024.
 
-\bibitem{daian2020flash}
-P.~Daian, S.~Goldfeder, T.~Kell, Y.~Li, X.~Zhao, I.~Bentov, L.~Breidenbach, and
-  A.~Juels, ``Flash {Boys} 2.0: {F}rontrunning in decentralized exchanges,
-  miner extractable value, and consensus instability,'' in \emph{Proc. IEEE
-  Symp. Secur. Privacy (S\&P)}, San Francisco, CA, USA, 2020, pp. 910--927.
+\bibitem{prechelt2002jplag}
+L.~Prechelt, G.~Malpohl, and M.~Philippsen, ``Finding plagiarisms among a set
+  of programs with {JPlag},'' \emph{J. Universal Comput. Sci.}, vol.~8, no.~11,
+  pp. 1016--1038, 2002.
 
-\bibitem{eskandari2019sok}
-S.~Eskandari, S.~Moosavi, and J.~Clark, ``{SoK}: {T}ransparent dishonesty:
-  {F}ront-running attacks on blockchain,'' in \emph{Financial Cryptography and
-  Data Security (FC 2019 Workshops)}, ser. Lecture Notes in Computer Science,
-  vol. 11599.\hskip 1em plus 0.5em minus 0.4em\relax Springer, 2020, pp.
-  170--189.
+\bibitem{maertens2022dolos}
+R.~Maertens, C.~V. Petegem, N.~Strijbol, T.~Baeyens, A.~C. Jacobs, P.~Dawyndt,
+  and B.~Mesuere, ``Dolos: {L}anguage-agnostic plagiarism detection in source
+  code,'' \emph{J. Comput. Assist. Learn.}, vol.~38, no.~4, pp. 1046--1061,
+  2022.
 
 \bibitem{berne1886}
 \BIBentryALTinterwordspacing
@@ -153,28 +140,20 @@ S.~Eskandari, S.~Moosavi, and J.~Clark, ``{SoK}: {T}ransparent dishonesty:
 {Government of the People's Republic of Bangladesh}, ``Copyright act, 2023,''
   Bangladesh Gazette, Dhaka, Bangladesh, 2023.
 
-\bibitem{fips1804}
-{National Institute of Standards and Technology}, ``Secure hash standard
-  ({SHS}),'' NIST, Gaithersburg, MD, USA, Federal Information Processing
-  Standards Publication FIPS PUB 180-4, 2015.
+\bibitem{karnalim2019source}
+O.~Karnalim, S.~Budi, H.~Toba, and M.~Joy, ``Source code plagiarism detection
+  in academia with information retrieval: {D}ataset and the observation,''
+  \emph{Inform. Educ.}, vol.~18, no.~2, pp. 321--344, 2019.
 
-\bibitem{rogaway2004cryptographic}
-P.~Rogaway and T.~Shrimpton, ``Cryptographic hash-function basics:
-  {D}efinitions, implications, and separations for preimage resistance,
-  second-preimage resistance, and collision resistance,'' in \emph{Fast
-  Software Encryption (FSE 2004)}, ser. Lecture Notes in Computer Science, vol.
-  3017.\hskip 1em plus 0.5em minus 0.4em\relax Springer, 2004, pp. 371--388.
+\bibitem{haber1991time}
+S.~Haber and W.~S. Stornetta, ``How to time-stamp a digital document,''
+  \emph{J. Cryptol.}, vol.~3, no.~2, pp. 99--111, 1991.
 
-\bibitem{grover1996fast}
-L.~K. Grover, ``A fast quantum mechanical algorithm for database search,'' in
-  \emph{Proc. 28th ACM Symp. Theory Comput. (STOC)}, Philadelphia, PA, USA,
-  1996, pp. 212--219.
-
-\bibitem{merkle1988digital}
-R.~C. Merkle, ``A digital signature based on a conventional encryption
-  function,'' in \emph{Advances in Cryptology---CRYPTO '87}, ser. Lecture Notes
-  in Computer Science, vol. 293.\hskip 1em plus 0.5em minus 0.4em\relax
-  Springer, 1988, pp. 369--378.
+\bibitem{bayer1993improving}
+D.~Bayer, S.~Haber, and W.~S. Stornetta, ``Improving the efficiency and
+  reliability of digital time-stamping,'' in \emph{Sequences {II}: {M}ethods in
+  Communication, Security, and Computer Science}.\hskip 1em plus 0.5em minus
+  0.4em\relax New York, NY, USA: Springer, 1993, pp. 329--334.
 
 \bibitem{rfc6962}
 B.~Laurie, A.~Langley, and E.~Kasper, ``Certificate transparency,'' Internet
@@ -189,230 +168,23 @@ S.~A. Crosby and D.~S. Wallach, ``Efficient data structures for tamper-evident
   logging,'' in \emph{Proc. 18th USENIX Secur. Symp.}, Montreal, QC, Canada,
   2009, pp. 317--334.
 
-\bibitem{haber1991time}
-S.~Haber and W.~S. Stornetta, ``How to time-stamp a digital document,''
-  \emph{J. Cryptol.}, vol.~3, no.~2, pp. 99--111, 1991.
-
-\bibitem{bayer1993improving}
-D.~Bayer, S.~Haber, and W.~S. Stornetta, ``Improving the efficiency and
-  reliability of digital time-stamping,'' in \emph{Sequences {II}: {M}ethods in
-  Communication, Security, and Computer Science}.\hskip 1em plus 0.5em minus
-  0.4em\relax New York, NY, USA: Springer, 1993, pp. 329--334.
-
-\bibitem{buterin2014ethereum}
+\bibitem{blockcerts2016}
 \BIBentryALTinterwordspacing
-V.~Buterin, ``A next-generation smart contract and decentralized application
-  platform,'' Ethereum White Paper, 2014. [Online]. Available:
-  \url{https://ethereum.org/en/whitepaper/}
+{Blockcerts}, ``Blockcerts: {T}he open standard for blockchain credentials,''
+  2016. [Online]. Available: \url{https://www.blockcerts.org}
 \BIBentrySTDinterwordspacing
 
-\bibitem{szabo1997formalizing}
-N.~Szabo, ``Formalizing and securing relationships on public networks,''
-  \emph{First Monday}, vol.~2, no.~9, 1997.
+\bibitem{alammary2019blockchain}
+A.~Alammary, S.~Alhazmi, M.~Almasri, and S.~Gillani, ``Blockchain-based
+  applications in education: {A} systematic review,'' \emph{Appl. Sci.},
+  vol.~9, no.~12, p. 2400, 2019.
 
-\bibitem{zheng2017overview}
-Z.~Zheng, S.~Xie, H.~Dai, X.~Chen, and H.~Wang, ``An overview of blockchain
-  technology: {A}rchitecture, consensus, and future trends,'' in \emph{Proc.
-  IEEE Int. Congr. Big Data (BigData Congress)}, Honolulu, HI, USA, 2017, pp.
-  557--564.
-
-\bibitem{belotti2019vademecum}
-M.~Belotti, N.~Bo{\v{z}}i{\'c}, G.~Pujolle, and S.~Secci, ``A vademecum on
-  blockchain technologies: {W}hen, which, and how,'' \emph{IEEE Commun. Surveys
-  Tuts.}, vol.~21, no.~4, pp. 3796--3838, 2019.
-
-\bibitem{wang2019consensus}
-W.~Wang, D.~T. Hoang, P.~Hu, Z.~Xiong, D.~Niyato, P.~Wang, Y.~Wen, and D.~I.
-  Kim, ``A survey on consensus mechanisms and mining strategy management in
-  blockchain networks,'' \emph{IEEE Access}, vol.~7, pp. 22\,328--22\,370,
-  2019.
-
-\bibitem{dinh2018untangling}
-T.~T.~A. Dinh, R.~Liu, M.~Zhang, G.~Chen, B.~C. Ooi, and J.~Wang, ``Untangling
-  blockchain: {A} data processing view of blockchain systems,'' \emph{IEEE
-  Trans. Knowl. Data Eng.}, vol.~30, no.~7, pp. 1366--1385, 2018.
-
-\bibitem{xu2017taxonomy}
-X.~Xu, I.~Weber, M.~Staples, L.~Zhu, J.~Bosch, L.~Bass, C.~Pautasso, and
-  P.~Rimba, ``A taxonomy of blockchain-based systems for architecture design,''
-  in \emph{Proc. IEEE Int. Conf. Softw. Archit. (ICSA)}, Gothenburg, Sweden,
-  2017, pp. 243--252.
-
-\bibitem{lamport1982byzantine}
-L.~Lamport, R.~Shostak, and M.~Pease, ``The {Byzantine} generals problem,''
-  \emph{ACM Trans. Program. Lang. Syst.}, vol.~4, no.~3, pp. 382--401, 1982.
-
-\bibitem{vukolic2016quest}
-M.~Vukoli{\'c}, ``The quest for scalable blockchain fabric: {Proof-of-Work} vs.
-  {BFT} replication,'' in \emph{Open Problems in Network Security (iNetSec
-  2015)}, ser. Lecture Notes in Computer Science, vol. 9591.\hskip 1em plus
-  0.5em minus 0.4em\relax Springer, 2016, pp. 112--125.
-
-\bibitem{castro1999pbft}
-M.~Castro and B.~Liskov, ``Practical {Byzantine} fault tolerance,'' in
-  \emph{Proc. 3rd USENIX Symp. Operating Syst. Design Implement. (OSDI)}, New
-  Orleans, LA, USA, 1999, pp. 173--186.
-
-\bibitem{dwork1988consensus}
-C.~Dwork, N.~Lynch, and L.~Stockmeyer, ``Consensus in the presence of partial
-  synchrony,'' \emph{J. ACM}, vol.~35, no.~2, pp. 288--323, 1988.
-
-\bibitem{fischer1985impossibility}
-M.~J. Fischer, N.~A. Lynch, and M.~S. Paterson, ``Impossibility of distributed
-  consensus with one faulty process,'' \emph{J. ACM}, vol.~32, no.~2, pp.
-  374--382, 1985.
-
-\bibitem{buchman2018tendermint}
-E.~Buchman, J.~Kwon, and Z.~Milosevic, ``The latest gossip on {BFT}
-  consensus,'' arXiv:1807.04938, 2018.
-
-\bibitem{yin2019hotstuff}
-M.~Yin, D.~Malkhi, M.~K. Reiter, G.~G. Gueta, and I.~Abraham, ``{HotStuff}:
-  {BFT} consensus with linearity and responsiveness,'' in \emph{Proc. ACM Symp.
-  Princ. Distrib. Comput. (PODC)}, Toronto, ON, Canada, 2019, pp. 347--356.
-
-\bibitem{androulaki2018fabric}
-E.~Androulaki \emph{et~al.}, ``{Hyperledger Fabric}: {A} distributed operating
-  system for permissioned blockchains,'' in \emph{Proc. 13th EuroSys Conf.},
-  Porto, Portugal, 2018, pp. 30:1--30:15.
-
-\bibitem{decker2013propagation}
-C.~Decker and R.~Wattenhofer, ``Information propagation in the {Bitcoin}
-  network,'' in \emph{Proc. IEEE Int. Conf. Peer-to-Peer Comput. (P2P)},
-  Trento, Italy, 2013, pp. 1--10.
-
-\bibitem{gervais2016security}
-A.~Gervais, G.~O. Karame, K.~W{\"u}st, V.~Glykantzis, H.~Ritzdorf, and
-  S.~Capkun, ``On the security and performance of proof of work blockchains,''
-  in \emph{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)}, Vienna,
-  Austria, 2016, pp. 3--16.
-
-\bibitem{demers1987epidemic}
-A.~Demers \emph{et~al.}, ``Epidemic algorithms for replicated database
-  maintenance,'' in \emph{Proc. 6th ACM Symp. Princ. Distrib. Comput. (PODC)},
-  Vancouver, BC, Canada, 1987, pp. 1--12.
-
-\bibitem{karp2000randomized}
-R.~Karp, C.~Schindelhauer, S.~Shenker, and B.~V{\"o}cking, ``Randomized rumor
-  spreading,'' in \emph{Proc. 41st IEEE Symp. Found. Comput. Sci. (FOCS)},
-  Redondo Beach, CA, USA, 2000, pp. 565--574.
-
-\bibitem{vyzovitis2020gossipsub}
-D.~Vyzovitis, Y.~Napora, D.~McCormick, D.~Dias, and Y.~Psaras, ``{GossipSub}:
-  {A}ttack-resilient message propagation in the {Filecoin} and {ETH2.0}
-  networks,'' arXiv:2007.02754, 2020.
-
-\bibitem{heilman2015eclipse}
-E.~Heilman, A.~Kendler, A.~Zohar, and S.~Goldberg, ``Eclipse attacks on
-  {Bitcoin}'s peer-to-peer network,'' in \emph{Proc. 24th USENIX Secur. Symp.},
-  Washington, DC, USA, 2015, pp. 129--144.
-
-\bibitem{douceur2002sybil}
-J.~R. Douceur, ``The {Sybil} attack,'' in \emph{Peer-to-Peer Systems (IPTPS
-  2002)}, ser. Lecture Notes in Computer Science, vol. 2429.\hskip 1em plus
-  0.5em minus 0.4em\relax Springer, 2002, pp. 251--260.
-
-\bibitem{dinh2017blockbench}
-T.~T.~A. Dinh, J.~Wang, G.~Chen, R.~Liu, B.~C. Ooi, and K.-L. Tan,
-  ``{BLOCKBENCH}: {A} framework for analyzing private blockchains,'' in
-  \emph{Proc. ACM Int. Conf. Manage. Data (SIGMOD)}, Chicago, IL, USA, 2017,
-  pp. 1085--1100.
-
-\bibitem{croman2016scaling}
-K.~Croman \emph{et~al.}, ``On scaling decentralized blockchains,'' in
-  \emph{Financial Cryptography and Data Security (FC 2016 Workshops)}, ser.
-  Lecture Notes in Computer Science, vol. 9604.\hskip 1em plus 0.5em minus
-  0.4em\relax Springer, 2016, pp. 106--125.
-
-\bibitem{wust2018need}
-K.~W{\"u}st and A.~Gervais, ``Do you need a blockchain?'' in \emph{Proc. Crypto
-  Valley Conf. Blockchain Technol. (CVCBT)}, Zug, Switzerland, 2018, pp.
-  45--54.
-
-\bibitem{atzei2017survey}
-N.~Atzei, M.~Bartoletti, and T.~Cimoli, ``A survey of attacks on {Ethereum}
-  smart contracts ({SoK}),'' in \emph{Principles of Security and Trust (POST
-  2017)}, ser. Lecture Notes in Computer Science, vol. 10204.\hskip 1em plus
-  0.5em minus 0.4em\relax Springer, 2017, pp. 164--186.
-
-\bibitem{luu2016making}
-L.~Luu, D.-H. Chu, H.~Olickel, P.~Saxena, and A.~Hobor, ``Making smart
-  contracts smarter,'' in \emph{Proc. ACM SIGSAC Conf. Comput. Commun. Secur.
-  (CCS)}, Vienna, Austria, 2016, pp. 254--269.
-
-\bibitem{feist2019slither}
-J.~Feist, G.~Grieco, and A.~Groce, ``Slither: {A} static analysis framework for
-  smart contracts,'' in \emph{Proc. IEEE/ACM 2nd Int. Workshop Emerg. Trends
-  Softw. Eng. Blockchain (WETSEB)}, Montreal, QC, Canada, 2019, pp. 8--15.
-
-\bibitem{blum1983coin}
-M.~Blum, ``Coin flipping by telephone: {A} protocol for solving impossible
-  problems,'' \emph{ACM SIGACT News}, vol.~15, no.~1, pp. 23--27, 1983.
-
-\bibitem{albreiki2020trustworthy}
-H.~Al-Breiki, M.~H.~U. Rehman, K.~Salah, and D.~Svetinovic, ``Trustworthy
-  blockchain oracles: {R}eview, comparison, and open research challenges,''
-  \emph{IEEE Access}, vol.~8, pp. 85\,675--85\,685, 2020.
-
-\bibitem{eskandari2021oracles}
-S.~Eskandari, M.~Salehi, W.~C. Gu, and J.~Clark, ``{SoK}: {O}racles from the
-  ground truth to market manipulation,'' in \emph{Proc. 3rd ACM Conf. Adv.
-  Financial Technol. (AFT)}, 2021, pp. 127--141.
-
-\bibitem{zhang2016towncrier}
-F.~Zhang, E.~Cecchetti, K.~Croman, A.~Juels, and E.~Shi, ``Town {Crier}: {A}n
-  authenticated data feed for smart contracts,'' in \emph{Proc. ACM SIGSAC
-  Conf. Comput. Commun. Secur. (CCS)}, Vienna, Austria, 2016, pp. 270--282.
-
-\bibitem{eberhardt2017off}
-J.~Eberhardt and S.~Tai, ``On or off the blockchain? {I}nsights on off-chaining
-  computation and data,'' in \emph{Service-Oriented and Cloud Computing (ESOCC
-  2017)}, ser. Lecture Notes in Computer Science, vol. 10465.\hskip 1em plus
-  0.5em minus 0.4em\relax Springer, 2017, pp. 3--15.
-
-\bibitem{kalodner2018arbitrum}
-H.~Kalodner, S.~Goldfeder, X.~Chen, S.~M. Weinberg, and E.~W. Felten,
-  ``Arbitrum: {S}calable, private smart contracts,'' in \emph{Proc. 27th USENIX
-  Secur. Symp.}, Baltimore, MD, USA, 2018, pp. 1353--1370.
-
-\bibitem{benet2014ipfs}
-J.~Benet, ``{IPFS}---{C}ontent addressed, versioned, {P2P} file system,''
-  arXiv:1407.3561, 2014.
-
-\bibitem{trautwein2022ipfs}
-D.~Trautwein, A.~Raman, G.~Tyson, I.~Castro, W.~Scott, M.~Schubotz, B.~Gipp,
-  and Y.~Psaras, ``Design and evaluation of {IPFS}: {A} storage layer for the
-  decentralized web,'' in \emph{Proc. ACM SIGCOMM Conf.}, Amsterdam, The
-  Netherlands, 2022, pp. 739--752.
-
-\bibitem{maymounkov2002kademlia}
-P.~Maymounkov and D.~Mazi{\`e}res, ``Kademlia: {A} peer-to-peer information
-  system based on the {XOR} metric,'' in \emph{Peer-to-Peer Systems (IPTPS
-  2002)}, ser. Lecture Notes in Computer Science, vol. 2429.\hskip 1em plus
-  0.5em minus 0.4em\relax Springer, 2002, pp. 53--65.
-
-\bibitem{eip721}
+\bibitem{w3c2025vc}
 \BIBentryALTinterwordspacing
-W.~Entriken, D.~Shirley, J.~Evans, and N.~Sachs, ``{ERC-721}: {N}on-fungible
-  token standard,'' Ethereum Improvement Proposals, no. 721, 2018. [Online].
-  Available: \url{https://eips.ethereum.org/EIPS/eip-721}
+{World Wide Web Consortium}, ``Verifiable credentials data model v2.0,'' W3C
+  Recommendation, May 2025. [Online]. Available:
+  \url{https://www.w3.org/TR/vc-data-model-2.0/}
 \BIBentrySTDinterwordspacing
-
-\bibitem{eip712}
-\BIBentryALTinterwordspacing
-R.~Bloemen, L.~Logvinov, and J.~Evans, ``{EIP-712}: {T}yped structured data
-  hashing and signing,'' Ethereum Improvement Proposals, no. 712, 2017.
-  [Online]. Available: \url{https://eips.ethereum.org/EIPS/eip-712}
-\BIBentrySTDinterwordspacing
-
-\bibitem{wang2021nft}
-Q.~Wang, R.~Li, Q.~Wang, and S.~Chen, ``Non-fungible token ({NFT}): {O}verview,
-  evaluation, opportunities and challenges,'' arXiv:2105.07447, 2021.
-
-\bibitem{das2022understanding}
-D.~Das, P.~Bose, N.~Ruaro, C.~Kruegel, and G.~Vigna, ``Understanding security
-  issues in the {NFT} ecosystem,'' in \emph{Proc. ACM SIGSAC Conf. Comput.
-  Commun. Secur. (CCS)}, Los Angeles, CA, USA, 2022, pp. 667--681.
 
 \bibitem{weyl2022decentralized}
 E.~G. Weyl, P.~Ohlhaver, and V.~Buterin, ``Decentralized society: {F}inding
@@ -424,56 +196,6 @@ T.~Daubensch{\"u}tz and Anders, ``{ERC-5192}: {M}inimal soulbound {NFTs},''
   Ethereum Improvement Proposals, no. 5192, 2022. [Online]. Available:
   \url{https://eips.ethereum.org/EIPS/eip-5192}
 \BIBentrySTDinterwordspacing
-
-\bibitem{erc6551}
-\BIBentryALTinterwordspacing
-``{ERC-6551}: {N}on-fungible token bound accounts,'' Ethereum Improvement
-  Proposals, no. 6551, 2023. [Online]. Available:
-  \url{https://eips.ethereum.org/EIPS/eip-6551}
-\BIBentrySTDinterwordspacing
-
-\bibitem{blockcerts2016}
-\BIBentryALTinterwordspacing
-{Blockcerts}, ``Blockcerts: {T}he open standard for blockchain credentials,''
-  2016. [Online]. Available: \url{https://www.blockcerts.org}
-\BIBentrySTDinterwordspacing
-
-\bibitem{smolenski2021blockchain}
-N.~Smolenski, ``Blockchain for education: {A} new credentialing ecosystem,'' in
-  \emph{OECD Digital Education Outlook 2021: Pushing the Frontiers with
-  Artificial Intelligence, Blockchain and Robots}.\hskip 1em plus 0.5em minus
-  0.4em\relax Paris, France: OECD Publishing, 2021.
-
-\bibitem{w3c2025vc}
-\BIBentryALTinterwordspacing
-{World Wide Web Consortium}, ``Verifiable credentials data model v2.0,'' W3C
-  Recommendation, May 2025. [Online]. Available:
-  \url{https://www.w3.org/TR/vc-data-model-2.0/}
-\BIBentrySTDinterwordspacing
-
-\bibitem{w3c2022did}
-\BIBentryALTinterwordspacing
-------, ``Decentralized identifiers ({DIDs}) v1.0,'' W3C Recommendation, Jul.
-  2022. [Online]. Available: \url{https://www.w3.org/TR/did-core/}
-\BIBentrySTDinterwordspacing
-
-\bibitem{finck2018blockchains}
-M.~Finck, ``Blockchains and data protection in the {European Union},''
-  \emph{Eur. Data Prot. Law Rev.}, vol.~4, no.~1, pp. 17--35, 2018.
-
-\bibitem{gdpr2016}
-{European Parliament and Council of the European Union}, ``Regulation ({EU})
-  2016/679 ({General Data Protection Regulation}),'' Official Journal of the
-  European Union, L 119, pp. 1--88, 2016.
-
-\bibitem{dicosmo2017software}
-R.~D. Cosmo and S.~Zacchiroli, ``Software {Heritage}: {W}hy and how to preserve
-  software source code,'' in \emph{Proc. 14th Int. Conf. Digit. Preservation
-  (iPRES)}, Kyoto, Japan, 2017.
-
-\bibitem{swhid2025}
-{ISO/IEC}, ``Information technology---{SoftWare Hash IDentifier} ({SWHID})
-  specification {V1.2},'' International Standard ISO/IEC 18670:2025, 2025.
 
 \bibitem{newman2022sigstore}
 Z.~Newman, J.~S. Meyers, and S.~Torres-Arias, ``Sigstore: {S}oftware signing
@@ -493,6 +215,128 @@ S.~Torres-Arias, H.~Afzali, T.~K. Kuppusamy, R.~Curtmola, and J.~Cappos,
   \url{https://c2pa.org/specifications/specifications/2.2/index.html}
 \BIBentrySTDinterwordspacing
 
+\bibitem{dicosmo2017software}
+R.~D. Cosmo and S.~Zacchiroli, ``Software {Heritage}: {W}hy and how to preserve
+  software source code,'' in \emph{Proc. 14th Int. Conf. Digit. Preservation
+  (iPRES)}, Kyoto, Japan, 2017.
+
+\bibitem{swhid2025}
+{ISO/IEC}, ``Information technology---{SoftWare Hash IDentifier} ({SWHID})
+  specification {V1.2},'' International Standard ISO/IEC 18670:2025, 2025.
+
+\bibitem{finck2019copyright}
+M.~Finck and V.~Moscon, ``Copyright law on blockchains: {B}etween new forms of
+  rights administration and digital rights management 2.0,'' \emph{IIC -- Int.
+  Rev. Intellect. Prop. Compet. Law}, vol.~50, no.~1, pp. 77--108, 2019.
+
+\bibitem{bodo2018blockchain}
+B.~Bod{\'o}, D.~Gervais, and J.~P. Quintais, ``Blockchain and smart contracts:
+  {T}he missing link in copyright licensing?'' \emph{Int. J. Law Inf.
+  Technol.}, vol.~26, no.~4, pp. 311--336, 2018.
+
+\bibitem{wang2021nft}
+Q.~Wang, R.~Li, Q.~Wang, and S.~Chen, ``Non-fungible token ({NFT}): {O}verview,
+  evaluation, opportunities and challenges,'' arXiv:2105.07447, 2021.
+
+\bibitem{das2022understanding}
+D.~Das, P.~Bose, N.~Ruaro, C.~Kruegel, and G.~Vigna, ``Understanding security
+  issues in the {NFT} ecosystem,'' in \emph{Proc. ACM SIGSAC Conf. Comput.
+  Commun. Secur. (CCS)}, Los Angeles, CA, USA, 2022, pp. 667--681.
+
+\bibitem{story2025attestation}
+\BIBentryALTinterwordspacing
+{Story Foundation}, ``Story attestation service,'' 2025. [Online]. Available:
+  \url{https://docs.story.foundation/concepts/story-attestation-service}
+\BIBentrySTDinterwordspacing
+
+\bibitem{daian2020flash}
+P.~Daian, S.~Goldfeder, T.~Kell, Y.~Li, X.~Zhao, I.~Bentov, L.~Breidenbach, and
+  A.~Juels, ``Flash {Boys} 2.0: {F}rontrunning in decentralized exchanges,
+  miner extractable value, and consensus instability,'' in \emph{Proc. IEEE
+  Symp. Secur. Privacy (S\&P)}, San Francisco, CA, USA, 2020, pp. 910--927.
+
+\bibitem{eskandari2019sok}
+S.~Eskandari, S.~Moosavi, and J.~Clark, ``{SoK}: {T}ransparent dishonesty:
+  {F}ront-running attacks on blockchain,'' in \emph{Financial Cryptography and
+  Data Security (FC 2019 Workshops)}, ser. Lecture Notes in Computer Science,
+  vol. 11599.\hskip 1em plus 0.5em minus 0.4em\relax Springer, 2020, pp.
+  170--189.
+
+\bibitem{blum1983coin}
+M.~Blum, ``Coin flipping by telephone: {A} protocol for solving impossible
+  problems,'' \emph{ACM SIGACT News}, vol.~15, no.~1, pp. 23--27, 1983.
+
+\bibitem{breidenbach2018hydra}
+L.~Breidenbach, P.~Daian, F.~Tram{\`e}r, and A.~Juels, ``Enter the {Hydra}:
+  {T}owards principled bug bounties and exploit-resistant smart contracts,'' in
+  \emph{Proc. 27th USENIX Secur. Symp.}, 2018, pp. 1335--1352.
+
+\bibitem{kelkar2020order}
+M.~Kelkar, F.~Zhang, S.~Goldfeder, and A.~Juels, ``Order-fairness for
+  {Byzantine} consensus,'' in \emph{Proc. Adv. Cryptol. (CRYPTO)}, ser. Lecture
+  Notes in Computer Science, vol. 12172, 2020, pp. 451--480.
+
+\bibitem{malkhi1998byzantine}
+D.~Malkhi and M.~Reiter, ``Byzantine quorum systems,'' \emph{Distrib. Comput.},
+  vol.~11, no.~4, pp. 203--213, 1998.
+
+\bibitem{castro1999pbft}
+M.~Castro and B.~Liskov, ``Practical {Byzantine} fault tolerance,'' in
+  \emph{Proc. 3rd USENIX Symp. Operating Syst. Design Implement. (OSDI)}, New
+  Orleans, LA, USA, 1999, pp. 173--186.
+
+\bibitem{yin2019hotstuff}
+M.~Yin, D.~Malkhi, M.~K. Reiter, G.~G. Gueta, and I.~Abraham, ``{HotStuff}:
+  {BFT} consensus with linearity and responsiveness,'' in \emph{Proc. ACM Symp.
+  Princ. Distrib. Comput. (PODC)}, Toronto, ON, Canada, 2019, pp. 347--356.
+
+\bibitem{luu2015demystifying}
+L.~Luu, J.~Teutsch, R.~Kulkarni, and P.~Saxena, ``Demystifying incentives in
+  the consensus computer,'' in \emph{Proc. ACM SIGSAC Conf. Comput. Commun.
+  Secur. (CCS)}, 2015, pp. 706--719.
+
+\bibitem{albreiki2020trustworthy}
+H.~Al-Breiki, M.~H.~U. Rehman, K.~Salah, and D.~Svetinovic, ``Trustworthy
+  blockchain oracles: {R}eview, comparison, and open research challenges,''
+  \emph{IEEE Access}, vol.~8, pp. 85\,675--85\,685, 2020.
+
+\bibitem{eskandari2021oracles}
+S.~Eskandari, M.~Salehi, W.~C. Gu, and J.~Clark, ``{SoK}: {O}racles from the
+  ground truth to market manipulation,'' in \emph{Proc. 3rd ACM Conf. Adv.
+  Financial Technol. (AFT)}, 2021, pp. 127--141.
+
+\bibitem{atzei2017survey}
+N.~Atzei, M.~Bartoletti, and T.~Cimoli, ``A survey of attacks on {Ethereum}
+  smart contracts ({SoK}),'' in \emph{Principles of Security and Trust (POST
+  2017)}, ser. Lecture Notes in Computer Science, vol. 10204.\hskip 1em plus
+  0.5em minus 0.4em\relax Springer, 2017, pp. 164--186.
+
+\bibitem{luu2016making}
+L.~Luu, D.-H. Chu, H.~Olickel, P.~Saxena, and A.~Hobor, ``Making smart
+  contracts smarter,'' in \emph{Proc. ACM SIGSAC Conf. Comput. Commun. Secur.
+  (CCS)}, Vienna, Austria, 2016, pp. 254--269.
+
+\bibitem{boneh2018compact}
+D.~Boneh, M.~Drijvers, and G.~Neven, ``Compact multi-signatures for smaller
+  blockchains,'' in \emph{Proc. Adv. Cryptol. (ASIACRYPT)}, ser. Lecture Notes
+  in Computer Science, vol. 11273, 2018, pp. 435--464.
+
+\bibitem{komlo2021frost}
+C.~Komlo and I.~Goldberg, ``{FROST}: {F}lexible round-optimized {Schnorr}
+  threshold signatures,'' in \emph{Selected Areas in Cryptography (SAC 2020)},
+  ser. Lecture Notes in Computer Science, vol. 12804.\hskip 1em plus 0.5em
+  minus 0.4em\relax Springer, 2021, pp. 34--65.
+
+\bibitem{rfc9591}
+D.~Connolly, C.~Komlo, I.~Goldberg, and C.~A. Wood, ``The flexible
+  round-optimized {Schnorr} threshold ({FROST}) protocol for two-round
+  {Schnorr} signatures,'' Internet Research Task Force, RFC 9591, 2024.
+
+\bibitem{boneh2022tapa}
+D.~Boneh and C.~Komlo, ``Threshold signatures with private accountability,'' in
+  \emph{Proc. Adv. Cryptol. (CRYPTO)}, ser. Lecture Notes in Computer Science,
+  vol. 13510, 2022, pp. 551--581.
+
 \bibitem{roy2007survey}
 C.~K. Roy and J.~R. Cordy, ``A survey on software clone detection research,''
   School of Computing, Queen's University, Kingston, ON, Canada, Tech. Rep.
@@ -503,42 +347,41 @@ C.~K. Roy, J.~R. Cordy, and R.~Koschke, ``Comparison and evaluation of code
   clone detection techniques and tools: {A} qualitative approach,'' \emph{Sci.
   Comput. Program.}, vol.~74, no.~7, pp. 470--495, 2009.
 
-\bibitem{bellon2007comparison}
-S.~Bellon, R.~Koschke, G.~Antoniol, J.~Krinke, and E.~Merlo, ``Comparison and
-  evaluation of clone detection tools,'' \emph{IEEE Trans. Softw. Eng.},
-  vol.~33, no.~9, pp. 577--591, 2007.
-
-\bibitem{svajlenko2014towards}
-J.~Svajlenko, J.~F. Islam, I.~Keivanloo, C.~K. Roy, and M.~M. Mia, ``Towards a
-  big data curated benchmark of inter-project code clones,'' in \emph{Proc.
-  IEEE Int. Conf. Softw. Maint. Evol. (ICSME)}, Victoria, BC, Canada, 2014, pp.
-  476--480.
-
-\bibitem{kamiya2002ccfinder}
-T.~Kamiya, S.~Kusumoto, and K.~Inoue, ``{CCFinder}: {A} multilinguistic
-  token-based code clone detection system for large scale source code,''
-  \emph{IEEE Trans. Softw. Eng.}, vol.~28, no.~7, pp. 654--670, 2002.
-
-\bibitem{sajnani2016sourcerercc}
-H.~Sajnani, V.~Saini, J.~Svajlenko, C.~K. Roy, and C.~V. Lopes,
-  ``{SourcererCC}: {S}caling code clone detection to big-code,'' in \emph{Proc.
-  38th Int. Conf. Softw. Eng. (ICSE)}, Austin, TX, USA, 2016, pp. 1157--1168.
+\bibitem{faidhi1987empirical}
+J.~A.~W. Faidhi and S.~K. Robinson, ``An empirical approach for detecting
+  program similarity and plagiarism within a university programming
+  environment,'' \emph{Comput. Educ.}, vol.~11, no.~1, pp. 11--19, 1987.
 
 \bibitem{schleimer2003winnowing}
 S.~Schleimer, D.~S. Wilkerson, and A.~Aiken, ``Winnowing: {L}ocal algorithms
   for document fingerprinting,'' in \emph{Proc. ACM SIGMOD Int. Conf. Manage.
   Data}, San Diego, CA, USA, 2003, pp. 76--85.
 
-\bibitem{prechelt2002jplag}
-L.~Prechelt, G.~Malpohl, and M.~Philippsen, ``Finding plagiarisms among a set
-  of programs with {JPlag},'' \emph{J. Universal Comput. Sci.}, vol.~8, no.~11,
-  pp. 1016--1038, 2002.
+\bibitem{saglam2024detecting}
+T.~Sa{\u{g}}lam, M.~Br{\"o}del, L.~Schmid, and S.~Hahner, ``Detecting automatic
+  software plagiarism via token sequence normalization,'' in \emph{Proc.
+  IEEE/ACM 46th Int. Conf. Softw. Eng. (ICSE)}, 2024, pp. 1--13.
 
-\bibitem{maertens2022dolos}
-R.~Maertens, C.~V. Petegem, N.~Strijbol, T.~Baeyens, A.~C. Jacobs, P.~Dawyndt,
-  and B.~Mesuere, ``Dolos: {L}anguage-agnostic plagiarism detection in source
-  code,'' \emph{J. Comput. Assist. Learn.}, vol.~38, no.~4, pp. 1046--1061,
-  2022.
+\bibitem{saglam2025evaluating}
+T.~Sa{\u{g}}lam and L.~Schmid, ``Evaluating software plagiarism detection in
+  the age of {AI}: {A}utomated obfuscation and lessons for academic
+  integrity,'' 2025, arXiv:2505.20158.
+
+\bibitem{maisch2026same}
+R.~Maisch, L.~Schmid, T.~Sa{\u{g}}lam, and N.~Niehues, ``Same same but
+  different: {P}reventing refactoring attacks on software plagiarism
+  detection,'' in \emph{Proc. IEEE/ACM 48th Int. Conf. Softw. Eng. (ICSE)},
+  2026, arXiv:2510.25057.
+
+\bibitem{fedorov2026detection}
+N.~Fedorov, A.~Monden, H.~Inayoshi, H.~Tamada, and M.~Tsunoda, ``Detection of
+  {LLM}-assisted code plagiarism using k-gram software birthmarks,'' 2026,
+  arXiv:2607.03014.
+
+\bibitem{lopes2017dejavu}
+C.~V. Lopes, P.~Maj, P.~Martins, V.~Saini, D.~Yang, J.~Zitny, H.~Sajnani, and
+  J.~Vitek, ``{D{\'e}j{\`a}Vu}: {A} map of code duplicates on {GitHub},''
+  \emph{Proc. ACM Program. Lang.}, vol.~1, no. OOPSLA, 2017, art. no. 84.
 
 \bibitem{feng2020codebert}
 Z.~Feng \emph{et~al.}, ``{CodeBERT}: {A} pre-trained model for programming and
@@ -569,11 +412,6 @@ A.~Gionis, P.~Indyk, and R.~Motwani, ``Similarity search in high dimensions via
   hashing,'' in \emph{Proc. 25th Int. Conf. Very Large Data Bases (VLDB)},
   Edinburgh, U.K., 1999, pp. 518--529.
 
-\bibitem{leskovec2020mining}
-J.~Leskovec, A.~Rajaraman, and J.~D. Ullman, \emph{Mining of Massive Datasets},
-  3rd~ed.\hskip 1em plus 0.5em minus 0.4em\relax Cambridge, U.K.: Cambridge
-  Univ. Press, 2020.
-
 \bibitem{charikar2002similarity}
 M.~S. Charikar, ``Similarity estimation techniques from rounding algorithms,''
   in \emph{Proc. 34th ACM Symp. Theory Comput. (STOC)}, Montreal, QC, Canada,
@@ -589,35 +427,28 @@ M.~Potthast, B.~Stein, A.~Barr{\'o}n-Cede{\~n}o, and P.~Rosso, ``An evaluation
   framework for plagiarism detection,'' in \emph{Proc. 23rd Int. Conf. Comput.
   Linguistics (COLING): Posters}, Beijing, China, 2010, pp. 997--1005.
 
+\bibitem{greiner2025overview}
+A.~Greiner-Petter, M.~Fr{\"o}be, J.~P. Wahle, T.~Ruas, B.~Gipp, A.~Aizawa, and
+  M.~Potthast, ``Overview of the plagiarism detection task at {PAN} 2025,'' in
+  \emph{Working Notes CLEF}, ser. CEUR Workshop Proceedings, vol. 4038, 2025,
+  pp. 3575--3585.
+
+\bibitem{bevendorff2026overview}
+J.~Bevendorff \emph{et~al.}, ``Overview of {PAN} 2026: {V}oight-{K}ampff
+  generative {AI} detection, text watermarking, multi-author writing style
+  analysis, generative plagiarism detection, and reasoning trajectory
+  detection,'' 2026, arXiv:2602.09147.
+
 \bibitem{krishna2023paraphrasing}
 K.~Krishna, Y.~Song, M.~Karpinska, J.~Wieting, and M.~Iyyer, ``Paraphrasing
   evades detectors of {AI}-generated text, but retrieval is an effective
   defense,'' in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
   vol.~36, 2023.
 
-\bibitem{krawetz2011looks}
-\BIBentryALTinterwordspacing
-N.~Krawetz, ``Looks like it,'' The Hacker Factor Blog, 2011. [Online].
-  Available:
-  \url{https://www.hackerfactor.com/blog/index.php?/archives/432-Looks-Like-It.html}
-\BIBentrySTDinterwordspacing
-
-\bibitem{krawetz2013kind}
-\BIBentryALTinterwordspacing
-------, ``Kind of like that,'' The Hacker Factor Blog, 2013. [Online].
-  Available:
-  \url{https://www.hackerfactor.com/blog/index.php?/archives/529-Kind-of-Like-That.html}
-\BIBentrySTDinterwordspacing
-
 \bibitem{zauner2010implementation}
 C.~Zauner, ``Implementation and benchmarking of perceptual image hash
   functions,'' Master's thesis, Upper Austria Univ. Appl. Sci., Hagenberg,
   Austria, 2010.
-
-\bibitem{venkatesan2000robust}
-R.~Venkatesan, S.-M. Koon, M.~H. Jakubowski, and P.~Moulin, ``Robust image
-  hashing,'' in \emph{Proc. IEEE Int. Conf. Image Process. (ICIP)}, vol.~3,
-  Vancouver, BC, Canada, 2000, pp. 664--666.
 
 \bibitem{monga2006perceptual}
 V.~Monga and B.~L. Evans, ``Perceptual image hashing via feature points:
@@ -629,20 +460,24 @@ A.~Swaminathan, Y.~Mao, and M.~Wu, ``Robust and secure image hashing,''
   \emph{IEEE Trans. Inf. Forensics Security}, vol.~1, no.~2, pp. 215--230,
   2006.
 
+\bibitem{lowe2004distinctive}
+D.~G. Lowe, ``Distinctive image features from scale-invariant keypoints,''
+  \emph{Int. J. Comput. Vis.}, vol.~60, no.~2, pp. 91--110, 2004.
+
 \bibitem{douze2009evaluation}
 M.~Douze, H.~J{\'e}gou, H.~Sandhawalia, L.~Amsaleg, and C.~Schmid, ``Evaluation
   of {GIST} descriptors for web-scale image search,'' in \emph{Proc. ACM Int.
   Conf. Image Video Retrieval (CIVR)}, Santorini, Greece, 2009, pp. 19:1--19:8.
-
-\bibitem{douze2021isc}
-M.~Douze \emph{et~al.}, ``The 2021 image similarity dataset and challenge,''
-  arXiv:2106.09672, 2021.
 
 \bibitem{pizzi2022self}
 E.~Pizzi, S.~D. Roy, S.~N. Ravindra, P.~Goyal, and M.~Douze, ``A
   self-supervised descriptor for image copy detection,'' in \emph{Proc.
   IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, New Orleans, LA, USA,
   2022, pp. 14\,532--14\,542.
+
+\bibitem{douze2021isc}
+M.~Douze \emph{et~al.}, ``The 2021 image similarity dataset and challenge,''
+  arXiv:2106.09672, 2021.
 
 \bibitem{struppek2022learning}
 L.~Struppek, D.~Hintersdorf, D.~Neider, and K.~Kersting, ``Learning to break
@@ -656,24 +491,93 @@ J.~Prokos, N.~Fendley, M.~Green, R.~Schuster, E.~Tromer, T.~Jois, and Y.~Cao,
   learning,'' in \emph{Proc. 32nd USENIX Secur. Symp.}, Anaheim, CA, USA, 2023,
   pp. 211--228.
 
-\bibitem{johnson2021billion}
-J.~Johnson, M.~Douze, and H.~J{\'e}gou, ``Billion-scale similarity search with
-  {GPUs},'' \emph{IEEE Trans. Big Data}, vol.~7, no.~3, pp. 535--547, 2021.
+\bibitem{vovk2005algorithmic}
+V.~Vovk, A.~Gammerman, and G.~Shafer, \emph{Algorithmic Learning in a Random
+  World}.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY, USA: Springer,
+  2005.
 
-\bibitem{malkov2020efficient}
-Y.~A. Malkov and D.~A. Yashunin, ``Efficient and robust approximate nearest
-  neighbor search using hierarchical navigable small world graphs,'' \emph{IEEE
-  Trans. Pattern Anal. Mach. Intell.}, vol.~42, no.~4, pp. 824--836, 2020.
+\bibitem{bates2023testing}
+S.~Bates, E.~Cand{\`e}s, L.~Lei, Y.~Romano, and M.~Sesia, ``Testing for
+  outliers with conformal p-values,'' \emph{Ann. Statist.}, vol.~51, no.~1, pp.
+  149--178, 2023.
 
-\bibitem{bellare1993random}
-M.~Bellare and P.~Rogaway, ``Random oracles are practical: {A} paradigm for
-  designing efficient protocols,'' in \emph{Proc. 1st ACM Conf. Comput. Commun.
-  Secur. (CCS)}, Fairfax, VA, USA, 1993, pp. 62--73.
+\bibitem{zhu2025reliably}
+X.~Zhu, Y.~Ren, Y.~Cao, X.~Lin, F.~Fang, and Y.~Li, ``Reliably bounding false
+  positives: {A} zero-shot machine-generated text detection framework via
+  multiscaled conformal prediction,'' in \emph{Proc. 63rd Annu. Meeting Assoc.
+  Comput. Linguistics (ACL)}, 2025, pp. 12\,298--12\,319.
 
-\bibitem{johnson2001ecdsa}
-D.~Johnson, A.~Menezes, and S.~Vanstone, ``The elliptic curve digital signature
-  algorithm ({ECDSA}),'' \emph{Int. J. Inf. Secur.}, vol.~1, no.~1, pp. 36--63,
-  2001.
+\bibitem{benet2014ipfs}
+J.~Benet, ``{IPFS}---{C}ontent addressed, versioned, {P2P} file system,''
+  arXiv:1407.3561, 2014.
+
+\bibitem{fips1804}
+{National Institute of Standards and Technology}, ``Secure hash standard
+  ({SHS}),'' NIST, Gaithersburg, MD, USA, Federal Information Processing
+  Standards Publication FIPS PUB 180-4, 2015.
+
+\bibitem{eip712}
+\BIBentryALTinterwordspacing
+R.~Bloemen, L.~Logvinov, and J.~Evans, ``{EIP-712}: {T}yped structured data
+  hashing and signing,'' Ethereum Improvement Proposals, no. 712, 2017.
+  [Online]. Available: \url{https://eips.ethereum.org/EIPS/eip-712}
+\BIBentrySTDinterwordspacing
+
+\bibitem{eip721}
+\BIBentryALTinterwordspacing
+W.~Entriken, D.~Shirley, J.~Evans, and N.~Sachs, ``{ERC-721}: {N}on-fungible
+  token standard,'' Ethereum Improvement Proposals, no. 721, 2018. [Online].
+  Available: \url{https://eips.ethereum.org/EIPS/eip-721}
+\BIBentrySTDinterwordspacing
+
+\bibitem{finck2018blockchains}
+M.~Finck, ``Blockchains and data protection in the {European Union},''
+  \emph{Eur. Data Prot. Law Rev.}, vol.~4, no.~1, pp. 17--35, 2018.
+
+\bibitem{gdpr2016}
+{European Parliament and Council of the European Union}, ``Regulation ({EU})
+  2016/679 ({General Data Protection Regulation}),'' Official Journal of the
+  European Union, L 119, pp. 1--88, 2016.
+
+\bibitem{kamiya2002ccfinder}
+T.~Kamiya, S.~Kusumoto, and K.~Inoue, ``{CCFinder}: {A} multilinguistic
+  token-based code clone detection system for large scale source code,''
+  \emph{IEEE Trans. Softw. Eng.}, vol.~28, no.~7, pp. 654--670, 2002.
+
+\bibitem{sajnani2016sourcerercc}
+H.~Sajnani, V.~Saini, J.~Svajlenko, C.~K. Roy, and C.~V. Lopes,
+  ``{SourcererCC}: {S}caling code clone detection to big-code,'' in \emph{Proc.
+  38th Int. Conf. Softw. Eng. (ICSE)}, Austin, TX, USA, 2016, pp. 1157--1168.
+
+\bibitem{arandjelovic2012three}
+R.~Arandjelovi{\'c} and A.~Zisserman, ``Three things everyone should know to
+  improve object retrieval,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern
+  Recognit. (CVPR)}, 2012, pp. 2911--2918.
+
+\bibitem{douze2025faiss}
+M.~Douze \emph{et~al.}, ``The {Faiss} library,'' \emph{IEEE Trans. Big Data},
+  2025, early access.
+
+\bibitem{fischler1981random}
+M.~A. Fischler and R.~C. Bolles, ``Random sample consensus: {A} paradigm for
+  model fitting with applications to image analysis and automated
+  cartography,'' \emph{Commun. ACM}, vol.~24, no.~6, pp. 381--395, 1981.
+
+\bibitem{merkle1988digital}
+R.~C. Merkle, ``A digital signature based on a conventional encryption
+  function,'' in \emph{Advances in Cryptology---CRYPTO '87}, ser. Lecture Notes
+  in Computer Science, vol. 293.\hskip 1em plus 0.5em minus 0.4em\relax
+  Springer, 1988, pp. 369--378.
+
+\bibitem{lamport2002specifying}
+L.~Lamport, \emph{Specifying Systems: The {TLA+} Language and Tools for
+  Hardware and Software Engineers}.\hskip 1em plus 0.5em minus 0.4em\relax
+  Boston, MA, USA: Addison-Wesley, 2002.
+
+\bibitem{yu1999model}
+Y.~Yu, P.~Manolios, and L.~Lamport, ``Model checking {TLA+} specifications,''
+  in \emph{Proc. Correct Hardware Design Verification Methods (CHARME)}, ser.
+  Lecture Notes in Computer Science, vol. 1703, 1999, pp. 54--66.
 
 \bibitem{openzeppelin5}
 \BIBentryALTinterwordspacing
@@ -681,39 +585,10 @@ D.~Johnson, A.~Menezes, and S.~Vanstone, ``The elliptic curve digital signature
   Available: \url{https://docs.openzeppelin.com/contracts/5.x/}
 \BIBentrySTDinterwordspacing
 
-\bibitem{wilson1927probable}
-E.~B. Wilson, ``Probable inference, the law of succession, and statistical
-  inference,'' \emph{J. Amer. Statist. Assoc.}, vol.~22, no. 158, pp. 209--212,
-  1927.
-
-\bibitem{agresti1998approximate}
-A.~Agresti and B.~A. Coull, ``Approximate is better than ``exact'' for interval
-  estimation of binomial proportions,'' \emph{Amer. Statistician}, vol.~52,
-  no.~2, pp. 119--126, 1998.
-
-\bibitem{mann1947test}
-H.~B. Mann and D.~R. Whitney, ``On a test of whether one of two random
-  variables is stochastically larger than the other,'' \emph{Ann. Math.
-  Statist.}, vol.~18, no.~1, pp. 50--60, 1947.
-
-\bibitem{hanley1982meaning}
-J.~A. Hanley and B.~J. McNeil, ``The meaning and use of the area under a
-  receiver operating characteristic ({ROC}) curve,'' \emph{Radiology}, vol.
-  143, no.~1, pp. 29--36, 1982.
-
-\bibitem{fawcett2006introduction}
-T.~Fawcett, ``An introduction to {ROC} analysis,'' \emph{Pattern Recognit.
-  Lett.}, vol.~27, no.~8, pp. 861--874, 2006.
-
-\bibitem{micali1999vrf}
-S.~Micali, M.~Rabin, and S.~Vadhan, ``Verifiable random functions,'' in
-  \emph{Proc. 40th IEEE Symp. Found. Comput. Sci. (FOCS)}, New York, NY, USA,
-  1999, pp. 120--130.
-
-\bibitem{gilad2017algorand}
-Y.~Gilad, R.~Hemo, S.~Micali, G.~Vlachos, and N.~Zeldovich, ``{Algorand}:
-  {S}caling {Byzantine} agreements for cryptocurrencies,'' in \emph{Proc. 26th
-  ACM Symp. Operating Syst. Princ. (SOSP)}, Shanghai, China, 2017, pp. 51--68.
+\bibitem{douceur2002sybil}
+J.~R. Douceur, ``The {Sybil} attack,'' in \emph{Peer-to-Peer Systems (IPTPS
+  2002)}, ser. Lecture Notes in Computer Science, vol. 2429.\hskip 1em plus
+  0.5em minus 0.4em\relax Springer, 2002, pp. 251--260.
 
 \bibitem{solidity0830}
 \BIBentryALTinterwordspacing
@@ -734,18 +609,31 @@ Y.~Gilad, R.~Hemo, S.~Micali, G.~Vlachos, and N.~Zeldovich, ``{Algorand}:
   2025. [Online]. Available: \url{https://github.com/ethereum/web3.py}
 \BIBentrySTDinterwordspacing
 
+\bibitem{foundry2026}
+\BIBentryALTinterwordspacing
+{Foundry Contributors}, ``Foundry: {A} toolkit for {Ethereum} application
+  development,'' 2026. [Online]. Available:
+  \url{https://github.com/foundry-rs/foundry}
+\BIBentrySTDinterwordspacing
+
+\bibitem{demillo1978hints}
+R.~A. DeMillo, R.~J. Lipton, and F.~G. Sayward, ``Hints on test data selection:
+  {H}elp for the practicing programmer,'' \emph{Computer}, vol.~11, no.~4, pp.
+  34--41, 1978.
+
+\bibitem{feist2019slither}
+J.~Feist, G.~Grieco, and A.~Groce, ``Slither: {A} static analysis framework for
+  smart contracts,'' in \emph{Proc. IEEE/ACM 2nd Int. Workshop Emerg. Trends
+  Softw. Eng. Blockchain (WETSEB)}, Montreal, QC, Canada, 2019, pp. 8--15.
+
+\bibitem{wilson1927probable}
+E.~B. Wilson, ``Probable inference, the law of succession, and statistical
+  inference,'' \emph{J. Amer. Statist. Assoc.}, vol.~22, no. 158, pp. 209--212,
+  1927.
+
 \bibitem{lewis1997reuters}
 D.~D. Lewis, ``Reuters-21578 text categorization test collection,
   {D}istribution 1.0,'' AT\&T Labs--Research, 1997.
-
-\bibitem{bird2009nltk}
-S.~Bird, E.~Klein, and E.~Loper, \emph{Natural Language Processing with
-  {Python}}.\hskip 1em plus 0.5em minus 0.4em\relax Sebastopol, CA, USA:
-  O'Reilly Media, 2009.
-
-\bibitem{miller1995wordnet}
-G.~A. Miller, ``{WordNet}: {A} lexical database for {English},'' \emph{Commun.
-  ACM}, vol.~38, no.~11, pp. 39--41, 1995.
 
 \bibitem{tfflowers2019}
 \BIBentryALTinterwordspacing
@@ -754,38 +642,26 @@ G.~A. Miller, ``{WordNet}: {A} lexical database for {English},'' \emph{Commun.
   \url{http://download.tensorflow.org/example_images/flower_photos.tgz}
 \BIBentrySTDinterwordspacing
 
-\bibitem{eip4844}
+\bibitem{coulthard2004author}
+M.~Coulthard, ``Author identification, idiolect, and linguistic uniqueness,''
+  \emph{Appl. Linguistics}, vol.~25, no.~4, pp. 431--447, 2004.
+
+\bibitem{qwen2026qwen35}
 \BIBentryALTinterwordspacing
-V.~Buterin \emph{et~al.}, ``{EIP-4844}: {S}hard blob transactions,'' Ethereum
-  Improvement Proposals, no. 4844, 2022. [Online]. Available:
-  \url{https://eips.ethereum.org/EIPS/eip-4844}
+{Qwen Team}, ``{Qwen3.5-4B} model card,'' 2026. [Online]. Available:
+  \url{https://huggingface.co/Qwen/Qwen3.5-4B}
 \BIBentrySTDinterwordspacing
+
+\bibitem{wang2020minilm}
+W.~Wang, F.~Wei, L.~Dong, H.~Bao, N.~Yang, and M.~Zhou, ``{MiniLM}: {D}eep
+  self-attention distillation for task-agnostic compression of pre-trained
+  transformers,'' in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  vol.~33, 2020, pp. 5776--5788.
 
 \bibitem{reimers2019sentence}
 N.~Reimers and I.~Gurevych, ``{Sentence-BERT}: {S}entence embeddings using
   {Siamese} {BERT}-networks,'' in \emph{Proc. Conf. Empirical Methods Natural
   Lang. Process. (EMNLP-IJCNLP)}, Hong Kong, China, 2019, pp. 3982--3992.
-
-\bibitem{groth2016size}
-J.~Groth, ``On the size of pairing-based non-interactive arguments,'' in
-  \emph{Advances in Cryptology---EUROCRYPT 2016}, ser. Lecture Notes in
-  Computer Science, vol. 9666.\hskip 1em plus 0.5em minus 0.4em\relax Springer,
-  2016, pp. 305--326.
-
-\bibitem{komlo2021frost}
-C.~Komlo and I.~Goldberg, ``{FROST}: {F}lexible round-optimized {Schnorr}
-  threshold signatures,'' in \emph{Selected Areas in Cryptography (SAC 2020)},
-  ser. Lecture Notes in Computer Science, vol. 12804.\hskip 1em plus 0.5em
-  minus 0.4em\relax Springer, 2021, pp. 34--65.
-
-\bibitem{rfc9591}
-D.~Connolly, C.~Komlo, I.~Goldberg, and C.~A. Wood, ``The flexible
-  round-optimized {Schnorr} threshold ({FROST}) protocol for two-round
-  {Schnorr} signatures,'' Internet Research Task Force, RFC 9591, 2024.
-
-\bibitem{boneh2004short}
-D.~Boneh, B.~Lynn, and H.~Shacham, ``Short signatures from the {Weil}
-  pairing,'' \emph{J. Cryptol.}, vol.~17, no.~4, pp. 297--319, 2004.
 
 \bibitem{eip2537}
 \BIBentryALTinterwordspacing
@@ -794,44 +670,32 @@ A.~Vlasov \emph{et~al.}, ``{EIP-2537}: {P}recompile for {BLS12-381} curve
   Available: \url{https://eips.ethereum.org/EIPS/eip-2537}
 \BIBentrySTDinterwordspacing
 
-\bibitem{luu2016secure}
-L.~Luu, V.~Narayanan, C.~Zheng, K.~Baweja, S.~Gilbert, and P.~Saxena, ``A
-  secure sharding protocol for open blockchains,'' in \emph{Proc. ACM SIGSAC
-  Conf. Comput. Commun. Secur. (CCS)}, Vienna, Austria, 2016, pp. 17--30.
+\bibitem{wust2018need}
+K.~W{\"u}st and A.~Gervais, ``Do you need a blockchain?'' in \emph{Proc. Crypto
+  Valley Conf. Blockchain Technol. (CVCBT)}, Zug, Switzerland, 2018, pp.
+  45--54.
 
-\bibitem{kokoris2018omniledger}
-E.~Kokoris-Kogias, P.~Jovanovic, L.~Gasser, N.~Gailly, E.~Syta, and B.~Ford,
-  ``{OmniLedger}: {A} secure, scale-out, decentralized ledger via sharding,''
-  in \emph{Proc. IEEE Symp. Secur. Privacy (S\&P)}, San Francisco, CA, USA,
-  2018, pp. 583--598.
+\bibitem{groth2016size}
+J.~Groth, ``On the size of pairing-based non-interactive arguments,'' in
+  \emph{Advances in Cryptology---EUROCRYPT 2016}, ser. Lecture Notes in
+  Computer Science, vol. 9666.\hskip 1em plus 0.5em minus 0.4em\relax Springer,
+  2016, pp. 305--326.
 
-\bibitem{erc4337}
+\bibitem{micali1999vrf}
+S.~Micali, M.~Rabin, and S.~Vadhan, ``Verifiable random functions,'' in
+  \emph{Proc. 40th IEEE Symp. Found. Comput. Sci. (FOCS)}, New York, NY, USA,
+  1999, pp. 120--130.
+
+\bibitem{gilad2017algorand}
+Y.~Gilad, R.~Hemo, S.~Micali, G.~Vlachos, and N.~Zeldovich, ``{Algorand}:
+  {S}caling {Byzantine} agreements for cryptocurrencies,'' in \emph{Proc. 26th
+  ACM Symp. Operating Syst. Princ. (SOSP)}, Shanghai, China, 2017, pp. 51--68.
+
+\bibitem{w3c2022did}
 \BIBentryALTinterwordspacing
-V.~Buterin \emph{et~al.}, ``{ERC-4337}: {A}ccount abstraction using alt
-  mempool,'' Ethereum Improvement Proposals, no. 4337, 2021. [Online].
-  Available: \url{https://eips.ethereum.org/EIPS/eip-4337}
+{World Wide Web Consortium}, ``Decentralized identifiers ({DIDs}) v1.0,'' W3C
+  Recommendation, Jul. 2022. [Online]. Available:
+  \url{https://www.w3.org/TR/did-core/}
 \BIBentrySTDinterwordspacing
-
-\bibitem{eip1559}
-\BIBentryALTinterwordspacing
-------, ``{EIP-1559}: {F}ee market change for {ETH} 1.0 chain,'' Ethereum
-  Improvement Proposals, no. 1559, 2019. [Online]. Available:
-  \url{https://eips.ethereum.org/EIPS/eip-1559}
-\BIBentrySTDinterwordspacing
-
-\bibitem{fips204}
-{National Institute of Standards and Technology}, ``Module-lattice-based
-  digital signature standard,'' NIST, Gaithersburg, MD, USA, Federal
-  Information Processing Standards Publication FIPS 204, 2024.
-
-\bibitem{fips205}
-------, ``Stateless hash-based digital signature standard,'' NIST,
-  Gaithersburg, MD, USA, Federal Information Processing Standards Publication
-  FIPS 205, 2024.
-
-\bibitem{fips202}
-------, ``{SHA-3} standard: {P}ermutation-based hash and extendable-output
-  functions,'' NIST, Gaithersburg, MD, USA, Federal Information Processing
-  Standards Publication FIPS PUB 202, 2015.
 
 \end{thebibliography}

@@ -1,0 +1,74 @@
+%======================================================================
+% keep the heading with the text that follows it
+\par\vskip 0pt plus 8\baselineskip\penalty-300\vskip 0pt plus -8\baselineskip\relax
+\section{Discussion}
+\label{sec:discussion}
+%======================================================================
+\subsection{Is a Blockchain Needed?}
+A blockchain is warranted when several parties that do not trust each other write shared state and no trusted third party is acceptable~\cite{wust2018need}. This holds for a registry that is shared by universities, competitions and employers. A transparency log run by one operator would provide tamper evidence more cheaply, but the operator would decide which works enter it and in which order. The contract makes three rules mechanical that matter for a creator: the order of commitments, the contest window and the quorum. The similarity analysis itself runs off-chain. A consortium that does not need public verifiability can run the same contract on a permissioned ledger.
+
+\subsection{What a Registration Proves}
+A registration is evidence, not a legal title. Copyright is not subject to formalities under the Berne Convention~\cite{berne1886}, and this is also the position in Bangladesh under the Copyright Act~2023~\cite{bdcopyright2023}. A registration shows that certain files existed no later than the commitment block, that named institutions found no substantially similar work under a stated procedure with a stated error rate, and that a certain account holds the credential. These facts can support a legal claim but do not decide it~\cite{savelyev2018copyright,finck2019copyright,bodo2018blockchain}.
+
+\subsection{Limitations}
+\emph{First to commit is not first to create.} If a work is copied before its author commits to it, the copy can be registered and the author's later submission is rejected. The protocol closes the race that starts with the submission, not the one that starts with a public repository. Disputes with external evidence are the remedy. A deployment should also index public corpora such as Software Heritage~\cite{dicosmo2017software}, so that nobody can claim well-known public code.
+
+\emph{Small and scattered copies.} The guarantee concerns false accusations, not missed copies. An excerpt that makes up a small part of a large project is often missed, and a patchwork that takes a little from each of many works stays below a test that looks for one source. A registry that must detect excerpts needs a second test at the level of files or functions, with its own error budget.
+
+\emph{Templates.} Works that follow a common template can be similar without copying. This includes generated clients for web interfaces, recurring reports and user-interface designs. Independent designs can be perceptually identical (see the supplementary material). A flag should therefore lead to a review of the listed evidence and not to an automatic verdict.
+
+\emph{Calibration.} The guarantee requires calibration works that are independent of the registry and similar in kind to the submissions. We used popular Python packages; student projects may differ, and a deployment has to collect its own calibration set per language and type of work. The guarantee also holds on average over submissions, not for every group of creators. Beginners who all solve the same exercise will look more alike than professional packages do, which is why coursework needs its own calibration, as in our experiment with student programs.
+
+\emph{Attackers.} We tested one open-weights language model on short works. Stronger models, several rounds of rewriting or a translation into another programming language will remove more evidence. The anchors cannot survive a translation completely, because the interfaces change with the language. An attacker who holds the original and knows the pinned configuration can also compute the similarity of an edited copy and continue to edit until it falls below the threshold. The oracle raises the amount of rewriting that this takes; it cannot exclude it.
+
+\emph{Committee.} Safety rests on fewer than one third of corrupt verifiers. The members are chosen by governance, which is a point of trust, and we have not studied incentives beyond attributability and stakes.
+
+\emph{Evaluation.} We developed the method with pilot runs on the data sets of Section~\ref{sec:eval}. The false-positive rates are measured on held-out works, but the detection rates may be optimistic for other kinds of projects. The transformations are partly synthetic, the project-level experiments use one ecosystem (PyPI), the network results in the supplementary material come from a simulator, and we have not yet run a field study.
+
+\subsection{Ethical Considerations}
+A false accusation of plagiarism can harm a student. OutShine therefore bounds the rate of false flags, shows the evidence, accepts declared derivatives and offers an appeal. Its output should be one input to a human decision, never the sole basis of an academic-misconduct finding~\cite{foltynek2019academic}. Only digests and a pseudonymous address are written on-chain, and personal data stays in removable off-chain records~\cite{finck2018blockchains,gdpr2016}.
+
+%======================================================================
+\section{Future Work}
+\label{sec:future}
+%======================================================================
+The results suggest the following next steps.
+\begin{enumerate}
+\item \emph{Excerpts and patchworks.} A second conformal test over the covered share of a submission by \emph{all} registered works together, and one at the level of functions.
+\item \emph{Representation learning.} Learned descriptors for code~\cite{feng2020codebert,guo2021graphcodebert}, text~\cite{reimers2019sentence} and images~\cite{pizzi2022self} can be added as further views. The calibration would remain valid without changes; the open question is whether they add power against rewriting and translation.
+\item \emph{Verifiable verdicts.} The verdict is a deterministic function of pinned inputs. A zero-knowledge proof~\cite{groth2016size} of its correct evaluation would replace the trust in the quorum for the comparison, and would let creators keep even the sketches private.
+\item \emph{Larger committees.} Our measurements show that a list of ECDSA signatures is the cheapest accountable scheme up to a few dozen verifiers. Beyond that, aggregated BLS signatures~\cite{boneh2018compact} or privately accountable threshold signatures~\cite{boneh2022tapa} become attractive, as does sampling a committee for each submission with verifiable randomness~\cite{micali1999vrf,gilad2017algorand}.
+\item \emph{Interoperability.} Issuing registrations as W3C Verifiable Credentials~\cite{w3c2025vc} bound to decentralized identifiers~\cite{w3c2022did}, and linking Software Heritage identifiers~\cite{swhid2025}, C2PA manifests~\cite{c2pa2025} and build attestations~\cite{newman2022sigstore,torresarias2019intoto}.
+\item \emph{Field study.} A pilot with student projects, with human review of every flag, to measure how often projects are really copied, the workload of reviewers and the deterrent effect of registration.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%======================================================================
+Registries of hashes cannot recognize edited copies. Registries that compare submissions expose works while they are under review and lose control of their error rate as they grow. OutShine addresses both problems. Its protocol lets creators commit before they disclose anything, enforces a contest window on the ledger and requires quorums that share an honest verifier. We proved that conflicting works exclude each other and that earlier commitments win, and a model checker confirmed both properties and the need for every ingredient. Its oracle pools lexical evidence and behavior-bearing anchors over all files, corrects them for chance and computes a conformal p-value whose calibration follows the registry.
+
+On 1,500 real packages, the average false-positive rate stayed below the target of 2\%, where fixed thresholds reached 18\%. In an end-to-end run, all copies of whole projects were rejected. The oracle found 83\% of the programs that people had plagiarized, twice as many as Dolos and four times as many as JPlag. It also found all program modules, but only 31\% of the news stories, that a language model had rewritten. A registration costs 364,042 gas. The approach misses many short excerpts in large projects, and it cannot protect works that are stolen before their authors commit to them. These limits and a field study with student projects define the next steps.
+
+\section*{Acknowledgment}
+The authors thank the organizers of the Blockchain Olympiad, for which the original OutShine white paper was prepared. In accordance with IEEE policy on the use of artificial intelligence (AI)-generated content, the authors disclose that the AI system Claude (Anthropic) was used extensively in this work: to write and test the software, the formal specification and the experiment scripts described in Sections~\ref{sec:security}--\ref{sec:eval}; to run the experiments and produce all figures and tables from the resulting data files; to search the literature reviewed in Section~\ref{sec:related} and check the cited references; and to draft and edit the text of all sections, starting from the authors' white paper. All code was checked with the automated test suites, every reported number is generated by the released scripts, and the authors have reviewed the entire article and take full responsibility for its content.
+
+\section*{Data and Code Availability}
+The source code of the Python library, the contract and the formal specification, the test suites, the experiment and figure scripts, and the raw results in JSON format are available at \url{https://github.com/labibibnmuzahid/OutShine} and as supplementary material. The code is released under the MIT license, and the results and figures under the CC~BY~4.0 license. All datasets are publicly available: the CPython standard library, packages from PyPI, the IR-Plag dataset~\cite{karnalim2019source}, Reuters-21578 through NLTK, and the TF Flowers photographs. The works rewritten by a language model are derived from third-party texts and are not redistributed; the prompts, seeds and digests are part of the results.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+% TODO(authors): complete the biographies (degrees, years, research interests) and add 1 in x 1.25 in photographs,
+% e.g. \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{photo_muzahid.jpg}}]{Labib Ibn Muzahid}
+\begin{IEEEbiography}{Labib Ibn Muzahid}
+is with Rhodes College, Memphis, TN, USA. As a member of Team NFT Hunters, the author co-proposed the OutShine concept in a white paper for the Blockchain Olympiad.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}{Abdullah Al Junayed}
+is with the Department of Mechanical Engineering, International University of Business Agriculture and Technology (IUBAT), Dhaka, Bangladesh. As a member of Team NFT Hunters, the author co-proposed the OutShine concept in a white paper for the Blockchain Olympiad.
+\end{IEEEbiography}
+
+\EOD
+
+\end{document}
