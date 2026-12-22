@@ -23,7 +23,7 @@ The white paper does not name a target journal. IEEE Access was chosen because t
 
 1. **Read the whole manuscript and confirm every claim.** Large parts of the text, the software and the experiments were produced with AI assistance. The authors are responsible for all of it.
 2. **Check the affiliations and names.** The manuscript lists Labib Ibn Muzahid at Rhodes College, Memphis, TN, USA, without a department, and Abdullah Al Junayed at the Department of Mechanical Engineering, IUBAT. Add a department for Rhodes College if one applies. The running head and the reference to the white paper (reference [19]) use "Muzahid" and "Junayed" as surnames; change them if a surname is longer, for example "Al Junayed".
-3. **Complete the biographies and photos.** The two biographies at the end are short placeholders without photos. IEEE Access articles normally end with a biography and a photo of every author. Each biography should give degrees, the current program and research interests.
+3. **Complete the biographies.** The photos of both authors are in place, but the two biographies at the end are still short placeholders. IEEE Access articles normally end with a biography and a photo of every author. Each biography should give degrees, the current program and research interests.
 4. **Add ORCID iDs** for both authors in the submission system.
 5. **Code repository: done.** The code is public at https://github.com/labibibnmuzahid/OutShine under the MIT license, with the results and figures under CC BY 4.0. The article's "Data and Code Availability" section and the cover letter link to it. If you can, archive a release on Zenodo to get a DOI.
 6. **Upload:**
