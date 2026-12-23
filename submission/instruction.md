@@ -92,8 +92,8 @@ leaked or front-run copies from being registered first.
 CC BY 4.0. The manuscript itself has no open license yet; Task B asks the user to choose one.
 
 **Prior work:** the article extends a four-page white paper that the authors wrote as Team NFT Hunters for the
-Blockchain Olympiad in September 2024. Ask the user to confirm that the white paper was never published in a
-journal or conference proceedings before you state this on any form.
+Blockchain Olympiad in September 2024. The user has confirmed that the white paper was never published in a
+journal or conference proceedings.
 
 **Use of AI** (give this wherever a form asks): The AI system Claude (Anthropic) was used to write and test the
 software, run the experiments, produce the figures and tables, search and check the literature, and draft and
@@ -123,7 +123,6 @@ If you cannot open a link, ask the user to upload the file. Do not work from mem
 First ask the user to confirm each item below, and stop until every one is confirmed:
 
 - Both authors have read and approved the final manuscript and agree to submit it.
-- The white paper was never published (see Prior work).
 - The user accepts the article processing charge: about US$2,075–2,160, charged only if the article is
   accepted. No country discount applies, because one author is in the United States. Check the current fee
   on the journal's website.

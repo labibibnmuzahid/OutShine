@@ -33,13 +33,11 @@ The white paper does not name a target journal. IEEE Access was chosen because t
    - the cover letter (`submission/cover_letter.pdf`, or paste `cover_letter.txt`);
    - the supplementary archive with code and results.
 7. **Disclose prior work and AI use.**
-   - The cover letter and reference [19] disclose the Blockchain Olympiad white paper. Confirm that it was never published in proceedings.
+   - The cover letter and reference [19] disclose the Blockchain Olympiad white paper. The corresponding author has confirmed that it was never published in a journal or in conference proceedings.
    - Reference [19] names Abdullah Al Junayed as the white paper's co-author, but the September 2024 PDF of the white paper shows a different co-author name. If an editor or reviewer might see that PDF, make the two agree or explain the difference.
    - The Acknowledgment discloses the AI use, as IEEE's policy on AI-generated content requires. Do not remove it.
 8. **Suggested reviewers, if the system asks.** Choose researchers who work on blockchain registries, plagiarism or code-clone detection, or conformal prediction. Do not suggest anyone with whom either author has a conflict of interest.
-9. **Before uploading:**
-   - remove the `TODO` comment in `submission/cover_letter.tex` once you have confirmed that the white paper was not published;
-   - update the date in the cover letter.
+9. **Before uploading,** update the date in the cover letter.
 
    Leave the "VOLUME 4, 2016" footer and the DOI placeholder alone; they come from the official template and IEEE replaces them at publication.
 
