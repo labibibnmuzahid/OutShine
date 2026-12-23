@@ -1,6 +1,6 @@
 # Where to publish OutShine: journal and submission guide
 
-Prepared on 21 December 2026 and updated on 22 December 2026 for Labib Ibn Muzahid (Rhodes College, Memphis, TN, USA) and Abdullah Al Junayed (IUBAT, Dhaka, Bangladesh).
+Prepared on 21 December 2026 and updated on 23 December 2026 for Labib Ibn Muzahid (Rhodes College, Memphis, TN, USA) and Abdullah Al Junayed (IUBAT, Dhaka, Bangladesh).
 
 **Check every fee and metric before you submit.** Publishers change article processing charges (APCs) every year, and Clarivate publishes new impact factors each June. The figures below come from publisher pages and journal indexes found in web searches on 21 December 2026. IEEE's own websites (ieeeaccess.ieee.org, open.ieee.org) could not be opened from the build environment, so the IEEE figures are taken from search results. Where sources disagree, this guide says so.
 
@@ -43,32 +43,62 @@ The white paper does not name a target journal. IEEE Access was chosen because t
 
 ---
 
-## 2. Alternatives
+## 2. Journals that charge the authors nothing
 
-Use these if IEEE Access rejects the paper, or if you want a more specialized audience. All are peer-reviewed journals indexed in Scopus.
+Checked on 23 December 2026 through web searches of the publishers' own sites. No waiver is needed for any of these, whatever country the authors are in. Look at each journal's fee page once more on the day of submission.
+
+| Order | Journal | Why it is free | Fit | Speed and selectivity | Ranking | Sources |
+|---|---|---|---|---|---|---|
+| 1 | **Blockchain: Research and Applications** (Elsevier) | Open access; Zhejiang University Press pays the charge for every accepted article. The list price of US$1,600 appears on the same page; DOAJ lists no charge. | Best: blockchain methods, applications and security | Accepts 13–15%; 85–91 days to a decision after review | Scopus Q1; impact factor 5.6 | [fee page](https://www.sciencedirect.com/journal/blockchain-research-and-applications/publish/open-access-options), [DOAJ](https://doaj.org/toc/2666-9536), [insights](https://www.sciencedirect.com/journal/blockchain-research-and-applications/about/insights) |
+| 2 | **Cluster Computing** (Springer) | Hybrid: choose the subscription route after acceptance ("no APC charges apply") | Medium: distributed systems; it has published on smart contracts and blockchain. Lead with the protocol and the scaling results. | Median 25 days to the first decision | Q1 according to an index site; impact factor 5.5 (2025) | [journal](https://link.springer.com/journal/10586), [fees](https://link.springer.com/journal/10586/how-to-publish-with-us), [journalmetrics](https://www.journalmetrics.org/journal/cluster-computing-the-journal-of-networks-software-tools-and-applications) |
+| 3 | **Journal of Information Security and Applications** (Elsevier) | Hybrid: no fee on the subscription route | Good: applied security. It does not consider purely formal work, so lead with the attacks and experiments. It does not take resubmissions of recently rejected articles. | Not found | Impact factor 3.7, CiteScore 10.0; quartile not confirmed | [guide](https://www.sciencedirect.com/journal/journal-of-information-security-and-applications/publish/guide-for-authors), [insights](https://www.sciencedirect.com/journal/journal-of-information-security-and-applications/about/insights) |
+| 4 | **Software Quality Journal** (Springer) | Hybrid: choose the subscription route | Weaker: needs a new focus on code-copy detection and testing | Median 12 days to the first decision | Scopus Q2; impact factor 2.4 (2025) | [journal](https://link.springer.com/journal/11219), [SCImago](https://www.scimagojr.com/journalsearch.php?q=20013&tip=sid) |
+| 5 | **Journal of Universal Computer Science** | No submission or publication fees; financed by universities | Good: it published the original JPlag article (reference [20]) | Accepts fewer than 16% | Q3–Q4, impact factor 1.0; Web of Science and Scopus | [aims](https://www.jucs.org/jucs_info/aims.html), [journal](https://lib.jucs.org/) |
+
+On a hybrid journal's subscription route, readers or their libraries pay. The authors may usually still post the accepted manuscript in a repository, often after an embargo.
+
+**Not suitable, although older lists recommend them:**
+
+- **Computers & Security** excludes cryptology "including blockchains" as a principal component and rejects such papers without review ([guide for authors](https://www.sciencedirect.com/journal/computers-and-security/publish/guide-for-authors)). An earlier version of this guide recommended it by mistake.
+- **International Journal of Information Security** ([page](https://link.springer.com/journal/10207)) and **Peer-to-Peer Networking and Applications** ([fees](https://link.springer.com/journal/12083/how-to-publish-with-us), US$4,090) became fully open access on 1 January 2026, so the free route is gone.
+
+### Rules on AI-written text
+
+The article discloses extensive AI use. The publishers differ in what they accept, and this can decide the outcome more than the quartile does.
+
+| Publisher | Rule | Source |
+|---|---|---|
+| IEEE | AI-generated text, figures and code must be disclosed in the acknowledgment, with the sections and the level of use | [IEEE Author Center](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/) |
+| Springer Nature | Drafting sections from the authors' input is allowed with disclosure; AI that writes the results or the discussion independently is not | [AI use in manuscript preparation](https://www.springernature.com/gp/policies/editorial-policies/ai-manuscript-preparation) |
+| Elsevier | Support for the authors' own writing is allowed with a declaration; substantive parts without the authors' own intellectual contribution are not. General-purpose AI image tools must not be used for graphical abstracts. | [policy](https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals) |
+
+Before a submission to Springer or Elsevier, the authors should therefore rework the text themselves, above all the results, the discussion and the conclusion, and keep the declaration. For Elsevier, leave out the graphical abstract (it is optional) or draw a new one.
+
+---
+
+## 3. Alternatives with a fee
+
+Use these if an open-access fee can be paid by an institution or a funder.
 
 | Journal | Publisher and model | Why it fits | Fee (indicative) | Latest metric found | Sources |
 |---|---|---|---|---|---|
-| **Blockchain: Research and Applications** | Elsevier with Zhejiang University Press; gold OA | Dedicated blockchain journal; publishes systems and security work | Up to US$1,600 (DOAJ); has a waiver policy | Impact factor reported as 5.6 (2025) by a third-party index; check JCR | [DOAJ](https://doaj.org/toc/2666-9536), [journalmetrics](https://www.journalmetrics.org/journal/blockchain-research-and-applications-2) |
 | **ACM Distributed Ledger Technologies: Research and Practice** | ACM; open access (ACM announced that its publications would become fully open access from 1 January 2026) | Rigorous distributed-ledger venue; suits the protocol and security analysis | Check ACM's APC page. Bangladesh is on ACM's list of lower-middle-income countries that receive an APC discount. | New journal; no impact factor found | [ACM DLT announcement](https://www.acm.org/media-center/2021/september/dlt-cfp), [ACM country list](https://www.acm.org/publications/policies/lower-middle-income-countries) |
 | **IET Blockchain** | IET with Wiley; gold OA (CC BY) | Blockchain systems and applications | Check the APC on Wiley Online Library. Wiley lists Bangladesh for automatic APC waivers (Research4Life) in fully open-access journals. | Not found | [IET Blockchain record](https://oapublishing.mpdl.mpg.de/journals/Record/Wiley-BLC2), [Wiley waivers](https://authorservices-ppd.wiley.com/author-resources/Journal-Authors/open-access/article-publication-charges/waivers-and-discounts.html) |
 | **Frontiers in Blockchain** | Frontiers; gold OA | Broad blockchain scope, including smart contracts and "blockchain for good" | About US$1,150 (third-party, undated) | Impact factor 2.4, CiteScore 5.6 (journal site, undated) | [Frontiers in Blockchain](https://www.frontiersin.org/journals/blockchain/about) |
 | **Future Internet** | MDPI; gold OA | Internet technologies, including blockchain; fast first decision | About US$1,930 (indicative; MDPI prices in CHF) | Impact factor 3.6 (2024 JCR) | [MDPI Future Internet](https://mdpi.com/journal/futureinternet) |
-| **Computers & Security** | Elsevier; hybrid (free to publish on the subscription route) | Security audience; emphasize the leak attack, quorum intersection, poisoning and the bounded error rate | Free on the subscription route, or US$3,190 for open access | Sources disagree (4.8 to 6.8); check JCR | [Elsevier](https://www.elsevier.com/journals/personal//0167-4048) |
 | **PeerJ Computer Science** | PeerJ; gold OA | Broad computer science; values reproducible software | About US$1,395 (DOAJ) | Impact factor 2.5 (PeerJ site, undated) | [DOAJ](https://www.doaj.org/toc/2376-5992), [PeerJ](https://peerj.com/computer-science/faq-cs) |
 | **Array** | Elsevier; gold OA | Broad computer science | About US$1,420–1,680 (indicative) | Not confirmed | [Elsevier OA pricing](https://www.elsevier.com/openaccesspricing) |
 
 How to choose:
 
-- **Computers & Security** is the strongest security venue in the list and can be published in without a fee. The second version of the manuscript, with its proofs, model checking and protocol attacks, fits this venue much better than the first one did. Before submitting there, consider adding an attacker who optimizes edits against the detector.
-- **ACM DLT** and **Blockchain: Research and Applications** reach the core blockchain community.
+- **ACM DLT** reaches the core blockchain community.
 - **Future Internet**, **Frontiers in Blockchain** and **PeerJ Computer Science** are faster, broader open-access options.
 
 Each journal has its own template. Moving the manuscript to another one means reformatting it (Elsevier `elsarticle`, ACM `acmart`, MDPI's Word or LaTeX template). The content can stay the same.
 
 ---
 
-## 3. Conferences
+## 4. Conferences
 
 A conference paper can bring early feedback and visibility. If you publish one first, the journal version must contain substantial new material, cite the conference paper and say so in the cover letter. Never send the same work to a conference and a journal at the same time.
 
@@ -79,20 +109,23 @@ A conference paper can bring early feedback and visibility. If you publish one f
 
 ---
 
-## 4. Fees: waivers and discounts
+## 5. Fees: waivers and discounts
 
 The authors are in two countries: the United States (Rhodes College) and Bangladesh (IUBAT). Some publishers judge eligibility by the corresponding author's country and others by every author's, so check the rule before you choose a journal.
 
 - **LDC status continues until 2029.** On 29 October 2026 the UN General Assembly postponed Bangladesh's graduation from Least Developed Country status by three years, to 24 November 2029. Fee-waiver programs tied to LDC status or to Research4Life eligibility should therefore stay available until then. Check each publisher's current list. Sources: [Prothom Alo](https://en.prothomalo.com/bangladesh/addcsizr3s), [The Financial Express](https://thefinancialexpress.com.bd/economy/bangladeshs-ldc-graduation-deferred-by-three-years).
 - **IEEE:** no discount, because one author is in the United States. The discount applies only when every author is in an eligible country (see Section 1).
 - **Wiley (including IET journals):** automatic waivers for corresponding authors from listed countries; Bangladesh is on the list. Eligibility follows the corresponding author, who is currently Labib Ibn Muzahid at Rhodes College.
-- **ACM:** discounted APCs for authors from listed lower-middle-income countries; Bangladesh is on the list. Ask ACM whether the discount applies when only one author is in such a country.
-- **Elsevier, MDPI, Frontiers and PeerJ:** each has its own waiver or discount policy. Ask the journal before you submit.
+- **ACM:** discounted APCs for authors from listed lower-middle-income countries; Bangladesh is on the list. The subsidized 2026 rate for a journal article is US$1,450, or US$950 if one author is an ACM member ([ACM policy](https://www.acm.org/publications/policies/policy-on-geographic-apc-waivers-and-discounts)). Rates change in 2027.
+- **Elsevier:** a waiver or discount requires that *all* authors are in eligible countries, so an author in the United States rules it out ([rule](https://www.elsevier.com/connect/interested-in-publishing-open-access-we-can-help)).
+- **Springer Nature:** the corresponding author's country counts. Bangladesh was not found on the 2026 lists ([policy](https://www.springernature.com/gp/open-science/policies/journal-policies/apc-waiver-countries)).
+- **MDPI, Frontiers and PeerJ:** each has its own waiver or discount policy. Ask the journal before you submit.
+- **Affiliations:** the main affiliation is the institution where most of the work was done; a later or current address is added to it ([Springer Nature and Palgrave rule](https://palgrave.com/cn/editorial-policies/authorship-principles)). State affiliations as they are and never choose one in order to qualify for a waiver.
 - **Rhodes College and IUBAT:** ask each library whether the institution has a read-and-publish agreement with any of these publishers, which can cover the whole APC, or a fund that pays open-access fees.
 
 ---
 
-## 5. Building on this paper
+## 6. Building on this paper
 
 Section X of the manuscript lists six directions. Each could become a follow-up paper or a student thesis:
 
