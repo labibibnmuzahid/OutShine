@@ -139,8 +139,8 @@ Then:
    corresponding author.
 4. Paste the cover letter from `cover_letter.txt`.
 5. Upload the manuscript PDF and the graphical abstract. If the form allows supplementary files, upload the
-   supplementary PDF and the repository ZIP. If it asks for LaTeX source, ask the user first: the source still contains comments
-   marked TODO about the author biographies.
+   supplementary PDF and the repository ZIP. If it asks for LaTeX source, upload the files listed in Section 2 (LaTeX source and
+   figures), including the two author photos `photo_muzahid.jpg` and `photo_junayed.jpg`.
 6. Answer the declarations with Section 1: funding, competing interests, prior work, use of AI and data
    availability.
 7. Show the user the summary or PDF proof that the site builds, and press Submit only after they approve.

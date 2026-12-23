@@ -23,7 +23,7 @@ The white paper does not name a target journal. IEEE Access was chosen because t
 
 1. **Read the whole manuscript and confirm every claim.** Large parts of the text, the software and the experiments were produced with AI assistance. The authors are responsible for all of it.
 2. **Check the affiliations and names.** The manuscript lists Labib Ibn Muzahid at Rhodes College, Memphis, TN, USA, without a department, and Abdullah Al Junayed at the Department of Mechanical Engineering, IUBAT. Add a department for Rhodes College if one applies. The running head and the reference to the white paper (reference [19]) use "Muzahid" and "Junayed" as surnames; change them if a surname is longer, for example "Al Junayed".
-3. **Complete the biographies.** The photos of both authors are in place, but the two biographies at the end are still short placeholders. IEEE Access articles normally end with a biography and a photo of every author. Each biography should give degrees, the current program and research interests.
+3. **Check the biographies.** Both authors' biographies and photos are in place. Update them if a degree, a date or a research interest changes before submission.
 4. **Add ORCID iDs** for both authors in the submission system.
 5. **Code repository: done.** The code is public at https://github.com/labibibnmuzahid/OutShine under the MIT license, with the results and figures under CC BY 4.0. The article's "Data and Code Availability" section and the cover letter link to it. If you can, archive a release on Zenodo to get a DOI.
 6. **Upload:**
@@ -38,7 +38,7 @@ The white paper does not name a target journal. IEEE Access was chosen because t
    - The Acknowledgment discloses the AI use, as IEEE's policy on AI-generated content requires. Do not remove it.
 8. **Suggested reviewers, if the system asks.** Choose researchers who work on blockchain registries, plagiarism or code-clone detection, or conformal prediction. Do not suggest anyone with whom either author has a conflict of interest.
 9. **Before uploading:**
-   - remove the `TODO` comments in `paper/parts/p5_discussion_conclusion.tex` and `submission/cover_letter.tex`;
+   - remove the `TODO` comment in `submission/cover_letter.tex` once you have confirmed that the white paper was not published;
    - update the date in the cover letter.
 
    Leave the "VOLUME 4, 2016" footer and the DOI placeholder alone; they come from the official template and IEEE replaces them at publication.
