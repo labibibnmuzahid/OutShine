@@ -2,7 +2,7 @@
 
 This package turns the Blockchain Olympiad white paper *"Solving Technology Project Theft through OutShine"* (Team NFT Hunters, September 2024) into a full research article. It contains:
 
-- the manuscript and its supplementary material, formatted for the chosen journal, *Blockchain: Research and Applications*, and for **IEEE Access**;
+- the manuscript and its supplementary material, formatted for the chosen journal, ***Cluster Computing*** (Springer), and for *Blockchain: Research and Applications* and *IEEE Access*;
 - a working prototype: a Python library, a Solidity smart contract and a formal specification of the protocol, with automated tests;
 - the experiments, raw results and figure scripts behind every number in the article;
 - the submission documents: cover letter, journal guide, highlights and graphical abstract.
@@ -42,6 +42,7 @@ OutShine_Research/
 │   ├── parts/                    the source parts that are edited (p1 ... p5, s1)
 │   ├── make_tables.py            writes Table 6 and the tables of the supplement (tables/) from results/
 │   ├── assemble.py               copies the figures and joins parts and tables
+│   ├── assemble_cluster.py       writes the version for Cluster Computing (Springer)
 │   ├── assemble_bcra.py          writes the version for Blockchain: Research and Applications (Elsevier)
 │   ├── check_numbers.py          compares the numbers in the text with results/
 │   ├── refs.bib                  bibliography
@@ -67,7 +68,8 @@ OutShine_Research/
 ├── figures/                      all figures as PDF and PNG
 └── submission/                   journal guide, highlights, graphical abstract, cover letter for IEEE Access,
     │                             instruction.md (brief for publishing through Muse)
-    └── blockchain-research-and-applications/   all files for the chosen journal, with HOW_TO_SUBMIT.md
+    ├── cluster-computing/        all files for the chosen journal, with HOW_TO_SUBMIT.md
+    └── blockchain-research-and-applications/   the same for the first fallback
 ```
 
 ## 3. Requirements
@@ -189,6 +191,7 @@ This repository is public at https://github.com/labibibnmuzahid/OutShine, and th
 | Source code and its documentation: `code/`, `paper/*.py` and this README | MIT License ([`LICENSE`](LICENSE)) |
 | Results, figures and the graphical abstract: `results/`, `figures/`, `paper/figures/`, `submission/graphical_abstract.*` | Creative Commons Attribution 4.0 International, CC BY 4.0 ([`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0)) |
 | The manuscript, the photographs of the authors and the other submission documents: the rest of `paper/` and `submission/` | Not licensed for reuse; all rights reserved by the authors |
+| Springer Nature template files: `sn-jnl.cls` and `sn-mathphys-num.bst` in `paper/springer/` and `submission/cluster-computing/latex_source/` | LaTeX Project Public License, as stated in the files |
 | IEEE Access template files: `paper/ieeeaccess.cls`, `paper/IEEEtran.cls`, `paper/logo.png`, `paper/notaglinelogo.png`, `paper/bullet.png` | IEEE's own terms; neither license applies |
 
 To credit results or figures under CC BY 4.0, cite: L. I. Muzahid and A. A. Junayed, "OutShine: A Similarity-Aware Blockchain Framework for Verifiable Originality and Ownership of Technology Project Portfolios," 2026, https://github.com/labibibnmuzahid/OutShine.

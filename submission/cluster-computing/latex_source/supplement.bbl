@@ -1,0 +1,502 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{31}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Lewis}{1997}]{lewis1997reuters}
+\begin{botherref}
+\oauthor{\bsnm{Lewis}, \binits{D.D.}}:
+Reuters-21578 text categorization test collection, {D}istribution 1.0.
+AT\&T Labs--Research
+(1997)
+\end{botherref}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Bird et~al.}{2009}]{bird2009nltk}
+\begin{bbook}
+\bauthor{\bsnm{Bird}, \binits{S.}},
+\bauthor{\bsnm{Klein}, \binits{E.}},
+\bauthor{\bsnm{Loper}, \binits{E.}}:
+\bbtitle{Natural Language Processing with {Python}}.
+\bpublisher{O'Reilly Media},
+\blocation{Sebastopol, CA, USA}
+(\byear{2009})
+\end{bbook}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Miller}{1995}]{miller1995wordnet}
+\begin{barticle}
+\bauthor{\bsnm{Miller}, \binits{G.A.}}:
+\batitle{{WordNet}: {A} lexical database for {English}}.
+\bjtitle{Commun. ACM}
+\bvolume{38}(\bissue{11}),
+\bfpage{39}--\blpage{41}
+(\byear{1995})
+\doiurl{10.1145/219717.219748}
+\end{barticle}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{{The TensorFlow Team}}{2019}]{tfflowers2019}
+\begin{botherref}
+\oauthor{\bsnm{{The TensorFlow Team}}}:
+Flowers.
+Dataset of 3,670 Creative Commons photographs
+(2019).
+\url{http://download.tensorflow.org/example_images/flower_photos.tgz}
+\end{botherref}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Karnalim et~al.}{2019}]{karnalim2019source}
+\begin{barticle}
+\bauthor{\bsnm{Karnalim}, \binits{O.}},
+\bauthor{\bsnm{Budi}, \binits{S.}},
+\bauthor{\bsnm{Toba}, \binits{H.}},
+\bauthor{\bsnm{Joy}, \binits{M.}}:
+\batitle{Source code plagiarism detection in academia with information
+  retrieval: {D}ataset and the observation}.
+\bjtitle{Inform. Educ.}
+\bvolume{18}(\bissue{2}),
+\bfpage{321}--\blpage{344}
+(\byear{2019})
+\doiurl{10.15388/infedu.2019.15}
+\end{barticle}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Mann and Whitney}{1947}]{mann1947test}
+\begin{barticle}
+\bauthor{\bsnm{Mann}, \binits{H.B.}},
+\bauthor{\bsnm{Whitney}, \binits{D.R.}}:
+\batitle{On a test of whether one of two random variables is stochastically
+  larger than the other}.
+\bjtitle{Ann. Math. Statist.}
+\bvolume{18}(\bissue{1}),
+\bfpage{50}--\blpage{60}
+(\byear{1947})
+\doiurl{10.1214/aoms/1177730491}
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Hanley and McNeil}{1982}]{hanley1982meaning}
+\begin{barticle}
+\bauthor{\bsnm{Hanley}, \binits{J.A.}},
+\bauthor{\bsnm{McNeil}, \binits{B.J.}}:
+\batitle{The meaning and use of the area under a receiver operating
+  characteristic ({ROC}) curve}.
+\bjtitle{Radiology}
+\bvolume{143}(\bissue{1}),
+\bfpage{29}--\blpage{36}
+(\byear{1982})
+\doiurl{10.1148/radiology.143.1.7063747}
+\end{barticle}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Broder}{1997}]{broder1997resemblance}
+\begin{bchapter}
+\bauthor{\bsnm{Broder}, \binits{A.Z.}}:
+\bctitle{On the resemblance and containment of documents}.
+In: \bbtitle{Proc. Compression Complexity {SEQUENCES}},
+\bconflocation{Salerno, Italy},
+pp. \bfpage{21}--\blpage{29}
+(\byear{1997}).
+\doiurl{10.1109/SEQUEN.1997.666900}
+\end{bchapter}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Indyk and
+  Motwani}{1998}]{indyk1998approximate}
+\begin{bchapter}
+\bauthor{\bsnm{Indyk}, \binits{P.}},
+\bauthor{\bsnm{Motwani}, \binits{R.}}:
+\bctitle{Approximate nearest neighbors: {T}owards removing the curse of
+  dimensionality}.
+In: \bbtitle{Proc. 30th ACM Symp. Theory Comput. (STOC)},
+\bconflocation{Dallas, TX, USA},
+pp. \bfpage{604}--\blpage{613}
+(\byear{1998}).
+\doiurl{10.1145/276698.276876}
+\end{bchapter}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Leskovec et~al.}{2020}]{leskovec2020mining}
+\begin{bbook}
+\bauthor{\bsnm{Leskovec}, \binits{J.}},
+\bauthor{\bsnm{Rajaraman}, \binits{A.}},
+\bauthor{\bsnm{Ullman}, \binits{J.D.}}:
+\bbtitle{Mining of Massive Datasets},
+\bedition{3rd} edn.
+\bpublisher{Cambridge Univ. Press},
+\blocation{Cambridge, U.K.}
+(\byear{2020}).
+\doiurl{10.1017/9781108684163}
+\end{bbook}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{{Qwen Team}}{2026}]{qwen2026qwen35}
+\begin{botherref}
+\oauthor{\bsnm{{Qwen Team}}}:
+{Qwen3.5-4B} model card
+(2026).
+\url{https://huggingface.co/Qwen/Qwen3.5-4B}
+\end{botherref}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2020}]{wang2020minilm}
+\begin{bchapter}
+\bauthor{\bsnm{Wang}, \binits{W.}},
+\bauthor{\bsnm{Wei}, \binits{F.}},
+\bauthor{\bsnm{Dong}, \binits{L.}},
+\bauthor{\bsnm{Bao}, \binits{H.}},
+\bauthor{\bsnm{Yang}, \binits{N.}},
+\bauthor{\bsnm{Zhou}, \binits{M.}}:
+\bctitle{{MiniLM}: {D}eep self-attention distillation for task-agnostic
+  compression of pre-trained transformers}.
+In: \bbtitle{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+vol. \bseriesno{33},
+pp. \bfpage{5776}--\blpage{5788}
+(\byear{2020})
+\end{bchapter}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Reimers and
+  Gurevych}{2019}]{reimers2019sentence}
+\begin{bchapter}
+\bauthor{\bsnm{Reimers}, \binits{N.}},
+\bauthor{\bsnm{Gurevych}, \binits{I.}}:
+\bctitle{{Sentence-BERT}: {S}entence embeddings using {Siamese}
+  {BERT}-networks}.
+In: \bbtitle{Proc. Conf. Empirical Methods Natural Lang. Process.
+  (EMNLP-IJCNLP)},
+\bconflocation{Hong Kong, China},
+pp. \bfpage{3982}--\blpage{3992}
+(\byear{2019}).
+\doiurl{10.18653/v1/D19-1410}
+\end{bchapter}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Micali et~al.}{1999}]{micali1999vrf}
+\begin{bchapter}
+\bauthor{\bsnm{Micali}, \binits{S.}},
+\bauthor{\bsnm{Rabin}, \binits{M.}},
+\bauthor{\bsnm{Vadhan}, \binits{S.}}:
+\bctitle{Verifiable random functions}.
+In: \bbtitle{Proc. 40th IEEE Symp. Found. Comput. Sci. (FOCS)},
+\bconflocation{New York, NY, USA},
+pp. \bfpage{120}--\blpage{130}
+(\byear{1999}).
+\doiurl{10.1109/SFFCS.1999.814584}
+\end{bchapter}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Gilad et~al.}{2017}]{gilad2017algorand}
+\begin{bchapter}
+\bauthor{\bsnm{Gilad}, \binits{Y.}},
+\bauthor{\bsnm{Hemo}, \binits{R.}},
+\bauthor{\bsnm{Micali}, \binits{S.}},
+\bauthor{\bsnm{Vlachos}, \binits{G.}},
+\bauthor{\bsnm{Zeldovich}, \binits{N.}}:
+\bctitle{{Algorand}: {S}caling {Byzantine} agreements for cryptocurrencies}.
+In: \bbtitle{Proc. 26th ACM Symp. Operating Syst. Princ. (SOSP)},
+\bconflocation{Shanghai, China},
+pp. \bfpage{51}--\blpage{68}
+(\byear{2017}).
+\doiurl{10.1145/3132747.3132757}
+\end{bchapter}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Luu et~al.}{2016}]{luu2016secure}
+\begin{bchapter}
+\bauthor{\bsnm{Luu}, \binits{L.}},
+\bauthor{\bsnm{Narayanan}, \binits{V.}},
+\bauthor{\bsnm{Zheng}, \binits{C.}},
+\bauthor{\bsnm{Baweja}, \binits{K.}},
+\bauthor{\bsnm{Gilbert}, \binits{S.}},
+\bauthor{\bsnm{Saxena}, \binits{P.}}:
+\bctitle{A secure sharding protocol for open blockchains}.
+In: \bbtitle{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)},
+\bconflocation{Vienna, Austria},
+pp. \bfpage{17}--\blpage{30}
+(\byear{2016}).
+\doiurl{10.1145/2976749.2978389}
+\end{bchapter}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Kokoris-Kogias
+  et~al.}{2018}]{kokoris2018omniledger}
+\begin{bchapter}
+\bauthor{\bsnm{Kokoris-Kogias}, \binits{E.}},
+\bauthor{\bsnm{Jovanovic}, \binits{P.}},
+\bauthor{\bsnm{Gasser}, \binits{L.}},
+\bauthor{\bsnm{Gailly}, \binits{N.}},
+\bauthor{\bsnm{Syta}, \binits{E.}},
+\bauthor{\bsnm{Ford}, \binits{B.}}:
+\bctitle{{OmniLedger}: {A} secure, scale-out, decentralized ledger via
+  sharding}.
+In: \bbtitle{Proc. IEEE Symp. Secur. Privacy (S\&P)},
+\bconflocation{San Francisco, CA, USA},
+pp. \bfpage{583}--\blpage{598}
+(\byear{2018}).
+\doiurl{10.1109/SP.2018.000-5}
+\end{bchapter}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Castro and Liskov}{1999}]{castro1999pbft}
+\begin{bchapter}
+\bauthor{\bsnm{Castro}, \binits{M.}},
+\bauthor{\bsnm{Liskov}, \binits{B.}}:
+\bctitle{Practical {Byzantine} fault tolerance}.
+In: \bbtitle{Proc. 3rd USENIX Symp. Operating Syst. Design Implement. (OSDI)},
+\bconflocation{New Orleans, LA, USA},
+pp. \bfpage{173}--\blpage{186}
+(\byear{1999})
+\end{bchapter}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Buchman et~al.}{2018}]{buchman2018tendermint}
+\begin{botherref}
+\oauthor{\bsnm{Buchman}, \binits{E.}},
+\oauthor{\bsnm{Kwon}, \binits{J.}},
+\oauthor{\bsnm{Milosevic}, \binits{Z.}}:
+The latest gossip on {BFT} consensus.
+arXiv:1807.04938
+(2018)
+\end{botherref}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Yin et~al.}{2019}]{yin2019hotstuff}
+\begin{bchapter}
+\bauthor{\bsnm{Yin}, \binits{M.}},
+\bauthor{\bsnm{Malkhi}, \binits{D.}},
+\bauthor{\bsnm{Reiter}, \binits{M.K.}},
+\bauthor{\bsnm{Gueta}, \binits{G.G.}},
+\bauthor{\bsnm{Abraham}, \binits{I.}}:
+\bctitle{{HotStuff}: {BFT} consensus with linearity and responsiveness}.
+In: \bbtitle{Proc. ACM Symp. Princ. Distrib. Comput. (PODC)},
+\bconflocation{Toronto, ON, Canada},
+pp. \bfpage{347}--\blpage{356}
+(\byear{2019}).
+\doiurl{10.1145/3293611.3331591}
+\end{bchapter}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Androulaki
+  et~al.}{2018}]{androulaki2018fabric}
+\begin{bchapter}
+\bauthor{\bsnm{Androulaki}, \binits{E.}}, \betal:
+\bctitle{{Hyperledger Fabric}: {A} distributed operating system for
+  permissioned blockchains}.
+In: \bbtitle{Proc. 13th EuroSys Conf.},
+\bconflocation{Porto, Portugal},
+pp. \bfpage{30}--\blpage{13015}
+(\byear{2018}).
+\doiurl{10.1145/3190508.3190538}
+\end{bchapter}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Dwork et~al.}{1988}]{dwork1988consensus}
+\begin{barticle}
+\bauthor{\bsnm{Dwork}, \binits{C.}},
+\bauthor{\bsnm{Lynch}, \binits{N.}},
+\bauthor{\bsnm{Stockmeyer}, \binits{L.}}:
+\batitle{Consensus in the presence of partial synchrony}.
+\bjtitle{J. ACM}
+\bvolume{35}(\bissue{2}),
+\bfpage{288}--\blpage{323}
+(\byear{1988})
+\doiurl{10.1145/42282.42283}
+\end{barticle}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Vyzovitis
+  et~al.}{2020}]{vyzovitis2020gossipsub}
+\begin{botherref}
+\oauthor{\bsnm{Vyzovitis}, \binits{D.}},
+\oauthor{\bsnm{Napora}, \binits{Y.}},
+\oauthor{\bsnm{McCormick}, \binits{D.}},
+\oauthor{\bsnm{Dias}, \binits{D.}},
+\oauthor{\bsnm{Psaras}, \binits{Y.}}:
+{GossipSub}: {A}ttack-resilient message propagation in the {Filecoin} and
+  {ETH2.0} networks.
+arXiv:2007.02754
+(2020)
+\end{botherref}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Demers et~al.}{1987}]{demers1987epidemic}
+\begin{bchapter}
+\bauthor{\bsnm{Demers}, \binits{A.}}, \betal:
+\bctitle{Epidemic algorithms for replicated database maintenance}.
+In: \bbtitle{Proc. 6th ACM Symp. Princ. Distrib. Comput. (PODC)},
+\bconflocation{Vancouver, BC, Canada},
+pp. \bfpage{1}--\blpage{12}
+(\byear{1987}).
+\doiurl{10.1145/41840.41841}
+\end{bchapter}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Karp et~al.}{2000}]{karp2000randomized}
+\begin{bchapter}
+\bauthor{\bsnm{Karp}, \binits{R.}},
+\bauthor{\bsnm{Schindelhauer}, \binits{C.}},
+\bauthor{\bsnm{Shenker}, \binits{S.}},
+\bauthor{\bsnm{V{\"o}cking}, \binits{B.}}:
+\bctitle{Randomized rumor spreading}.
+In: \bbtitle{Proc. 41st IEEE Symp. Found. Comput. Sci. (FOCS)},
+\bconflocation{Redondo Beach, CA, USA},
+pp. \bfpage{565}--\blpage{574}
+(\byear{2000}).
+\doiurl{10.1109/SFCS.2000.892324}
+\end{bchapter}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Decker and
+  Wattenhofer}{2013}]{decker2013propagation}
+\begin{bchapter}
+\bauthor{\bsnm{Decker}, \binits{C.}},
+\bauthor{\bsnm{Wattenhofer}, \binits{R.}}:
+\bctitle{Information propagation in the {Bitcoin} network}.
+In: \bbtitle{Proc. IEEE Int. Conf. Peer-to-Peer Comput. (P2P)},
+\bconflocation{Trento, Italy},
+pp. \bfpage{1}--\blpage{10}
+(\byear{2013}).
+\doiurl{10.1109/P2P.2013.6688704}
+\end{bchapter}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{Gervais et~al.}{2016}]{gervais2016security}
+\begin{bchapter}
+\bauthor{\bsnm{Gervais}, \binits{A.}},
+\bauthor{\bsnm{Karame}, \binits{G.O.}},
+\bauthor{\bsnm{W{\"u}st}, \binits{K.}},
+\bauthor{\bsnm{Glykantzis}, \binits{V.}},
+\bauthor{\bsnm{Ritzdorf}, \binits{H.}},
+\bauthor{\bsnm{Capkun}, \binits{S.}}:
+\bctitle{On the security and performance of proof of work blockchains}.
+In: \bbtitle{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)},
+\bconflocation{Vienna, Austria},
+pp. \bfpage{3}--\blpage{16}
+(\byear{2016}).
+\doiurl{10.1145/2976749.2978341}
+\end{bchapter}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Heilman et~al.}{2015}]{heilman2015eclipse}
+\begin{bchapter}
+\bauthor{\bsnm{Heilman}, \binits{E.}},
+\bauthor{\bsnm{Kendler}, \binits{A.}},
+\bauthor{\bsnm{Zohar}, \binits{A.}},
+\bauthor{\bsnm{Goldberg}, \binits{S.}}:
+\bctitle{Eclipse attacks on {Bitcoin}'s peer-to-peer network}.
+In: \bbtitle{Proc. 24th USENIX Secur. Symp.},
+\bconflocation{Washington, DC, USA},
+pp. \bfpage{129}--\blpage{144}
+(\byear{2015})
+\end{bchapter}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{Buterin et~al.}{2019}]{eip1559}
+\begin{botherref}
+\oauthor{\bsnm{Buterin}, \binits{V.}}, et al.:
+{EIP-1559}: {F}ee market change for {ETH} 1.0 chain.
+Ethereum Improvement Proposals, no. 1559
+(2019).
+\url{https://eips.ethereum.org/EIPS/eip-1559}
+\end{botherref}
+\endbibitem
+
+%%% 30
+\bibitem[\protect\citeauthoryear{Kalodner et~al.}{2018}]{kalodner2018arbitrum}
+\begin{bchapter}
+\bauthor{\bsnm{Kalodner}, \binits{H.}},
+\bauthor{\bsnm{Goldfeder}, \binits{S.}},
+\bauthor{\bsnm{Chen}, \binits{X.}},
+\bauthor{\bsnm{Weinberg}, \binits{S.M.}},
+\bauthor{\bsnm{Felten}, \binits{E.W.}}:
+\bctitle{Arbitrum: {S}calable, private smart contracts}.
+In: \bbtitle{Proc. 27th USENIX Secur. Symp.},
+\bconflocation{Baltimore, MD, USA},
+pp. \bfpage{1353}--\blpage{1370}
+(\byear{2018})
+\end{bchapter}
+\endbibitem
+
+%%% 31
+\bibitem[\protect\citeauthoryear{Buterin et~al.}{2022}]{eip4844}
+\begin{botherref}
+\oauthor{\bsnm{Buterin}, \binits{V.}}, et al.:
+{EIP-4844}: {S}hard blob transactions.
+Ethereum Improvement Proposals, no. 4844
+(2022).
+\url{https://eips.ethereum.org/EIPS/eip-4844}
+\end{botherref}
+\endbibitem
+
+\end{thebibliography}

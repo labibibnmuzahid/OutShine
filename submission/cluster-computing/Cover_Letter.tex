@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{flushright}
+Rhodes College\\
+2000 North Parkway\\
+Memphis, TN 38112, USA\\[0.6em]
+\today
+\end{flushright}
+
+The Editor-in-Chief\\
+\textit{Cluster Computing}
+
+Dear Editor,
+
+We submit the manuscript ``OutShine: A Similarity-Aware Blockchain Framework for Verifiable Originality and Ownership of Technology Project Portfolios'' for consideration as an original research article in \textit{Cluster Computing}.
+
+Students and early-career engineers are increasingly judged by public portfolios of software, designs and reports, and such work is easy to copy. Blockchain registries proposed for this purpose store only a cryptographic hash of each file, so any edit turns a stolen project into an apparently new original. Comparing submissions with registered works is the obvious remedy, but it raises problems that earlier systems have not addressed: a corrupt reviewer can leak a project to an accomplice before it is registered, a similarity threshold that is calibrated once produces more and more false accusations as the registry grows, and language models rewrite code and text at no cost. The manuscript addresses these problems. Its contributions are:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.25em,topsep=0.2em]
+\item A registration protocol in which creators commit before they disclose anything, the contract enforces a contest window, and a Byzantine quorum rule makes any two quorums share an honest verifier. We prove that conflicting works exclude each other and that earlier commitments win, verify the protocol with a model checker, and show by experiment that each ingredient is necessary.
+\item A similarity oracle that pools three kinds of evidence over all files of a project and turns them into one conformal p-value. Its false-positive rate is bounded at every registry size, and a guard protects the calibration against poisoning.
+\item An evaluation on 1,500 packages of the Python Package Index, on copies made by developers, on 355 programs plagiarized by people and on works rewritten by a language model, with JPlag and Dolos under the same protocol.
+\item An open implementation, whose contract is examined with scenario tests, property-based tests, mutation tests and static analysis, together with gas costs of three signature schemes.
+\end{enumerate}
+
+At a target false-positive rate of 2\%, the oracle flagged 1.4\% of independent packages on average when 400 packages were registered, whereas thresholds fixed in advance flagged 18.1\%. It detected 83\% of the programs plagiarized by people, compared with 42\% for Dolos and 19\% for JPlag. An accomplice who received a project from a corrupt verifier registered an edited copy first in all 50 trials without the contest window and in none with it. A registration costs about 364,000 gas. The manuscript also reports the system's limitations, notably short excerpts, template-based works and works that are stolen before their author commits to them.
+
+The manuscript addresses readers of \textit{Cluster Computing} who work on dependable distributed systems. Its core is a Byzantine quorum protocol whose safety holds under arbitrary message delay, checked with a model checker and attacked in experiments. The evaluation covers the behavior of the system as the registry grows, the cost of three signature schemes for quorums, and the latency of a consortium ledger with up to 100 validators. It continues the discussion of Byzantine fault tolerance and blockchain consensus in recent volumes of the journal.
+
+\textbf{Declarations}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.25em,topsep=0.2em]
+\item \emph{Prior work.} The manuscript extends a four-page white paper that we wrote as Team NFT Hunters for the Blockchain Olympiad in September 2024, cited as reference [19]. The white paper proposed registering technology projects as NFTs; it was not published in a journal or in conference proceedings. The registration protocol, the similarity oracle, the security analysis, the formal model, the implementation and all experiments are new in this manuscript.
+\item \emph{Originality.} The manuscript has not been published and is not under consideration by any other journal or conference. A preprint version is publicly available in the project's GitHub repository.
+\item \emph{Use of artificial intelligence.} As stated in Section 7.1 and in the declarations, the AI system Claude (Anthropic) was used to write and test the software, run the experiments, produce the figures and tables, search and check the literature, and draft and edit the text. We have reviewed the entire manuscript and take full responsibility for its content.
+\item \emph{Funding and competing interests.} This research received no specific funding, and the authors declare no competing interests.
+\item \emph{Author contributions.} The statement is part of the declarations in the manuscript.
+\item \emph{Data and code.} The source code, formal model, tests, experiment scripts and raw results are available at \href{https://github.com/labibibnmuzahid/OutShine}{\nolinkurl{github.com/labibibnmuzahid/OutShine}} and as supplementary material. All data sets used are publicly available. The supplementary material contains additional experiments and complete tables.
+\end{itemize}
+
+Correspondence about the manuscript should be addressed to the corresponding author, Labib Ibn Muzahid, at \href{mailto:muzli-29@rhodes.edu}{\mbox{muzli-29@rhodes.edu}}.
+
+Thank you for considering our submission.
+
+Sincerely,
+
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}@{\hspace{0.06\textwidth}}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+Labib Ibn Muzahid & Abdullah Al Junayed\\[0.15em]
+\small Rhodes College, Memphis, TN, USA &
+\small Department of Mechanical Engineering, International University of Business Agriculture and Technology (IUBAT), Dhaka, Bangladesh\\
+\end{tabular}
+
+\end{document}

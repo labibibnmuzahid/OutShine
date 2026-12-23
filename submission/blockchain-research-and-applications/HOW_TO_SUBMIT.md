@@ -1,5 +1,7 @@
 # Submitting to *Blockchain: Research and Applications*
 
+> This journal is the **fallback**. The paper goes to *Cluster Computing* first (`../cluster-computing/`). Submit here only after a rejection there, never at the same time.
+
 Everything in this folder is formatted for this journal. Zhejiang University Press pays the publication charge for accepted articles, so the authors pay nothing. Check the [fee page](https://www.sciencedirect.com/journal/blockchain-research-and-applications/publish/open-access-options) once more on the day you submit.
 
 ## Before you submit

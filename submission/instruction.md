@@ -105,7 +105,8 @@ All files are in the public repository https://github.com/labibibnmuzahid/OutShi
 
 | File | Use | Direct link |
 |---|---|---|
-| Files for Blockchain: Research and Applications | Task A | https://github.com/labibibnmuzahid/OutShine/tree/main/submission/blockchain-research-and-applications |
+| Files for Cluster Computing | Task A | https://github.com/labibibnmuzahid/OutShine/tree/main/submission/cluster-computing |
+| Files for Blockchain: Research and Applications | only after a rejection | https://github.com/labibibnmuzahid/OutShine/tree/main/submission/blockchain-research-and-applications |
 | Manuscript PDF (19 pages) | Task B | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/paper/outshine_ieee_access.pdf |
 | Supplementary material, PDF | Task B | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/paper/outshine_supplement.pdf |
 | Cover letter for IEEE Access, text | fallback only | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/submission/cover_letter.txt |
@@ -119,10 +120,10 @@ If you cannot open a link, ask the user to upload the file. Do not work from mem
 
 ## 3. Tasks
 
-### Task A: submit the manuscript to Blockchain: Research and Applications
+### Task A: submit the manuscript to Cluster Computing (Springer)
 
-This is an open-access journal of Zhejiang University Press, published by Elsevier. The publisher pays the article charge, so the
-authors must not be charged. If any page asks for a payment, stop and tell the user.
+Cluster Computing is a hybrid journal. On the subscription route the authors pay nothing. If any page asks for a payment or for a
+choice between subscription and open access, stop and ask the user. The user wants the **subscription** route.
 
 First ask the user to confirm each item below, and stop until every one is confirmed:
 
@@ -133,12 +134,11 @@ First ask the user to confirm each item below, and stop until every one is confi
 
 Then:
 
-1. Read https://github.com/labibibnmuzahid/OutShine/blob/main/submission/blockchain-research-and-applications/HOW_TO_SUBMIT.md
+1. Read https://github.com/labibibnmuzahid/OutShine/blob/main/submission/cluster-computing/HOW_TO_SUBMIT.md
    and follow its section "Steps". It lists every file to upload.
-2. Take the files from the folder `submission/blockchain-research-and-applications/` of the repository. Do not upload the graphical
-   abstract to this journal.
-3. If the form allows only six keywords, use: smart contracts; plagiarism detection; software similarity; conformal prediction;
-   Byzantine quorum; commit–reveal scheme.
+2. Take the files from the folder `submission/cluster-computing/` of the repository. Use the title, the abstract and the keywords
+   printed in `Manuscript.pdf`, not those in Section 1: this journal allows at most 150 words and six keywords.
+3. Enter the author contributions and the competing interests in the form, copied from the last page of `Manuscript.pdf`.
 4. Show the user the PDF proof that the site builds, and press the final button only after they approve.
 5. Report the manuscript number and the date of submission to the user.
 

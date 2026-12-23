@@ -251,19 +251,40 @@ def supplement():
     yield f"Between {pct(o['min'], 0)}\\% and {pct(o['max'], 0)}\\% of the word triples of a story and between {pct(q['min'], 0)}\\% and {pct(q['max'], 0)}\\% of the lines of a module"
 
 
+def cluster():
+    """The version for Cluster Computing: other abstract, and a passage on the latency of a consortium ledger."""
+    code = load("exp6_scale.json")["divisions"]
+    fpr = lambda k: pct(code[k]["project_fpr"][-1]["mean"])
+    x, people = load("exp11_llm.json"), load("exp7_tools.json")["irplag"]["results"]["oracle"]["tpr"]
+    (story,) = x["results"]["text"].values()
+    yield (f"With 400 registered Python packages and a 2\\% target, it flagged {fpr('pooled_recalibrated')}\\% of independent packages on average; fixed thresholds flagged {fpr('pooled_fixed')}\\%. "
+           f"It detected {pct(people, 0)}\\% of 355 programs plagiarized by people, but only {pct(story['oracle']['splits@0.02']['tpr_mean'], 0)}\\% of news stories rewritten by a language model")
+    d = load("exp3_consensus.json")
+    row = {(r_["dissemination"], r_["n"]): r_ for r_ in d["pbft"] if r_["scenario"] == "global" and r_["block_txs"] == 500}
+    ms = lambda k: num(row[k]["latency_ms_p50"])
+    yield f"is final after {ms(('direct', 31))}\\,ms if the leader sends it to every validator directly, and after {ms(('gossip', 31))}\\,ms"
+    yield f"direct dissemination needs {ms(('direct', 100))}\\,ms and the mesh {ms(('gossip', 100))}\\,ms, at the price of six times the traffic"
+    assert round(row["gossip", 100]["megabytes"] / row["direct", 100]["megabytes"]) == 6
+    f = {(r_["n"], r_["crashed"]): num(r_["latency_ms_p50"]) for r_ in d["faults"] if r_["committed_fraction"] == 1}
+    yield f"If five of 16 validators have crashed, the latency grows from {f[16, 0]}\\,ms to {f[16, 5]}\\,ms"
+    abstract = ("the oracle flagged ", "all 21 program modules, but only")
+    yield from (e for e in fragments() if not e.startswith(abstract) or "pooled score" in e or "compared with" in e)
+
+
 def main():
     norm = lambda s: re.sub(r"\s+", " ", s)
     bad = 0
-    bcra = "../submission/blockchain-research-and-applications/latex_source/"
+    bcra, springer = ("../submission/" + j + "/latex_source/" for j in ("blockchain-research-and-applications", "cluster-computing"))
     for name, entries in (("outshine_ieee_access.tex", fragments()), ("outshine_supplement.tex", supplement()),
-                          (bcra + "manuscript.tex", fragments()), (bcra + "supplement.tex", supplement())):
+                          (bcra + "manuscript.tex", fragments()), (bcra + "supplement.tex", supplement()),
+                          (springer + "manuscript.tex", cluster()), (springer + "supplement.tex", supplement())):
         tex, missing, n = norm((HERE / name).read_text()), 0, 0
         for f in entries:
             n += 1
             if norm(f) not in tex:
                 missing += 1
                 print("NOT FOUND:", f)
-        print(f"{name.split('/')[-1]}: {n - missing} of {n} fragments found")
+        print(f"{name.removeprefix('../submission/')}: {n - missing} of {n} fragments found")
         bad += missing
     return bad
 

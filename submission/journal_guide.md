@@ -6,9 +6,11 @@ Prepared on 21 December 2026 and updated on 23 December 2026 for Labib Ibn Muzah
 
 ---
 
-## Chosen journal: Blockchain: Research and Applications
+## Chosen journal: Cluster Computing (Springer)
 
-The authors chose this journal on 23 December 2026: best fit, Scopus Q1, and free for the authors. All files are ready in [`blockchain-research-and-applications/`](blockchain-research-and-applications/), and [`HOW_TO_SUBMIT.md`](blockchain-research-and-applications/HOW_TO_SUBMIT.md) explains every step. The other journals below are fallbacks.
+The authors chose this journal on 23 December 2026: Springer, Q1 according to an index site, and free for the authors on the subscription route. All files are ready in [`cluster-computing/`](cluster-computing/), and [`HOW_TO_SUBMIT.md`](cluster-computing/HOW_TO_SUBMIT.md) explains every step.
+
+**First fallback: *Blockchain: Research and Applications*** (Elsevier), also free and also ready, in [`blockchain-research-and-applications/`](blockchain-research-and-applications/). Submit there only after a rejection by *Cluster Computing*. The other journals below come after that.
 
 ---
 
@@ -53,10 +55,10 @@ The white paper does not name a target journal. IEEE Access was the first plan b
 
 Checked on 23 December 2026 through web searches of the publishers' own sites. No waiver is needed for any of these, whatever country the authors are in. Look at each journal's fee page once more on the day of submission.
 
-| Order | Journal | Why it is free | Fit | Speed and selectivity | Ranking | Sources |
+| Fit | Journal | Why it is free | Fit | Speed and selectivity | Ranking | Sources |
 |---|---|---|---|---|---|---|
 | 1 | **Blockchain: Research and Applications** (Elsevier) | Open access; Zhejiang University Press pays the charge for every accepted article. The list price of US$1,600 appears on the same page; DOAJ lists no charge. | Best: blockchain methods, applications and security | Accepts 13–15%; 85–91 days to a decision after review | Scopus Q1; impact factor 5.6 | [fee page](https://www.sciencedirect.com/journal/blockchain-research-and-applications/publish/open-access-options), [DOAJ](https://doaj.org/toc/2666-9536), [insights](https://www.sciencedirect.com/journal/blockchain-research-and-applications/about/insights) |
-| 2 | **Cluster Computing** (Springer) | Hybrid: choose the subscription route after acceptance ("no APC charges apply") | Medium: distributed systems; it has published on smart contracts and blockchain. Lead with the protocol and the scaling results. | Median 25 days to the first decision | Q1 according to an index site; impact factor 5.5 (2025) | [journal](https://link.springer.com/journal/10586), [fees](https://link.springer.com/journal/10586/how-to-publish-with-us), [journalmetrics](https://www.journalmetrics.org/journal/cluster-computing-the-journal-of-networks-software-tools-and-applications) |
+| 2 | **Cluster Computing** (Springer) | Hybrid: choose the subscription route after acceptance ("no APC charges apply") | Good: distributed systems. Its 2026 volume contains several papers on Byzantine fault tolerance and blockchain consensus. Lead with the protocol and the scaling results. | Median 25 days to the first decision | Q1 according to an index site; impact factor 5.5 (2025) | [journal](https://link.springer.com/journal/10586), [fees](https://link.springer.com/journal/10586/how-to-publish-with-us), [journalmetrics](https://www.journalmetrics.org/journal/cluster-computing-the-journal-of-networks-software-tools-and-applications) |
 | 3 | **Journal of Information Security and Applications** (Elsevier) | Hybrid: no fee on the subscription route | Good: applied security. It does not consider purely formal work, so lead with the attacks and experiments. It does not take resubmissions of recently rejected articles. | Not found | Impact factor 3.7, CiteScore 10.0; quartile not confirmed | [guide](https://www.sciencedirect.com/journal/journal-of-information-security-and-applications/publish/guide-for-authors), [insights](https://www.sciencedirect.com/journal/journal-of-information-security-and-applications/about/insights) |
 | 4 | **Software Quality Journal** (Springer) | Hybrid: choose the subscription route | Weaker: needs a new focus on code-copy detection and testing | Median 12 days to the first decision | Scopus Q2; impact factor 2.4 (2025) | [journal](https://link.springer.com/journal/11219), [SCImago](https://www.scimagojr.com/journalsearch.php?q=20013&tip=sid) |
 | 5 | **Journal of Universal Computer Science** | No submission or publication fees; financed by universities | Good: it published the original JPlag article (reference [20]) | Accepts fewer than 16% | Q3–Q4, impact factor 1.0; Web of Science and Scopus | [aims](https://www.jucs.org/jucs_info/aims.html), [journal](https://lib.jucs.org/) |

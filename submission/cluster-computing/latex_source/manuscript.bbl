@@ -1,0 +1,1957 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{131}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Marlow and Dabbish}{2013}]{marlow2013activity}
+\begin{bchapter}
+\bauthor{\bsnm{Marlow}, \binits{J.}},
+\bauthor{\bsnm{Dabbish}, \binits{L.}}:
+\bctitle{Activity traces and signals in software developer recruitment and
+  hiring}.
+In: \bbtitle{Proc. 16th ACM Conf. Comput. Supported Cooperative Work (CSCW)},
+\bconflocation{San Antonio, TX, USA},
+pp. \bfpage{145}--\blpage{156}
+(\byear{2013}).
+\doiurl{10.1145/2441776.2441794}
+\end{bchapter}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Henle et~al.}{2019}]{henle2019resume}
+\begin{barticle}
+\bauthor{\bsnm{Henle}, \binits{C.A.}},
+\bauthor{\bsnm{Dineen}, \binits{B.R.}},
+\bauthor{\bsnm{Duffy}, \binits{M.K.}}:
+\batitle{Assessing intentional resume deception: {D}evelopment and nomological
+  network of a resume fraud measure}.
+\bjtitle{J. Bus. Psychol.}
+\bvolume{34}(\bissue{1}),
+\bfpage{87}--\blpage{106}
+(\byear{2019})
+\doiurl{10.1007/s10869-017-9527-4}
+\end{barticle}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{He et~al.}{2026}]{he2026fakestars}
+\begin{bchapter}
+\bauthor{\bsnm{He}, \binits{H.}},
+\bauthor{\bsnm{Yang}, \binits{H.}},
+\bauthor{\bsnm{Burckhardt}, \binits{P.}},
+\bauthor{\bsnm{Kapravelos}, \binits{A.}},
+\bauthor{\bsnm{Vasilescu}, \binits{B.}},
+\bauthor{\bsnm{K{\"a}stner}, \binits{C.}}:
+\bctitle{Six million (suspected) fake stars on {GitHub}: {A} growing spiral of
+  popularity contests, spams, and malware}.
+In: \bbtitle{Proc. IEEE/ACM 48th Int. Conf. Softw. Eng. (ICSE)},
+\bconflocation{Rio de Janeiro, Brazil}
+(\byear{2026}).
+\doiurl{10.1145/3744916.3764531} .
+\bcomment{arXiv:2412.13459}
+\end{bchapter}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Novak et~al.}{2019}]{novak2019source}
+\begin{barticle}
+\bauthor{\bsnm{Novak}, \binits{M.}},
+\bauthor{\bsnm{Joy}, \binits{M.}},
+\bauthor{\bsnm{Kermek}, \binits{D.}}:
+\batitle{Source-code similarity detection and detection tools used in academia:
+  {A} systematic review}.
+\bjtitle{ACM Trans. Comput. Educ.}
+\bvolume{19}(\bissue{3}),
+\bfpage{27}--\blpage{12737}
+(\byear{2019})
+\doiurl{10.1145/3313290}
+\end{barticle}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Folt{\'y}nek
+  et~al.}{2019}]{foltynek2019academic}
+\begin{barticle}
+\bauthor{\bsnm{Folt{\'y}nek}, \binits{T.}},
+\bauthor{\bsnm{Meuschke}, \binits{N.}},
+\bauthor{\bsnm{Gipp}, \binits{B.}}:
+\batitle{Academic plagiarism detection: {A} systematic literature review}.
+\bjtitle{ACM Comput. Surv.}
+\bvolume{52}(\bissue{6}),
+\bfpage{112}--\blpage{111242}
+(\byear{2019})
+\doiurl{10.1145/3345317}
+\end{barticle}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Park et~al.}{2026}]{park2026uncovering}
+\begin{barticle}
+\bauthor{\bsnm{Park}, \binits{S.}},
+\bauthor{\bsnm{Han}, \binits{S.}},
+\bauthor{\bsnm{Woo}, \binits{S.}}:
+\batitle{Uncovering similar but different packages in {PyPI} and potential
+  security threats}.
+\bjtitle{Proc. ACM Softw. Eng.}
+(\byear{2026})
+\doiurl{10.1145/3808217}
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Nakamoto}{2008}]{nakamoto2008bitcoin}
+\begin{botherref}
+\oauthor{\bsnm{Nakamoto}, \binits{S.}}:
+Bitcoin: {A} peer-to-peer electronic cash system.
+White paper
+(2008).
+\url{https://bitcoin.org/bitcoin.pdf}
+\end{botherref}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Wood}{2014}]{wood2014ethereum}
+\begin{botherref}
+\oauthor{\bsnm{Wood}, \binits{G.}}:
+Ethereum: {A} secure decentralised generalised transaction ledger.
+Ethereum Project Yellow Paper
+(2014).
+\url{https://ethereum.github.io/yellowpaper/paper.pdf}
+\end{botherref}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Bonneau et~al.}{2015}]{bonneau2015sok}
+\begin{bchapter}
+\bauthor{\bsnm{Bonneau}, \binits{J.}},
+\bauthor{\bsnm{Miller}, \binits{A.}},
+\bauthor{\bsnm{Clark}, \binits{J.}},
+\bauthor{\bsnm{Narayanan}, \binits{A.}},
+\bauthor{\bsnm{Kroll}, \binits{J.A.}},
+\bauthor{\bsnm{Felten}, \binits{E.W.}}:
+\bctitle{{SoK}: {R}esearch perspectives and challenges for {Bitcoin} and
+  cryptocurrencies}.
+In: \bbtitle{Proc. IEEE Symp. Secur. Privacy (S\&P)},
+\bconflocation{San Jose, CA, USA},
+pp. \bfpage{104}--\blpage{121}
+(\byear{2015}).
+\doiurl{10.1109/SP.2015.14}
+\end{bchapter}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Gipp et~al.}{2015}]{gipp2015decentralized}
+\begin{bchapter}
+\bauthor{\bsnm{Gipp}, \binits{B.}},
+\bauthor{\bsnm{Meuschke}, \binits{N.}},
+\bauthor{\bsnm{Gernandt}, \binits{A.}}:
+\bctitle{Decentralized trusted timestamping using the crypto currency
+  {Bitcoin}}.
+In: \bbtitle{Proc. iConference},
+\bconflocation{Newport Beach, CA, USA}
+(\byear{2015}).
+\bcomment{arXiv:1502.04015}
+\end{bchapter}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Hepp et~al.}{2018}]{hepp2018originstamp}
+\begin{barticle}
+\bauthor{\bsnm{Hepp}, \binits{T.}},
+\bauthor{\bsnm{Schoenhals}, \binits{A.}},
+\bauthor{\bsnm{Gondek}, \binits{C.}},
+\bauthor{\bsnm{Gipp}, \binits{B.}}:
+\batitle{{OriginStamp}: {A} blockchain-backed system for decentralized trusted
+  timestamping}.
+\bjtitle{it -- Inf. Technol.}
+\bvolume{60}(\bissue{5--6}),
+\bfpage{273}--\blpage{281}
+(\byear{2018})
+\doiurl{10.1515/itit-2018-0020}
+\end{barticle}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Turkanovi{\'c}
+  et~al.}{2018}]{turkanovic2018eductx}
+\begin{barticle}
+\bauthor{\bsnm{Turkanovi{\'c}}, \binits{M.}},
+\bauthor{\bsnm{H{\"o}lbl}, \binits{M.}},
+\bauthor{\bsnm{Ko{\v{s}}i{\v{c}}}, \binits{K.}},
+\bauthor{\bsnm{Heri{\v{c}}ko}, \binits{M.}},
+\bauthor{\bsnm{Kami{\v{s}}ali{\'c}}, \binits{A.}}:
+\batitle{{EduCTX}: {A} blockchain-based higher education credit platform}.
+\bjtitle{IEEE Access}
+\bvolume{6},
+\bfpage{5112}--\blpage{5127}
+(\byear{2018})
+\doiurl{10.1109/ACCESS.2018.2789929}
+\end{barticle}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Grech and
+  Camilleri}{2017}]{grech2017blockchain}
+\begin{botherref}
+\oauthor{\bsnm{Grech}, \binits{A.}},
+\oauthor{\bsnm{Camilleri}, \binits{A.F.}}:
+Blockchain in education.
+JRC Science for Policy Report EUR 28778 EN,
+Publications Office of the European Union,
+Luxembourg
+(2017).
+\doiurl{10.2760/60649}
+\end{botherref}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Rustemi et~al.}{2023}]{rustemi2023systematic}
+\begin{barticle}
+\bauthor{\bsnm{Rustemi}, \binits{A.}},
+\bauthor{\bsnm{Dalipi}, \binits{F.}},
+\bauthor{\bsnm{Atanasovski}, \binits{V.}},
+\bauthor{\bsnm{Risteski}, \binits{A.}}:
+\batitle{A systematic literature review on blockchain-based systems for
+  academic certificate verification}.
+\bjtitle{IEEE Access}
+\bvolume{11},
+\bfpage{64679}--\blpage{64696}
+(\byear{2023})
+\doiurl{10.1109/ACCESS.2023.3289598}
+\end{barticle}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Savelyev}{2018}]{savelyev2018copyright}
+\begin{barticle}
+\bauthor{\bsnm{Savelyev}, \binits{A.}}:
+\batitle{Copyright in the blockchain era: {P}romises and challenges}.
+\bjtitle{Comput. Law Secur. Rev.}
+\bvolume{34}(\bissue{3}),
+\bfpage{550}--\blpage{561}
+(\byear{2018})
+\end{barticle}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Xiao et~al.}{2020}]{xiao2020blockchain}
+\begin{barticle}
+\bauthor{\bsnm{Xiao}, \binits{L.}},
+\bauthor{\bsnm{Huang}, \binits{W.}},
+\bauthor{\bsnm{Xie}, \binits{Y.}},
+\bauthor{\bsnm{Xiao}, \binits{W.}},
+\bauthor{\bsnm{Li}, \binits{K.-C.}}:
+\batitle{A blockchain-based traceable {IP} copyright protection algorithm}.
+\bjtitle{IEEE Access}
+\bvolume{8},
+\bfpage{49532}--\blpage{49542}
+(\byear{2020})
+\doiurl{10.1109/ACCESS.2020.2969990}
+\end{barticle}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Jing et~al.}{2021}]{jing2021blockchain}
+\begin{barticle}
+\bauthor{\bsnm{Jing}, \binits{N.}},
+\bauthor{\bsnm{Liu}, \binits{Q.}},
+\bauthor{\bsnm{Sugumaran}, \binits{V.}}:
+\batitle{A blockchain-based code copyright management system}.
+\bjtitle{Inf. Process. Manage.}
+\bvolume{58}(\bissue{3}),
+\bfpage{102518}
+(\byear{2021})
+\doiurl{10.1016/j.ipm.2021.102518}
+\end{barticle}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2020}]{chen2020dcdchain}
+\begin{botherref}
+\oauthor{\bsnm{Chen}, \binits{Z.}},
+\oauthor{\bsnm{Wang}, \binits{Y.}},
+\oauthor{\bsnm{Ni}, \binits{T.}},
+\oauthor{\bsnm{Zhong}, \binits{H.}}:
+{DCDChain}: {A} credible architecture of digital copyright detection based on
+  blockchain.
+arXiv:2010.01235
+(2020)
+\end{botherref}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Muzahid and
+  Junayed}{2024}]{muzahid2024outshine}
+\begin{botherref}
+\oauthor{\bsnm{Muzahid}, \binits{L.I.}},
+\oauthor{\bsnm{Junayed}, \binits{A.A.}}:
+Solving technology project theft through {OutShine}.
+White paper, Team NFT Hunters, submitted to the Blockchain Olympiad
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Prechelt et~al.}{2002}]{prechelt2002jplag}
+\begin{barticle}
+\bauthor{\bsnm{Prechelt}, \binits{L.}},
+\bauthor{\bsnm{Malpohl}, \binits{G.}},
+\bauthor{\bsnm{Philippsen}, \binits{M.}}:
+\batitle{Finding plagiarisms among a set of programs with {JPlag}}.
+\bjtitle{J. Universal Comput. Sci.}
+\bvolume{8}(\bissue{11}),
+\bfpage{1016}--\blpage{1038}
+(\byear{2002})
+\doiurl{10.3217/jucs-008-11-1016}
+\end{barticle}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Maertens et~al.}{2022}]{maertens2022dolos}
+\begin{barticle}
+\bauthor{\bsnm{Maertens}, \binits{R.}},
+\bauthor{\bsnm{Petegem}, \binits{C.V.}},
+\bauthor{\bsnm{Strijbol}, \binits{N.}},
+\bauthor{\bsnm{Baeyens}, \binits{T.}},
+\bauthor{\bsnm{Jacobs}, \binits{A.C.}},
+\bauthor{\bsnm{Dawyndt}, \binits{P.}},
+\bauthor{\bsnm{Mesuere}, \binits{B.}}:
+\batitle{Dolos: {L}anguage-agnostic plagiarism detection in source code}.
+\bjtitle{J. Comput. Assist. Learn.}
+\bvolume{38}(\bissue{4}),
+\bfpage{1046}--\blpage{1061}
+(\byear{2022})
+\doiurl{10.1111/jcal.12662}
+\end{barticle}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{}{1979}]{berne1886}
+\begin{botherref}
+Berne Convention for the Protection of Literary and Artistic Works (as amended
+  on {September} 28, 1979).
+World Intellectual Property Organization
+(1979).
+\url{https://www.wipo.int/treaties/en/ip/berne/}
+\end{botherref}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{{Government of the People's Republic of
+  Bangladesh}}{2023}]{bdcopyright2023}
+\begin{botherref}
+\oauthor{\bsnm{{Government of the People's Republic of Bangladesh}}}:
+Copyright Act, 2023.
+Bangladesh Gazette,
+Dhaka, Bangladesh
+(2023)
+\end{botherref}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Karnalim et~al.}{2019}]{karnalim2019source}
+\begin{barticle}
+\bauthor{\bsnm{Karnalim}, \binits{O.}},
+\bauthor{\bsnm{Budi}, \binits{S.}},
+\bauthor{\bsnm{Toba}, \binits{H.}},
+\bauthor{\bsnm{Joy}, \binits{M.}}:
+\batitle{Source code plagiarism detection in academia with information
+  retrieval: {D}ataset and the observation}.
+\bjtitle{Inform. Educ.}
+\bvolume{18}(\bissue{2}),
+\bfpage{321}--\blpage{344}
+(\byear{2019})
+\doiurl{10.15388/infedu.2019.15}
+\end{barticle}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Haber and Stornetta}{1991}]{haber1991time}
+\begin{barticle}
+\bauthor{\bsnm{Haber}, \binits{S.}},
+\bauthor{\bsnm{Stornetta}, \binits{W.S.}}:
+\batitle{How to time-stamp a digital document}.
+\bjtitle{J. Cryptol.}
+\bvolume{3}(\bissue{2}),
+\bfpage{99}--\blpage{111}
+(\byear{1991})
+\doiurl{10.1007/BF00196791}
+\end{barticle}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Bayer et~al.}{1993}]{bayer1993improving}
+\begin{bchapter}
+\bauthor{\bsnm{Bayer}, \binits{D.}},
+\bauthor{\bsnm{Haber}, \binits{S.}},
+\bauthor{\bsnm{Stornetta}, \binits{W.S.}}:
+\bctitle{Improving the efficiency and reliability of digital time-stamping}.
+In: \bbtitle{Sequences {II}: {M}ethods in Communication, Security, and Computer
+  Science},
+pp. \bfpage{329}--\blpage{334}.
+\bpublisher{Springer},
+\blocation{New York, NY, USA}
+(\byear{1993}).
+\doiurl{10.1007/978-1-4613-9323-8_24}
+\end{bchapter}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{Laurie et~al.}{2013}]{rfc6962}
+\begin{botherref}
+\oauthor{\bsnm{Laurie}, \binits{B.}},
+\oauthor{\bsnm{Langley}, \binits{A.}},
+\oauthor{\bsnm{Kasper}, \binits{E.}}:
+Certificate transparency.
+RFC 6962,
+Internet Engineering Task Force
+(2013).
+\doiurl{10.17487/RFC6962}
+\end{botherref}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Laurie et~al.}{2021}]{rfc9162}
+\begin{botherref}
+\oauthor{\bsnm{Laurie}, \binits{B.}},
+\oauthor{\bsnm{Messeri}, \binits{E.}},
+\oauthor{\bsnm{Stradling}, \binits{R.}}:
+Certificate transparency version 2.0.
+RFC 9162,
+Internet Engineering Task Force
+(2021).
+\doiurl{10.17487/RFC9162}
+\end{botherref}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{Crosby and
+  Wallach}{2009}]{crosby2009efficient}
+\begin{bchapter}
+\bauthor{\bsnm{Crosby}, \binits{S.A.}},
+\bauthor{\bsnm{Wallach}, \binits{D.S.}}:
+\bctitle{Efficient data structures for tamper-evident logging}.
+In: \bbtitle{Proc. 18th USENIX Secur. Symp.},
+\bconflocation{Montreal, QC, Canada},
+pp. \bfpage{317}--\blpage{334}
+(\byear{2009})
+\end{bchapter}
+\endbibitem
+
+%%% 30
+\bibitem[\protect\citeauthoryear{{Blockcerts}}{2016}]{blockcerts2016}
+\begin{botherref}
+\oauthor{\bsnm{{Blockcerts}}}:
+Blockcerts: {T}he open standard for blockchain credentials
+(2016).
+\url{https://www.blockcerts.org}
+\end{botherref}
+\endbibitem
+
+%%% 31
+\bibitem[\protect\citeauthoryear{Alammary
+  et~al.}{2019}]{alammary2019blockchain}
+\begin{barticle}
+\bauthor{\bsnm{Alammary}, \binits{A.}},
+\bauthor{\bsnm{Alhazmi}, \binits{S.}},
+\bauthor{\bsnm{Almasri}, \binits{M.}},
+\bauthor{\bsnm{Gillani}, \binits{S.}}:
+\batitle{Blockchain-based applications in education: {A} systematic review}.
+\bjtitle{Appl. Sci.}
+\bvolume{9}(\bissue{12}),
+\bfpage{2400}
+(\byear{2019})
+\doiurl{10.3390/app9122400}
+\end{barticle}
+\endbibitem
+
+%%% 32
+\bibitem[\protect\citeauthoryear{{World Wide Web Consortium}}{2025}]{w3c2025vc}
+\begin{botherref}
+\oauthor{\bsnm{{World Wide Web Consortium}}}:
+Verifiable Credentials Data Model v2.0.
+W3C Recommendation
+(2025).
+\url{https://www.w3.org/TR/vc-data-model-2.0/}
+\end{botherref}
+\endbibitem
+
+%%% 33
+\bibitem[\protect\citeauthoryear{Weyl et~al.}{2022}]{weyl2022decentralized}
+\begin{botherref}
+\oauthor{\bsnm{Weyl}, \binits{E.G.}},
+\oauthor{\bsnm{Ohlhaver}, \binits{P.}},
+\oauthor{\bsnm{Buterin}, \binits{V.}}:
+Decentralized society: {F}inding {Web3}'s soul.
+SSRN Working Paper 4105763
+(2022).
+\doiurl{10.2139/ssrn.4105763}
+\end{botherref}
+\endbibitem
+
+%%% 34
+\bibitem[\protect\citeauthoryear{Daubensch{\"u}tz and Anders}{2022}]{erc5192}
+\begin{botherref}
+\oauthor{\bsnm{Daubensch{\"u}tz}, \binits{T.}},
+\oauthor{\bsnm{Anders}}:
+{ERC-5192}: {M}inimal soulbound {NFTs}.
+Ethereum Improvement Proposals, no. 5192
+(2022).
+\url{https://eips.ethereum.org/EIPS/eip-5192}
+\end{botherref}
+\endbibitem
+
+%%% 35
+\bibitem[\protect\citeauthoryear{Newman et~al.}{2022}]{newman2022sigstore}
+\begin{bchapter}
+\bauthor{\bsnm{Newman}, \binits{Z.}},
+\bauthor{\bsnm{Meyers}, \binits{J.S.}},
+\bauthor{\bsnm{Torres-Arias}, \binits{S.}}:
+\bctitle{Sigstore: {S}oftware signing for everybody}.
+In: \bbtitle{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)},
+\bconflocation{Los Angeles, CA, USA},
+pp. \bfpage{2353}--\blpage{2367}
+(\byear{2022}).
+\doiurl{10.1145/3548606.3560596}
+\end{bchapter}
+\endbibitem
+
+%%% 36
+\bibitem[\protect\citeauthoryear{Torres-Arias
+  et~al.}{2019}]{torresarias2019intoto}
+\begin{bchapter}
+\bauthor{\bsnm{Torres-Arias}, \binits{S.}},
+\bauthor{\bsnm{Afzali}, \binits{H.}},
+\bauthor{\bsnm{Kuppusamy}, \binits{T.K.}},
+\bauthor{\bsnm{Curtmola}, \binits{R.}},
+\bauthor{\bsnm{Cappos}, \binits{J.}}:
+\bctitle{in-toto: {P}roviding farm-to-table guarantees for bits and bytes}.
+In: \bbtitle{Proc. 28th USENIX Secur. Symp.},
+\bconflocation{Santa Clara, CA, USA},
+pp. \bfpage{1393}--\blpage{1410}
+(\byear{2019})
+\end{bchapter}
+\endbibitem
+
+%%% 37
+\bibitem[\protect\citeauthoryear{{Coalition for Content Provenance and
+  Authenticity}}{2025}]{c2pa2025}
+\begin{botherref}
+\oauthor{\bsnm{{Coalition for Content Provenance and Authenticity}}}:
+{C2PA} Technical Specification, Version 2.2
+(2025).
+\url{https://c2pa.org/specifications/specifications/2.2/index.html}
+\end{botherref}
+\endbibitem
+
+%%% 38
+\bibitem[\protect\citeauthoryear{Cosmo and
+  Zacchiroli}{2017}]{dicosmo2017software}
+\begin{bchapter}
+\bauthor{\bsnm{Cosmo}, \binits{R.D.}},
+\bauthor{\bsnm{Zacchiroli}, \binits{S.}}:
+\bctitle{Software {Heritage}: {W}hy and how to preserve software source code}.
+In: \bbtitle{Proc. 14th Int. Conf. Digit. Preservation (iPRES)},
+\bconflocation{Kyoto, Japan}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 39
+\bibitem[\protect\citeauthoryear{{ISO/IEC}}{2025}]{swhid2025}
+\begin{botherref}
+\oauthor{\bsnm{{ISO/IEC}}}:
+Information technology---{SoftWare Hash IDentifier} ({SWHID}) specification
+  {V1.2}.
+International Standard ISO/IEC 18670:2025
+(2025)
+\end{botherref}
+\endbibitem
+
+%%% 40
+\bibitem[\protect\citeauthoryear{Finck and Moscon}{2019}]{finck2019copyright}
+\begin{barticle}
+\bauthor{\bsnm{Finck}, \binits{M.}},
+\bauthor{\bsnm{Moscon}, \binits{V.}}:
+\batitle{Copyright law on blockchains: {B}etween new forms of rights
+  administration and digital rights management 2.0}.
+\bjtitle{IIC -- Int. Rev. Intellect. Prop. Compet. Law}
+\bvolume{50}(\bissue{1}),
+\bfpage{77}--\blpage{108}
+(\byear{2019})
+\doiurl{10.1007/s40319-018-00776-8}
+\end{barticle}
+\endbibitem
+
+%%% 41
+\bibitem[\protect\citeauthoryear{Bod{\'o} et~al.}{2018}]{bodo2018blockchain}
+\begin{barticle}
+\bauthor{\bsnm{Bod{\'o}}, \binits{B.}},
+\bauthor{\bsnm{Gervais}, \binits{D.}},
+\bauthor{\bsnm{Quintais}, \binits{J.P.}}:
+\batitle{Blockchain and smart contracts: {T}he missing link in copyright
+  licensing?}
+\bjtitle{Int. J. Law Inf. Technol.}
+\bvolume{26}(\bissue{4}),
+\bfpage{311}--\blpage{336}
+(\byear{2018})
+\doiurl{10.1093/ijlit/eay014}
+\end{barticle}
+\endbibitem
+
+%%% 42
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2021}]{wang2021nft}
+\begin{botherref}
+\oauthor{\bsnm{Wang}, \binits{Q.}},
+\oauthor{\bsnm{Li}, \binits{R.}},
+\oauthor{\bsnm{Wang}, \binits{Q.}},
+\oauthor{\bsnm{Chen}, \binits{S.}}:
+Non-fungible token ({NFT}): {O}verview, evaluation, opportunities and
+  challenges.
+arXiv:2105.07447
+(2021)
+\end{botherref}
+\endbibitem
+
+%%% 43
+\bibitem[\protect\citeauthoryear{Das et~al.}{2022}]{das2022understanding}
+\begin{bchapter}
+\bauthor{\bsnm{Das}, \binits{D.}},
+\bauthor{\bsnm{Bose}, \binits{P.}},
+\bauthor{\bsnm{Ruaro}, \binits{N.}},
+\bauthor{\bsnm{Kruegel}, \binits{C.}},
+\bauthor{\bsnm{Vigna}, \binits{G.}}:
+\bctitle{Understanding security issues in the {NFT} ecosystem}.
+In: \bbtitle{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)},
+\bconflocation{Los Angeles, CA, USA},
+pp. \bfpage{667}--\blpage{681}
+(\byear{2022}).
+\doiurl{10.1145/3548606.3559342}
+\end{bchapter}
+\endbibitem
+
+%%% 44
+\bibitem[\protect\citeauthoryear{{Story
+  Foundation}}{2025}]{story2025attestation}
+\begin{botherref}
+\oauthor{\bsnm{{Story Foundation}}}:
+Story Attestation Service
+(2025).
+\url{https://docs.story.foundation/concepts/story-attestation-service}
+\end{botherref}
+\endbibitem
+
+%%% 45
+\bibitem[\protect\citeauthoryear{Daian et~al.}{2020}]{daian2020flash}
+\begin{bchapter}
+\bauthor{\bsnm{Daian}, \binits{P.}},
+\bauthor{\bsnm{Goldfeder}, \binits{S.}},
+\bauthor{\bsnm{Kell}, \binits{T.}},
+\bauthor{\bsnm{Li}, \binits{Y.}},
+\bauthor{\bsnm{Zhao}, \binits{X.}},
+\bauthor{\bsnm{Bentov}, \binits{I.}},
+\bauthor{\bsnm{Breidenbach}, \binits{L.}},
+\bauthor{\bsnm{Juels}, \binits{A.}}:
+\bctitle{Flash {Boys} 2.0: {F}rontrunning in decentralized exchanges, miner
+  extractable value, and consensus instability}.
+In: \bbtitle{Proc. IEEE Symp. Secur. Privacy (S\&P)},
+\bconflocation{San Francisco, CA, USA},
+pp. \bfpage{910}--\blpage{927}
+(\byear{2020}).
+\doiurl{10.1109/SP40000.2020.00040}
+\end{bchapter}
+\endbibitem
+
+%%% 46
+\bibitem[\protect\citeauthoryear{Eskandari et~al.}{2020}]{eskandari2019sok}
+\begin{bchapter}
+\bauthor{\bsnm{Eskandari}, \binits{S.}},
+\bauthor{\bsnm{Moosavi}, \binits{S.}},
+\bauthor{\bsnm{Clark}, \binits{J.}}:
+\bctitle{{SoK}: {T}ransparent dishonesty: {F}ront-running attacks on
+  blockchain}.
+In: \bbtitle{Financial Cryptography and Data Security (FC 2019 Workshops)}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{11599},
+pp. \bfpage{170}--\blpage{189}.
+\bpublisher{Springer},
+\blocation{Cham}
+(\byear{2020}).
+\doiurl{10.1007/978-3-030-43725-1_13}
+\end{bchapter}
+\endbibitem
+
+%%% 47
+\bibitem[\protect\citeauthoryear{Blum}{1983}]{blum1983coin}
+\begin{barticle}
+\bauthor{\bsnm{Blum}, \binits{M.}}:
+\batitle{Coin flipping by telephone: {A} protocol for solving impossible
+  problems}.
+\bjtitle{ACM SIGACT News}
+\bvolume{15}(\bissue{1}),
+\bfpage{23}--\blpage{27}
+(\byear{1983})
+\doiurl{10.1145/1008908.1008911}
+\end{barticle}
+\endbibitem
+
+%%% 48
+\bibitem[\protect\citeauthoryear{Breidenbach
+  et~al.}{2018}]{breidenbach2018hydra}
+\begin{bchapter}
+\bauthor{\bsnm{Breidenbach}, \binits{L.}},
+\bauthor{\bsnm{Daian}, \binits{P.}},
+\bauthor{\bsnm{Tram{\`e}r}, \binits{F.}},
+\bauthor{\bsnm{Juels}, \binits{A.}}:
+\bctitle{Enter the {Hydra}: {T}owards principled bug bounties and
+  exploit-resistant smart contracts}.
+In: \bbtitle{Proc. 27th USENIX Secur. Symp.},
+pp. \bfpage{1335}--\blpage{1352}
+(\byear{2018})
+\end{bchapter}
+\endbibitem
+
+%%% 49
+\bibitem[\protect\citeauthoryear{Kelkar et~al.}{2020}]{kelkar2020order}
+\begin{bchapter}
+\bauthor{\bsnm{Kelkar}, \binits{M.}},
+\bauthor{\bsnm{Zhang}, \binits{F.}},
+\bauthor{\bsnm{Goldfeder}, \binits{S.}},
+\bauthor{\bsnm{Juels}, \binits{A.}}:
+\bctitle{Order-fairness for {Byzantine} consensus}.
+In: \bbtitle{Proc. Adv. Cryptol. (CRYPTO)}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{12172},
+pp. \bfpage{451}--\blpage{480}
+(\byear{2020}).
+\doiurl{10.1007/978-3-030-56877-1_16}
+\end{bchapter}
+\endbibitem
+
+%%% 50
+\bibitem[\protect\citeauthoryear{Malkhi and Reiter}{1998}]{malkhi1998byzantine}
+\begin{barticle}
+\bauthor{\bsnm{Malkhi}, \binits{D.}},
+\bauthor{\bsnm{Reiter}, \binits{M.}}:
+\batitle{Byzantine quorum systems}.
+\bjtitle{Distrib. Comput.}
+\bvolume{11}(\bissue{4}),
+\bfpage{203}--\blpage{213}
+(\byear{1998})
+\doiurl{10.1007/s004460050050}
+\end{barticle}
+\endbibitem
+
+%%% 51
+\bibitem[\protect\citeauthoryear{Castro and Liskov}{1999}]{castro1999pbft}
+\begin{bchapter}
+\bauthor{\bsnm{Castro}, \binits{M.}},
+\bauthor{\bsnm{Liskov}, \binits{B.}}:
+\bctitle{Practical {Byzantine} fault tolerance}.
+In: \bbtitle{Proc. 3rd USENIX Symp. Operating Syst. Design Implement. (OSDI)},
+\bconflocation{New Orleans, LA, USA},
+pp. \bfpage{173}--\blpage{186}
+(\byear{1999})
+\end{bchapter}
+\endbibitem
+
+%%% 52
+\bibitem[\protect\citeauthoryear{Yin et~al.}{2019}]{yin2019hotstuff}
+\begin{bchapter}
+\bauthor{\bsnm{Yin}, \binits{M.}},
+\bauthor{\bsnm{Malkhi}, \binits{D.}},
+\bauthor{\bsnm{Reiter}, \binits{M.K.}},
+\bauthor{\bsnm{Gueta}, \binits{G.G.}},
+\bauthor{\bsnm{Abraham}, \binits{I.}}:
+\bctitle{{HotStuff}: {BFT} consensus with linearity and responsiveness}.
+In: \bbtitle{Proc. ACM Symp. Princ. Distrib. Comput. (PODC)},
+\bconflocation{Toronto, ON, Canada},
+pp. \bfpage{347}--\blpage{356}
+(\byear{2019}).
+\doiurl{10.1145/3293611.3331591}
+\end{bchapter}
+\endbibitem
+
+%%% 53
+\bibitem[\protect\citeauthoryear{Luu et~al.}{2015}]{luu2015demystifying}
+\begin{bchapter}
+\bauthor{\bsnm{Luu}, \binits{L.}},
+\bauthor{\bsnm{Teutsch}, \binits{J.}},
+\bauthor{\bsnm{Kulkarni}, \binits{R.}},
+\bauthor{\bsnm{Saxena}, \binits{P.}}:
+\bctitle{Demystifying incentives in the consensus computer}.
+In: \bbtitle{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)},
+pp. \bfpage{706}--\blpage{719}
+(\byear{2015})
+\end{bchapter}
+\endbibitem
+
+%%% 54
+\bibitem[\protect\citeauthoryear{Al-Breiki
+  et~al.}{2020}]{albreiki2020trustworthy}
+\begin{barticle}
+\bauthor{\bsnm{Al-Breiki}, \binits{H.}},
+\bauthor{\bsnm{Rehman}, \binits{M.H.U.}},
+\bauthor{\bsnm{Salah}, \binits{K.}},
+\bauthor{\bsnm{Svetinovic}, \binits{D.}}:
+\batitle{Trustworthy blockchain oracles: {R}eview, comparison, and open
+  research challenges}.
+\bjtitle{IEEE Access}
+\bvolume{8},
+\bfpage{85675}--\blpage{85685}
+(\byear{2020})
+\doiurl{10.1109/ACCESS.2020.2992698}
+\end{barticle}
+\endbibitem
+
+%%% 55
+\bibitem[\protect\citeauthoryear{Eskandari et~al.}{2021}]{eskandari2021oracles}
+\begin{bchapter}
+\bauthor{\bsnm{Eskandari}, \binits{S.}},
+\bauthor{\bsnm{Salehi}, \binits{M.}},
+\bauthor{\bsnm{Gu}, \binits{W.C.}},
+\bauthor{\bsnm{Clark}, \binits{J.}}:
+\bctitle{{SoK}: {O}racles from the ground truth to market manipulation}.
+In: \bbtitle{Proc. 3rd ACM Conf. Adv. Financial Technol. (AFT)},
+pp. \bfpage{127}--\blpage{141}
+(\byear{2021}).
+\doiurl{10.1145/3479722.3480994}
+\end{bchapter}
+\endbibitem
+
+%%% 56
+\bibitem[\protect\citeauthoryear{Atzei et~al.}{2017}]{atzei2017survey}
+\begin{bchapter}
+\bauthor{\bsnm{Atzei}, \binits{N.}},
+\bauthor{\bsnm{Bartoletti}, \binits{M.}},
+\bauthor{\bsnm{Cimoli}, \binits{T.}}:
+\bctitle{A survey of attacks on {Ethereum} smart contracts ({SoK})}.
+In: \bbtitle{Principles of Security and Trust (POST 2017)}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{10204},
+pp. \bfpage{164}--\blpage{186}.
+\bpublisher{Springer},
+\blocation{Berlin, Heidelberg}
+(\byear{2017}).
+\doiurl{10.1007/978-3-662-54455-6_8}
+\end{bchapter}
+\endbibitem
+
+%%% 57
+\bibitem[\protect\citeauthoryear{Luu et~al.}{2016}]{luu2016making}
+\begin{bchapter}
+\bauthor{\bsnm{Luu}, \binits{L.}},
+\bauthor{\bsnm{Chu}, \binits{D.-H.}},
+\bauthor{\bsnm{Olickel}, \binits{H.}},
+\bauthor{\bsnm{Saxena}, \binits{P.}},
+\bauthor{\bsnm{Hobor}, \binits{A.}}:
+\bctitle{Making smart contracts smarter}.
+In: \bbtitle{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)},
+\bconflocation{Vienna, Austria},
+pp. \bfpage{254}--\blpage{269}
+(\byear{2016}).
+\doiurl{10.1145/2976749.2978309}
+\end{bchapter}
+\endbibitem
+
+%%% 58
+\bibitem[\protect\citeauthoryear{Boneh et~al.}{2018}]{boneh2018compact}
+\begin{bchapter}
+\bauthor{\bsnm{Boneh}, \binits{D.}},
+\bauthor{\bsnm{Drijvers}, \binits{M.}},
+\bauthor{\bsnm{Neven}, \binits{G.}}:
+\bctitle{Compact multi-signatures for smaller blockchains}.
+In: \bbtitle{Proc. Adv. Cryptol. (ASIACRYPT)}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{11273},
+pp. \bfpage{435}--\blpage{464}
+(\byear{2018}).
+\doiurl{10.1007/978-3-030-03329-3_15}
+\end{bchapter}
+\endbibitem
+
+%%% 59
+\bibitem[\protect\citeauthoryear{Komlo and Goldberg}{2021}]{komlo2021frost}
+\begin{bchapter}
+\bauthor{\bsnm{Komlo}, \binits{C.}},
+\bauthor{\bsnm{Goldberg}, \binits{I.}}:
+\bctitle{{FROST}: {F}lexible round-optimized {Schnorr} threshold signatures}.
+In: \bbtitle{Selected Areas in Cryptography (SAC 2020)}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{12804},
+pp. \bfpage{34}--\blpage{65}.
+\bpublisher{Springer},
+\blocation{Cham}
+(\byear{2021}).
+\doiurl{10.1007/978-3-030-81652-0_2}
+\end{bchapter}
+\endbibitem
+
+%%% 60
+\bibitem[\protect\citeauthoryear{Connolly et~al.}{2024}]{rfc9591}
+\begin{botherref}
+\oauthor{\bsnm{Connolly}, \binits{D.}},
+\oauthor{\bsnm{Komlo}, \binits{C.}},
+\oauthor{\bsnm{Goldberg}, \binits{I.}},
+\oauthor{\bsnm{Wood}, \binits{C.A.}}:
+The flexible round-optimized {Schnorr} threshold ({FROST}) protocol for
+  two-round {Schnorr} signatures.
+RFC 9591,
+Internet Research Task Force
+(2024).
+\doiurl{10.17487/RFC9591}
+\end{botherref}
+\endbibitem
+
+%%% 61
+\bibitem[\protect\citeauthoryear{Boneh and Komlo}{2022}]{boneh2022tapa}
+\begin{bchapter}
+\bauthor{\bsnm{Boneh}, \binits{D.}},
+\bauthor{\bsnm{Komlo}, \binits{C.}}:
+\bctitle{Threshold signatures with private accountability}.
+In: \bbtitle{Proc. Adv. Cryptol. (CRYPTO)}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{13510},
+pp. \bfpage{551}--\blpage{581}
+(\byear{2022}).
+\doiurl{10.1007/978-3-031-15985-5_19}
+\end{bchapter}
+\endbibitem
+
+%%% 62
+\bibitem[\protect\citeauthoryear{Roy and Cordy}{2007}]{roy2007survey}
+\begin{botherref}
+\oauthor{\bsnm{Roy}, \binits{C.K.}},
+\oauthor{\bsnm{Cordy}, \binits{J.R.}}:
+A survey on software clone detection research.
+Technical Report 2007-541,
+School of Computing, Queen's University,
+Kingston, ON, Canada
+(2007)
+\end{botherref}
+\endbibitem
+
+%%% 63
+\bibitem[\protect\citeauthoryear{Roy et~al.}{2009}]{roy2009comparison}
+\begin{barticle}
+\bauthor{\bsnm{Roy}, \binits{C.K.}},
+\bauthor{\bsnm{Cordy}, \binits{J.R.}},
+\bauthor{\bsnm{Koschke}, \binits{R.}}:
+\batitle{Comparison and evaluation of code clone detection techniques and
+  tools: {A} qualitative approach}.
+\bjtitle{Sci. Comput. Program.}
+\bvolume{74}(\bissue{7}),
+\bfpage{470}--\blpage{495}
+(\byear{2009})
+\doiurl{10.1016/j.scico.2009.02.007}
+\end{barticle}
+\endbibitem
+
+%%% 64
+\bibitem[\protect\citeauthoryear{Faidhi and
+  Robinson}{1987}]{faidhi1987empirical}
+\begin{barticle}
+\bauthor{\bsnm{Faidhi}, \binits{J.A.W.}},
+\bauthor{\bsnm{Robinson}, \binits{S.K.}}:
+\batitle{An empirical approach for detecting program similarity and plagiarism
+  within a university programming environment}.
+\bjtitle{Comput. Educ.}
+\bvolume{11}(\bissue{1}),
+\bfpage{11}--\blpage{19}
+(\byear{1987})
+\end{barticle}
+\endbibitem
+
+%%% 65
+\bibitem[\protect\citeauthoryear{Schleimer
+  et~al.}{2003}]{schleimer2003winnowing}
+\begin{bchapter}
+\bauthor{\bsnm{Schleimer}, \binits{S.}},
+\bauthor{\bsnm{Wilkerson}, \binits{D.S.}},
+\bauthor{\bsnm{Aiken}, \binits{A.}}:
+\bctitle{Winnowing: {L}ocal algorithms for document fingerprinting}.
+In: \bbtitle{Proc. ACM SIGMOD Int. Conf. Manage. Data},
+\bconflocation{San Diego, CA, USA},
+pp. \bfpage{76}--\blpage{85}
+(\byear{2003}).
+\doiurl{10.1145/872757.872770}
+\end{bchapter}
+\endbibitem
+
+%%% 66
+\bibitem[\protect\citeauthoryear{Sa{\u{g}}lam
+  et~al.}{2024}]{saglam2024detecting}
+\begin{bchapter}
+\bauthor{\bsnm{Sa{\u{g}}lam}, \binits{T.}},
+\bauthor{\bsnm{Br{\"o}del}, \binits{M.}},
+\bauthor{\bsnm{Schmid}, \binits{L.}},
+\bauthor{\bsnm{Hahner}, \binits{S.}}:
+\bctitle{Detecting automatic software plagiarism via token sequence
+  normalization}.
+In: \bbtitle{Proc. IEEE/ACM 46th Int. Conf. Softw. Eng. (ICSE)},
+pp. \bfpage{1}--\blpage{13}
+(\byear{2024}).
+\doiurl{10.1145/3597503.3639192}
+\end{bchapter}
+\endbibitem
+
+%%% 67
+\bibitem[\protect\citeauthoryear{Sa{\u{g}}lam and
+  Schmid}{2025}]{saglam2025evaluating}
+\begin{botherref}
+\oauthor{\bsnm{Sa{\u{g}}lam}, \binits{T.}},
+\oauthor{\bsnm{Schmid}, \binits{L.}}:
+Evaluating software plagiarism detection in the age of {AI}: {A}utomated
+  obfuscation and lessons for academic integrity.
+arXiv:2505.20158
+(2025)
+\end{botherref}
+\endbibitem
+
+%%% 68
+\bibitem[\protect\citeauthoryear{Maisch et~al.}{2026}]{maisch2026same}
+\begin{bchapter}
+\bauthor{\bsnm{Maisch}, \binits{R.}},
+\bauthor{\bsnm{Schmid}, \binits{L.}},
+\bauthor{\bsnm{Sa{\u{g}}lam}, \binits{T.}},
+\bauthor{\bsnm{Niehues}, \binits{N.}}:
+\bctitle{Same same but different: {P}reventing refactoring attacks on software
+  plagiarism detection}.
+In: \bbtitle{Proc. IEEE/ACM 48th Int. Conf. Softw. Eng. (ICSE)}
+(\byear{2026}).
+\bcomment{arXiv:2510.25057}
+\end{bchapter}
+\endbibitem
+
+%%% 69
+\bibitem[\protect\citeauthoryear{Fedorov et~al.}{2026}]{fedorov2026detection}
+\begin{botherref}
+\oauthor{\bsnm{Fedorov}, \binits{N.}},
+\oauthor{\bsnm{Monden}, \binits{A.}},
+\oauthor{\bsnm{Inayoshi}, \binits{H.}},
+\oauthor{\bsnm{Tamada}, \binits{H.}},
+\oauthor{\bsnm{Tsunoda}, \binits{M.}}:
+Detection of {LLM}-assisted code plagiarism using k-gram software birthmarks.
+arXiv:2607.03014
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 70
+\bibitem[\protect\citeauthoryear{Lopes et~al.}{2017}]{lopes2017dejavu}
+\begin{botherref}
+\oauthor{\bsnm{Lopes}, \binits{C.V.}},
+\oauthor{\bsnm{Maj}, \binits{P.}},
+\oauthor{\bsnm{Martins}, \binits{P.}},
+\oauthor{\bsnm{Saini}, \binits{V.}},
+\oauthor{\bsnm{Yang}, \binits{D.}},
+\oauthor{\bsnm{Zitny}, \binits{J.}},
+\oauthor{\bsnm{Sajnani}, \binits{H.}},
+\oauthor{\bsnm{Vitek}, \binits{J.}}:
+{D{\'e}j{\`a}Vu}: {A} map of code duplicates on {GitHub}.
+Proc. ACM Program. Lang.
+\textbf{1}(OOPSLA)
+(2017)
+\doiurl{10.1145/3133908} .
+Art. no. 84
+\end{botherref}
+\endbibitem
+
+%%% 71
+\bibitem[\protect\citeauthoryear{Feng et~al.}{2020}]{feng2020codebert}
+\begin{bchapter}
+\bauthor{\bsnm{Feng}, \binits{Z.}}, \betal:
+\bctitle{{CodeBERT}: {A} pre-trained model for programming and natural
+  languages}.
+In: \bbtitle{Findings of the Assoc. Comput. Linguistics: EMNLP 2020},
+pp. \bfpage{1536}--\blpage{1547}
+(\byear{2020}).
+\doiurl{10.18653/v1/2020.findings-emnlp.139}
+\end{bchapter}
+\endbibitem
+
+%%% 72
+\bibitem[\protect\citeauthoryear{Guo et~al.}{2021}]{guo2021graphcodebert}
+\begin{bchapter}
+\bauthor{\bsnm{Guo}, \binits{D.}}, \betal:
+\bctitle{{GraphCodeBERT}: {P}re-training code representations with data flow}.
+In: \bbtitle{Proc. Int. Conf. Learn. Represent. (ICLR)}
+(\byear{2021})
+\end{bchapter}
+\endbibitem
+
+%%% 73
+\bibitem[\protect\citeauthoryear{Broder}{1997}]{broder1997resemblance}
+\begin{bchapter}
+\bauthor{\bsnm{Broder}, \binits{A.Z.}}:
+\bctitle{On the resemblance and containment of documents}.
+In: \bbtitle{Proc. Compression Complexity {SEQUENCES}},
+\bconflocation{Salerno, Italy},
+pp. \bfpage{21}--\blpage{29}
+(\byear{1997}).
+\doiurl{10.1109/SEQUEN.1997.666900}
+\end{bchapter}
+\endbibitem
+
+%%% 74
+\bibitem[\protect\citeauthoryear{Broder et~al.}{1997}]{broder1997syntactic}
+\begin{barticle}
+\bauthor{\bsnm{Broder}, \binits{A.Z.}},
+\bauthor{\bsnm{Glassman}, \binits{S.C.}},
+\bauthor{\bsnm{Manasse}, \binits{M.S.}},
+\bauthor{\bsnm{Zweig}, \binits{G.}}:
+\batitle{Syntactic clustering of the {Web}}.
+\bjtitle{Comput. Netw. ISDN Syst.}
+\bvolume{29}(\bissue{8--13}),
+\bfpage{1157}--\blpage{1166}
+(\byear{1997})
+\doiurl{10.1016/S0169-7552(97)00031-7}
+\end{barticle}
+\endbibitem
+
+%%% 75
+\bibitem[\protect\citeauthoryear{Indyk and
+  Motwani}{1998}]{indyk1998approximate}
+\begin{bchapter}
+\bauthor{\bsnm{Indyk}, \binits{P.}},
+\bauthor{\bsnm{Motwani}, \binits{R.}}:
+\bctitle{Approximate nearest neighbors: {T}owards removing the curse of
+  dimensionality}.
+In: \bbtitle{Proc. 30th ACM Symp. Theory Comput. (STOC)},
+\bconflocation{Dallas, TX, USA},
+pp. \bfpage{604}--\blpage{613}
+(\byear{1998}).
+\doiurl{10.1145/276698.276876}
+\end{bchapter}
+\endbibitem
+
+%%% 76
+\bibitem[\protect\citeauthoryear{Gionis et~al.}{1999}]{gionis1999similarity}
+\begin{bchapter}
+\bauthor{\bsnm{Gionis}, \binits{A.}},
+\bauthor{\bsnm{Indyk}, \binits{P.}},
+\bauthor{\bsnm{Motwani}, \binits{R.}}:
+\bctitle{Similarity search in high dimensions via hashing}.
+In: \bbtitle{Proc. 25th Int. Conf. Very Large Data Bases (VLDB)},
+\bconflocation{Edinburgh, U.K.},
+pp. \bfpage{518}--\blpage{529}
+(\byear{1999})
+\end{bchapter}
+\endbibitem
+
+%%% 77
+\bibitem[\protect\citeauthoryear{Charikar}{2002}]{charikar2002similarity}
+\begin{bchapter}
+\bauthor{\bsnm{Charikar}, \binits{M.S.}}:
+\bctitle{Similarity estimation techniques from rounding algorithms}.
+In: \bbtitle{Proc. 34th ACM Symp. Theory Comput. (STOC)},
+\bconflocation{Montreal, QC, Canada},
+pp. \bfpage{380}--\blpage{388}
+(\byear{2002}).
+\doiurl{10.1145/509907.509965}
+\end{bchapter}
+\endbibitem
+
+%%% 78
+\bibitem[\protect\citeauthoryear{Manku et~al.}{2007}]{manku2007detecting}
+\begin{bchapter}
+\bauthor{\bsnm{Manku}, \binits{G.S.}},
+\bauthor{\bsnm{Jain}, \binits{A.}},
+\bauthor{\bsnm{Sarma}, \binits{A.D.}}:
+\bctitle{Detecting near-duplicates for web crawling}.
+In: \bbtitle{Proc. 16th Int. Conf. World Wide Web (WWW)},
+\bconflocation{Banff, AB, Canada},
+pp. \bfpage{141}--\blpage{150}
+(\byear{2007}).
+\doiurl{10.1145/1242572.1242592}
+\end{bchapter}
+\endbibitem
+
+%%% 79
+\bibitem[\protect\citeauthoryear{Potthast
+  et~al.}{2010}]{potthast2010evaluation}
+\begin{bchapter}
+\bauthor{\bsnm{Potthast}, \binits{M.}},
+\bauthor{\bsnm{Stein}, \binits{B.}},
+\bauthor{\bsnm{Barr{\'o}n-Cede{\~n}o}, \binits{A.}},
+\bauthor{\bsnm{Rosso}, \binits{P.}}:
+\bctitle{An evaluation framework for plagiarism detection}.
+In: \bbtitle{Proc. 23rd Int. Conf. Comput. Linguistics (COLING): Posters},
+\bconflocation{Beijing, China},
+pp. \bfpage{997}--\blpage{1005}
+(\byear{2010})
+\end{bchapter}
+\endbibitem
+
+%%% 80
+\bibitem[\protect\citeauthoryear{Greiner-Petter
+  et~al.}{2025}]{greiner2025overview}
+\begin{bchapter}
+\bauthor{\bsnm{Greiner-Petter}, \binits{A.}},
+\bauthor{\bsnm{Fr{\"o}be}, \binits{M.}},
+\bauthor{\bsnm{Wahle}, \binits{J.P.}},
+\bauthor{\bsnm{Ruas}, \binits{T.}},
+\bauthor{\bsnm{Gipp}, \binits{B.}},
+\bauthor{\bsnm{Aizawa}, \binits{A.}},
+\bauthor{\bsnm{Potthast}, \binits{M.}}:
+\bctitle{Overview of the plagiarism detection task at {PAN} 2025}.
+In: \bbtitle{Working Notes CLEF}.
+\bsertitle{CEUR Workshop Proceedings},
+vol. \bseriesno{4038},
+pp. \bfpage{3575}--\blpage{3585}
+(\byear{2025})
+\end{bchapter}
+\endbibitem
+
+%%% 81
+\bibitem[\protect\citeauthoryear{Bevendorff
+  et~al.}{2026}]{bevendorff2026overview}
+\begin{botherref}
+\oauthor{\bsnm{Bevendorff}, \binits{J.}}, et al.:
+Overview of {PAN} 2026: {V}oight-{K}ampff generative {AI} detection, text
+  watermarking, multi-author writing style analysis, generative plagiarism
+  detection, and reasoning trajectory detection.
+arXiv:2602.09147
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 82
+\bibitem[\protect\citeauthoryear{Krishna
+  et~al.}{2023}]{krishna2023paraphrasing}
+\begin{bchapter}
+\bauthor{\bsnm{Krishna}, \binits{K.}},
+\bauthor{\bsnm{Song}, \binits{Y.}},
+\bauthor{\bsnm{Karpinska}, \binits{M.}},
+\bauthor{\bsnm{Wieting}, \binits{J.}},
+\bauthor{\bsnm{Iyyer}, \binits{M.}}:
+\bctitle{Paraphrasing evades detectors of {AI}-generated text, but retrieval is
+  an effective defense}.
+In: \bbtitle{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+vol. \bseriesno{36}
+(\byear{2023})
+\end{bchapter}
+\endbibitem
+
+%%% 83
+\bibitem[\protect\citeauthoryear{Zauner}{2010}]{zauner2010implementation}
+\begin{botherref}
+\oauthor{\bsnm{Zauner}, \binits{C.}}:
+Implementation and benchmarking of perceptual image hash functions.
+Master's thesis,
+Upper Austria Univ. Appl. Sci.,
+Hagenberg, Austria
+(2010)
+\end{botherref}
+\endbibitem
+
+%%% 84
+\bibitem[\protect\citeauthoryear{Monga and Evans}{2006}]{monga2006perceptual}
+\begin{barticle}
+\bauthor{\bsnm{Monga}, \binits{V.}},
+\bauthor{\bsnm{Evans}, \binits{B.L.}}:
+\batitle{Perceptual image hashing via feature points: {P}erformance evaluation
+  and tradeoffs}.
+\bjtitle{IEEE Trans. Image Process.}
+\bvolume{15}(\bissue{11}),
+\bfpage{3452}--\blpage{3465}
+(\byear{2006})
+\doiurl{10.1109/TIP.2006.881948}
+\end{barticle}
+\endbibitem
+
+%%% 85
+\bibitem[\protect\citeauthoryear{Swaminathan
+  et~al.}{2006}]{swaminathan2006robust}
+\begin{barticle}
+\bauthor{\bsnm{Swaminathan}, \binits{A.}},
+\bauthor{\bsnm{Mao}, \binits{Y.}},
+\bauthor{\bsnm{Wu}, \binits{M.}}:
+\batitle{Robust and secure image hashing}.
+\bjtitle{IEEE Trans. Inf. Forensics Security}
+\bvolume{1}(\bissue{2}),
+\bfpage{215}--\blpage{230}
+(\byear{2006})
+\doiurl{10.1109/TIFS.2006.873601}
+\end{barticle}
+\endbibitem
+
+%%% 86
+\bibitem[\protect\citeauthoryear{Lowe}{2004}]{lowe2004distinctive}
+\begin{barticle}
+\bauthor{\bsnm{Lowe}, \binits{D.G.}}:
+\batitle{Distinctive image features from scale-invariant keypoints}.
+\bjtitle{Int. J. Comput. Vis.}
+\bvolume{60}(\bissue{2}),
+\bfpage{91}--\blpage{110}
+(\byear{2004})
+\end{barticle}
+\endbibitem
+
+%%% 87
+\bibitem[\protect\citeauthoryear{Douze et~al.}{2009}]{douze2009evaluation}
+\begin{bchapter}
+\bauthor{\bsnm{Douze}, \binits{M.}},
+\bauthor{\bsnm{J{\'e}gou}, \binits{H.}},
+\bauthor{\bsnm{Sandhawalia}, \binits{H.}},
+\bauthor{\bsnm{Amsaleg}, \binits{L.}},
+\bauthor{\bsnm{Schmid}, \binits{C.}}:
+\bctitle{Evaluation of {GIST} descriptors for web-scale image search}.
+In: \bbtitle{Proc. ACM Int. Conf. Image Video Retrieval (CIVR)},
+\bconflocation{Santorini, Greece},
+pp. \bfpage{19}--\blpage{1198}
+(\byear{2009}).
+\doiurl{10.1145/1646396.1646421}
+\end{bchapter}
+\endbibitem
+
+%%% 88
+\bibitem[\protect\citeauthoryear{Pizzi et~al.}{2022}]{pizzi2022self}
+\begin{bchapter}
+\bauthor{\bsnm{Pizzi}, \binits{E.}},
+\bauthor{\bsnm{Roy}, \binits{S.D.}},
+\bauthor{\bsnm{Ravindra}, \binits{S.N.}},
+\bauthor{\bsnm{Goyal}, \binits{P.}},
+\bauthor{\bsnm{Douze}, \binits{M.}}:
+\bctitle{A self-supervised descriptor for image copy detection}.
+In: \bbtitle{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+\bconflocation{New Orleans, LA, USA},
+pp. \bfpage{14532}--\blpage{14542}
+(\byear{2022}).
+\doiurl{10.1109/CVPR52688.2022.01413}
+\end{bchapter}
+\endbibitem
+
+%%% 89
+\bibitem[\protect\citeauthoryear{Douze et~al.}{2021}]{douze2021isc}
+\begin{botherref}
+\oauthor{\bsnm{Douze}, \binits{M.}}, et al.:
+The 2021 image similarity dataset and challenge.
+arXiv:2106.09672
+(2021)
+\end{botherref}
+\endbibitem
+
+%%% 90
+\bibitem[\protect\citeauthoryear{Struppek et~al.}{2022}]{struppek2022learning}
+\begin{bchapter}
+\bauthor{\bsnm{Struppek}, \binits{L.}},
+\bauthor{\bsnm{Hintersdorf}, \binits{D.}},
+\bauthor{\bsnm{Neider}, \binits{D.}},
+\bauthor{\bsnm{Kersting}, \binits{K.}}:
+\bctitle{Learning to break deep perceptual hashing: {T}he use case
+  {NeuralHash}}.
+In: \bbtitle{Proc. ACM Conf. Fairness, Accountability, Transparency (FAccT)},
+\bconflocation{Seoul, South Korea},
+pp. \bfpage{58}--\blpage{69}
+(\byear{2022}).
+\doiurl{10.1145/3531146.3533073}
+\end{bchapter}
+\endbibitem
+
+%%% 91
+\bibitem[\protect\citeauthoryear{Prokos et~al.}{2023}]{prokos2023squint}
+\begin{bchapter}
+\bauthor{\bsnm{Prokos}, \binits{J.}},
+\bauthor{\bsnm{Fendley}, \binits{N.}},
+\bauthor{\bsnm{Green}, \binits{M.}},
+\bauthor{\bsnm{Schuster}, \binits{R.}},
+\bauthor{\bsnm{Tromer}, \binits{E.}},
+\bauthor{\bsnm{Jois}, \binits{T.}},
+\bauthor{\bsnm{Cao}, \binits{Y.}}:
+\bctitle{Squint hard enough: {A}ttacking perceptual hashing with adversarial
+  machine learning}.
+In: \bbtitle{Proc. 32nd USENIX Secur. Symp.},
+\bconflocation{Anaheim, CA, USA},
+pp. \bfpage{211}--\blpage{228}
+(\byear{2023})
+\end{bchapter}
+\endbibitem
+
+%%% 92
+\bibitem[\protect\citeauthoryear{Vovk et~al.}{2005}]{vovk2005algorithmic}
+\begin{bbook}
+\bauthor{\bsnm{Vovk}, \binits{V.}},
+\bauthor{\bsnm{Gammerman}, \binits{A.}},
+\bauthor{\bsnm{Shafer}, \binits{G.}}:
+\bbtitle{Algorithmic Learning in a Random World}.
+\bpublisher{Springer},
+\blocation{New York, NY, USA}
+(\byear{2005})
+\end{bbook}
+\endbibitem
+
+%%% 93
+\bibitem[\protect\citeauthoryear{Bates et~al.}{2023}]{bates2023testing}
+\begin{barticle}
+\bauthor{\bsnm{Bates}, \binits{S.}},
+\bauthor{\bsnm{Cand{\`e}s}, \binits{E.}},
+\bauthor{\bsnm{Lei}, \binits{L.}},
+\bauthor{\bsnm{Romano}, \binits{Y.}},
+\bauthor{\bsnm{Sesia}, \binits{M.}}:
+\batitle{Testing for outliers with conformal p-values}.
+\bjtitle{Ann. Statist.}
+\bvolume{51}(\bissue{1}),
+\bfpage{149}--\blpage{178}
+(\byear{2023})
+\doiurl{10.1214/22-AOS2244}
+\end{barticle}
+\endbibitem
+
+%%% 94
+\bibitem[\protect\citeauthoryear{Zhu et~al.}{2025}]{zhu2025reliably}
+\begin{bchapter}
+\bauthor{\bsnm{Zhu}, \binits{X.}},
+\bauthor{\bsnm{Ren}, \binits{Y.}},
+\bauthor{\bsnm{Cao}, \binits{Y.}},
+\bauthor{\bsnm{Lin}, \binits{X.}},
+\bauthor{\bsnm{Fang}, \binits{F.}},
+\bauthor{\bsnm{Li}, \binits{Y.}}:
+\bctitle{Reliably bounding false positives: {A} zero-shot machine-generated
+  text detection framework via multiscaled conformal prediction}.
+In: \bbtitle{Proc. 63rd Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+pp. \bfpage{12298}--\blpage{12319}
+(\byear{2025}).
+\doiurl{10.18653/v1/2025.acl-long.601}
+\end{bchapter}
+\endbibitem
+
+%%% 95
+\bibitem[\protect\citeauthoryear{Benet}{2014}]{benet2014ipfs}
+\begin{botherref}
+\oauthor{\bsnm{Benet}, \binits{J.}}:
+{IPFS}---{C}ontent addressed, versioned, {P2P} file system.
+arXiv:1407.3561
+(2014)
+\end{botherref}
+\endbibitem
+
+%%% 96
+\bibitem[\protect\citeauthoryear{{National Institute of Standards and
+  Technology}}{2015}]{fips1804}
+\begin{botherref}
+\oauthor{\bsnm{{National Institute of Standards and Technology}}}:
+Secure hash standard ({SHS}).
+Federal Information Processing Standards Publication FIPS PUB 180-4,
+NIST,
+Gaithersburg, MD, USA
+(2015).
+\doiurl{10.6028/NIST.FIPS.180-4}
+\end{botherref}
+\endbibitem
+
+%%% 97
+\bibitem[\protect\citeauthoryear{Bloemen et~al.}{2017}]{eip712}
+\begin{botherref}
+\oauthor{\bsnm{Bloemen}, \binits{R.}},
+\oauthor{\bsnm{Logvinov}, \binits{L.}},
+\oauthor{\bsnm{Evans}, \binits{J.}}:
+{EIP-712}: {T}yped structured data hashing and signing.
+Ethereum Improvement Proposals, no. 712
+(2017).
+\url{https://eips.ethereum.org/EIPS/eip-712}
+\end{botherref}
+\endbibitem
+
+%%% 98
+\bibitem[\protect\citeauthoryear{Entriken et~al.}{2018}]{eip721}
+\begin{botherref}
+\oauthor{\bsnm{Entriken}, \binits{W.}},
+\oauthor{\bsnm{Shirley}, \binits{D.}},
+\oauthor{\bsnm{Evans}, \binits{J.}},
+\oauthor{\bsnm{Sachs}, \binits{N.}}:
+{ERC-721}: {N}on-fungible token standard.
+Ethereum Improvement Proposals, no. 721
+(2018).
+\url{https://eips.ethereum.org/EIPS/eip-721}
+\end{botherref}
+\endbibitem
+
+%%% 99
+\bibitem[\protect\citeauthoryear{Finck}{2018}]{finck2018blockchains}
+\begin{barticle}
+\bauthor{\bsnm{Finck}, \binits{M.}}:
+\batitle{Blockchains and data protection in the {European Union}}.
+\bjtitle{Eur. Data Prot. Law Rev.}
+\bvolume{4}(\bissue{1}),
+\bfpage{17}--\blpage{35}
+(\byear{2018})
+\end{barticle}
+\endbibitem
+
+%%% 100
+\bibitem[\protect\citeauthoryear{{European Parliament and Council of the
+  European Union}}{2016}]{gdpr2016}
+\begin{botherref}
+\oauthor{\bsnm{{European Parliament and Council of the European Union}}}:
+Regulation ({EU}) 2016/679 ({General Data Protection Regulation}).
+Official Journal of the European Union, L 119, pp. 1--88
+(2016)
+\end{botherref}
+\endbibitem
+
+%%% 101
+\bibitem[\protect\citeauthoryear{Kamiya et~al.}{2002}]{kamiya2002ccfinder}
+\begin{barticle}
+\bauthor{\bsnm{Kamiya}, \binits{T.}},
+\bauthor{\bsnm{Kusumoto}, \binits{S.}},
+\bauthor{\bsnm{Inoue}, \binits{K.}}:
+\batitle{{CCFinder}: {A} multilinguistic token-based code clone detection
+  system for large scale source code}.
+\bjtitle{IEEE Trans. Softw. Eng.}
+\bvolume{28}(\bissue{7}),
+\bfpage{654}--\blpage{670}
+(\byear{2002})
+\doiurl{10.1109/TSE.2002.1019480}
+\end{barticle}
+\endbibitem
+
+%%% 102
+\bibitem[\protect\citeauthoryear{Sajnani et~al.}{2016}]{sajnani2016sourcerercc}
+\begin{bchapter}
+\bauthor{\bsnm{Sajnani}, \binits{H.}},
+\bauthor{\bsnm{Saini}, \binits{V.}},
+\bauthor{\bsnm{Svajlenko}, \binits{J.}},
+\bauthor{\bsnm{Roy}, \binits{C.K.}},
+\bauthor{\bsnm{Lopes}, \binits{C.V.}}:
+\bctitle{{SourcererCC}: {S}caling code clone detection to big-code}.
+In: \bbtitle{Proc. 38th Int. Conf. Softw. Eng. (ICSE)},
+\bconflocation{Austin, TX, USA},
+pp. \bfpage{1157}--\blpage{1168}
+(\byear{2016}).
+\doiurl{10.1145/2884781.2884877}
+\end{bchapter}
+\endbibitem
+
+%%% 103
+\bibitem[\protect\citeauthoryear{Arandjelovi{\'c} and
+  Zisserman}{2012}]{arandjelovic2012three}
+\begin{bchapter}
+\bauthor{\bsnm{Arandjelovi{\'c}}, \binits{R.}},
+\bauthor{\bsnm{Zisserman}, \binits{A.}}:
+\bctitle{Three things everyone should know to improve object retrieval}.
+In: \bbtitle{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+pp. \bfpage{2911}--\blpage{2918}
+(\byear{2012})
+\end{bchapter}
+\endbibitem
+
+%%% 104
+\bibitem[\protect\citeauthoryear{Douze et~al.}{2025}]{douze2025faiss}
+\begin{barticle}
+\bauthor{\bsnm{Douze}, \binits{M.}}, \betal:
+\batitle{The {Faiss} library}.
+\bjtitle{IEEE Trans. Big Data}
+(\byear{2025})
+\doiurl{10.1109/TBDATA.2025.3618474} .
+\bcomment{early access}
+\end{barticle}
+\endbibitem
+
+%%% 105
+\bibitem[\protect\citeauthoryear{Fischler and
+  Bolles}{1981}]{fischler1981random}
+\begin{barticle}
+\bauthor{\bsnm{Fischler}, \binits{M.A.}},
+\bauthor{\bsnm{Bolles}, \binits{R.C.}}:
+\batitle{Random sample consensus: {A} paradigm for model fitting with
+  applications to image analysis and automated cartography}.
+\bjtitle{Commun. ACM}
+\bvolume{24}(\bissue{6}),
+\bfpage{381}--\blpage{395}
+(\byear{1981})
+\end{barticle}
+\endbibitem
+
+%%% 106
+\bibitem[\protect\citeauthoryear{Merkle}{1988}]{merkle1988digital}
+\begin{bchapter}
+\bauthor{\bsnm{Merkle}, \binits{R.C.}}:
+\bctitle{A digital signature based on a conventional encryption function}.
+In: \bbtitle{Advances in Cryptology---CRYPTO '87}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{293},
+pp. \bfpage{369}--\blpage{378}.
+\bpublisher{Springer},
+\blocation{Berlin, Heidelberg}
+(\byear{1988}).
+\doiurl{10.1007/3-540-48184-2_32}
+\end{bchapter}
+\endbibitem
+
+%%% 107
+\bibitem[\protect\citeauthoryear{Lamport}{2002}]{lamport2002specifying}
+\begin{bbook}
+\bauthor{\bsnm{Lamport}, \binits{L.}}:
+\bbtitle{Specifying Systems: The {TLA+} Language and Tools for Hardware and
+  Software Engineers}.
+\bpublisher{Addison-Wesley},
+\blocation{Boston, MA, USA}
+(\byear{2002})
+\end{bbook}
+\endbibitem
+
+%%% 108
+\bibitem[\protect\citeauthoryear{Yu et~al.}{1999}]{yu1999model}
+\begin{bchapter}
+\bauthor{\bsnm{Yu}, \binits{Y.}},
+\bauthor{\bsnm{Manolios}, \binits{P.}},
+\bauthor{\bsnm{Lamport}, \binits{L.}}:
+\bctitle{Model checking {TLA+} specifications}.
+In: \bbtitle{Proc. Correct Hardware Design Verification Methods (CHARME)}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{1703},
+pp. \bfpage{54}--\blpage{66}
+(\byear{1999}).
+\doiurl{10.1007/3-540-48153-2_6}
+\end{bchapter}
+\endbibitem
+
+%%% 109
+\bibitem[\protect\citeauthoryear{{OpenZeppelin}}{2025}]{openzeppelin5}
+\begin{botherref}
+\oauthor{\bsnm{{OpenZeppelin}}}:
+{OpenZeppelin Contracts} 5.x Documentation
+(2025).
+\url{https://docs.openzeppelin.com/contracts/5.x/}
+\end{botherref}
+\endbibitem
+
+%%% 110
+\bibitem[\protect\citeauthoryear{Douceur}{2002}]{douceur2002sybil}
+\begin{bchapter}
+\bauthor{\bsnm{Douceur}, \binits{J.R.}}:
+\bctitle{The {Sybil} attack}.
+In: \bbtitle{Peer-to-Peer Systems (IPTPS 2002)}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{2429},
+pp. \bfpage{251}--\blpage{260}.
+\bpublisher{Springer},
+\blocation{Berlin, Heidelberg}
+(\byear{2002}).
+\doiurl{10.1007/3-540-45748-8_24}
+\end{bchapter}
+\endbibitem
+
+%%% 111
+\bibitem[\protect\citeauthoryear{{Solidity Team}}{2025}]{solidity0830}
+\begin{botherref}
+\oauthor{\bsnm{{Solidity Team}}}:
+Solidity Documentation, Release 0.8.30
+(2025).
+\url{https://docs.soliditylang.org/en/v0.8.30/}
+\end{botherref}
+\endbibitem
+
+%%% 112
+\bibitem[\protect\citeauthoryear{{Ethereum Foundation}}{2025a}]{pyevm}
+\begin{botherref}
+\oauthor{\bsnm{{Ethereum Foundation}}}:
+py-evm: {A} {Python} implementation of the {Ethereum Virtual Machine}
+(2025).
+\url{https://github.com/ethereum/py-evm}
+\end{botherref}
+\endbibitem
+
+%%% 113
+\bibitem[\protect\citeauthoryear{{Ethereum Foundation}}{2025b}]{web3py}
+\begin{botherref}
+\oauthor{\bsnm{{Ethereum Foundation}}}:
+web3.py: {A} {Python} library for interacting with {Ethereum}
+(2025).
+\url{https://github.com/ethereum/web3.py}
+\end{botherref}
+\endbibitem
+
+%%% 114
+\bibitem[\protect\citeauthoryear{{Foundry Contributors}}{2026}]{foundry2026}
+\begin{botherref}
+\oauthor{\bsnm{{Foundry Contributors}}}:
+Foundry: {A} toolkit for {Ethereum} application development
+(2026).
+\url{https://github.com/foundry-rs/foundry}
+\end{botherref}
+\endbibitem
+
+%%% 115
+\bibitem[\protect\citeauthoryear{DeMillo et~al.}{1978}]{demillo1978hints}
+\begin{barticle}
+\bauthor{\bsnm{DeMillo}, \binits{R.A.}},
+\bauthor{\bsnm{Lipton}, \binits{R.J.}},
+\bauthor{\bsnm{Sayward}, \binits{F.G.}}:
+\batitle{Hints on test data selection: {H}elp for the practicing programmer}.
+\bjtitle{Computer}
+\bvolume{11}(\bissue{4}),
+\bfpage{34}--\blpage{41}
+(\byear{1978})
+\end{barticle}
+\endbibitem
+
+%%% 116
+\bibitem[\protect\citeauthoryear{Feist et~al.}{2019}]{feist2019slither}
+\begin{bchapter}
+\bauthor{\bsnm{Feist}, \binits{J.}},
+\bauthor{\bsnm{Grieco}, \binits{G.}},
+\bauthor{\bsnm{Groce}, \binits{A.}}:
+\bctitle{Slither: {A} static analysis framework for smart contracts}.
+In: \bbtitle{Proc. IEEE/ACM 2nd Int. Workshop Emerg. Trends Softw. Eng.
+  Blockchain (WETSEB)},
+\bconflocation{Montreal, QC, Canada},
+pp. \bfpage{8}--\blpage{15}
+(\byear{2019}).
+\doiurl{10.1109/WETSEB.2019.00008}
+\end{bchapter}
+\endbibitem
+
+%%% 117
+\bibitem[\protect\citeauthoryear{Wilson}{1927}]{wilson1927probable}
+\begin{barticle}
+\bauthor{\bsnm{Wilson}, \binits{E.B.}}:
+\batitle{Probable inference, the law of succession, and statistical inference}.
+\bjtitle{J. Amer. Statist. Assoc.}
+\bvolume{22}(\bissue{158}),
+\bfpage{209}--\blpage{212}
+(\byear{1927})
+\doiurl{10.1080/01621459.1927.10502953}
+\end{barticle}
+\endbibitem
+
+%%% 118
+\bibitem[\protect\citeauthoryear{Lewis}{1997}]{lewis1997reuters}
+\begin{botherref}
+\oauthor{\bsnm{Lewis}, \binits{D.D.}}:
+Reuters-21578 text categorization test collection, {D}istribution 1.0.
+AT\&T Labs--Research
+(1997)
+\end{botherref}
+\endbibitem
+
+%%% 119
+\bibitem[\protect\citeauthoryear{{The TensorFlow Team}}{2019}]{tfflowers2019}
+\begin{botherref}
+\oauthor{\bsnm{{The TensorFlow Team}}}:
+Flowers.
+Dataset of 3,670 Creative Commons photographs
+(2019).
+\url{http://download.tensorflow.org/example_images/flower_photos.tgz}
+\end{botherref}
+\endbibitem
+
+%%% 120
+\bibitem[\protect\citeauthoryear{Coulthard}{2004}]{coulthard2004author}
+\begin{barticle}
+\bauthor{\bsnm{Coulthard}, \binits{M.}}:
+\batitle{Author identification, idiolect, and linguistic uniqueness}.
+\bjtitle{Appl. Linguistics}
+\bvolume{25}(\bissue{4}),
+\bfpage{431}--\blpage{447}
+(\byear{2004})
+\end{barticle}
+\endbibitem
+
+%%% 121
+\bibitem[\protect\citeauthoryear{{Qwen Team}}{2026}]{qwen2026qwen35}
+\begin{botherref}
+\oauthor{\bsnm{{Qwen Team}}}:
+{Qwen3.5-4B} model card
+(2026).
+\url{https://huggingface.co/Qwen/Qwen3.5-4B}
+\end{botherref}
+\endbibitem
+
+%%% 122
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2020}]{wang2020minilm}
+\begin{bchapter}
+\bauthor{\bsnm{Wang}, \binits{W.}},
+\bauthor{\bsnm{Wei}, \binits{F.}},
+\bauthor{\bsnm{Dong}, \binits{L.}},
+\bauthor{\bsnm{Bao}, \binits{H.}},
+\bauthor{\bsnm{Yang}, \binits{N.}},
+\bauthor{\bsnm{Zhou}, \binits{M.}}:
+\bctitle{{MiniLM}: {D}eep self-attention distillation for task-agnostic
+  compression of pre-trained transformers}.
+In: \bbtitle{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+vol. \bseriesno{33},
+pp. \bfpage{5776}--\blpage{5788}
+(\byear{2020})
+\end{bchapter}
+\endbibitem
+
+%%% 123
+\bibitem[\protect\citeauthoryear{Reimers and
+  Gurevych}{2019}]{reimers2019sentence}
+\begin{bchapter}
+\bauthor{\bsnm{Reimers}, \binits{N.}},
+\bauthor{\bsnm{Gurevych}, \binits{I.}}:
+\bctitle{{Sentence-BERT}: {S}entence embeddings using {Siamese}
+  {BERT}-networks}.
+In: \bbtitle{Proc. Conf. Empirical Methods Natural Lang. Process.
+  (EMNLP-IJCNLP)},
+\bconflocation{Hong Kong, China},
+pp. \bfpage{3982}--\blpage{3992}
+(\byear{2019}).
+\doiurl{10.18653/v1/D19-1410}
+\end{bchapter}
+\endbibitem
+
+%%% 124
+\bibitem[\protect\citeauthoryear{Vlasov et~al.}{2020}]{eip2537}
+\begin{botherref}
+\oauthor{\bsnm{Vlasov}, \binits{A.}}, et al.:
+{EIP-2537}: {P}recompile for {BLS12-381} curve operations.
+Ethereum Improvement Proposals, no. 2537
+(2020).
+\url{https://eips.ethereum.org/EIPS/eip-2537}
+\end{botherref}
+\endbibitem
+
+%%% 125
+\bibitem[\protect\citeauthoryear{Tang et~al.}{2026}]{tang2026teebft}
+\begin{barticle}
+\bauthor{\bsnm{Tang}, \binits{S.}},
+\bauthor{\bsnm{Su}, \binits{Z.}},
+\bauthor{\bsnm{Ma}, \binits{F.}},
+\bauthor{\bsnm{Wang}, \binits{R.}},
+\bauthor{\bsnm{Zhang}, \binits{H.}},
+\bauthor{\bsnm{Xu}, \binits{C.}}:
+\batitle{{TEE-BFT}: Trusted execution environment based byzantine fault
+  tolerance for blockchain}.
+\bjtitle{Cluster Comput.}
+\bvolume{29},
+\bfpage{323}
+(\byear{2026})
+\doiurl{10.1007/s10586-026-06124-7}
+\end{barticle}
+\endbibitem
+
+%%% 126
+\bibitem[\protect\citeauthoryear{Wang and Xue}{2026}]{wang2026improved}
+\begin{barticle}
+\bauthor{\bsnm{Wang}, \binits{X.}},
+\bauthor{\bsnm{Xue}, \binits{Y.}}:
+\batitle{Improved {PBFT} consensus algorithm based on reputation evaluation
+  model}.
+\bjtitle{Cluster Comput.}
+\bvolume{29},
+\bfpage{223}
+(\byear{2026})
+\doiurl{10.1007/s10586-026-06000-4}
+\end{barticle}
+\endbibitem
+
+%%% 127
+\bibitem[\protect\citeauthoryear{W{\"u}st and Gervais}{2018}]{wust2018need}
+\begin{bchapter}
+\bauthor{\bsnm{W{\"u}st}, \binits{K.}},
+\bauthor{\bsnm{Gervais}, \binits{A.}}:
+\bctitle{Do you need a blockchain?}
+In: \bbtitle{Proc. Crypto Valley Conf. Blockchain Technol. (CVCBT)},
+\bconflocation{Zug, Switzerland},
+pp. \bfpage{45}--\blpage{54}
+(\byear{2018}).
+\doiurl{10.1109/CVCBT.2018.00011}
+\end{bchapter}
+\endbibitem
+
+%%% 128
+\bibitem[\protect\citeauthoryear{Groth}{2016}]{groth2016size}
+\begin{bchapter}
+\bauthor{\bsnm{Groth}, \binits{J.}}:
+\bctitle{On the size of pairing-based non-interactive arguments}.
+In: \bbtitle{Advances in Cryptology---EUROCRYPT 2016}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{9666},
+pp. \bfpage{305}--\blpage{326}.
+\bpublisher{Springer},
+\blocation{Berlin, Heidelberg}
+(\byear{2016}).
+\doiurl{10.1007/978-3-662-49896-5_11}
+\end{bchapter}
+\endbibitem
+
+%%% 129
+\bibitem[\protect\citeauthoryear{Micali et~al.}{1999}]{micali1999vrf}
+\begin{bchapter}
+\bauthor{\bsnm{Micali}, \binits{S.}},
+\bauthor{\bsnm{Rabin}, \binits{M.}},
+\bauthor{\bsnm{Vadhan}, \binits{S.}}:
+\bctitle{Verifiable random functions}.
+In: \bbtitle{Proc. 40th IEEE Symp. Found. Comput. Sci. (FOCS)},
+\bconflocation{New York, NY, USA},
+pp. \bfpage{120}--\blpage{130}
+(\byear{1999}).
+\doiurl{10.1109/SFFCS.1999.814584}
+\end{bchapter}
+\endbibitem
+
+%%% 130
+\bibitem[\protect\citeauthoryear{Gilad et~al.}{2017}]{gilad2017algorand}
+\begin{bchapter}
+\bauthor{\bsnm{Gilad}, \binits{Y.}},
+\bauthor{\bsnm{Hemo}, \binits{R.}},
+\bauthor{\bsnm{Micali}, \binits{S.}},
+\bauthor{\bsnm{Vlachos}, \binits{G.}},
+\bauthor{\bsnm{Zeldovich}, \binits{N.}}:
+\bctitle{{Algorand}: {S}caling {Byzantine} agreements for cryptocurrencies}.
+In: \bbtitle{Proc. 26th ACM Symp. Operating Syst. Princ. (SOSP)},
+\bconflocation{Shanghai, China},
+pp. \bfpage{51}--\blpage{68}
+(\byear{2017}).
+\doiurl{10.1145/3132747.3132757}
+\end{bchapter}
+\endbibitem
+
+%%% 131
+\bibitem[\protect\citeauthoryear{{World Wide Web
+  Consortium}}{2022}]{w3c2022did}
+\begin{botherref}
+\oauthor{\bsnm{{World Wide Web Consortium}}}:
+Decentralized Identifiers ({DIDs}) v1.0.
+W3C Recommendation
+(2022).
+\url{https://www.w3.org/TR/did-core/}
+\end{botherref}
+\endbibitem
+
+\end{thebibliography}
