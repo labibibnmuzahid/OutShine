@@ -2,7 +2,7 @@
 
 This package turns the Blockchain Olympiad white paper *"Solving Technology Project Theft through OutShine"* (Team NFT Hunters, September 2024) into a full research article. It contains:
 
-- the manuscript and its supplementary material, formatted for **IEEE Access**;
+- the manuscript and its supplementary material, formatted for the chosen journal, *Blockchain: Research and Applications*, and for **IEEE Access**;
 - a working prototype: a Python library, a Solidity smart contract and a formal specification of the protocol, with automated tests;
 - the experiments, raw results and figure scripts behind every number in the article;
 - the submission documents: cover letter, journal guide, highlights and graphical abstract.
@@ -42,6 +42,7 @@ OutShine_Research/
 │   ├── parts/                    the source parts that are edited (p1 ... p5, s1)
 │   ├── make_tables.py            writes Table 6 and the tables of the supplement (tables/) from results/
 │   ├── assemble.py               copies the figures and joins parts and tables
+│   ├── assemble_bcra.py          writes the version for Blockchain: Research and Applications (Elsevier)
 │   ├── check_numbers.py          compares the numbers in the text with results/
 │   ├── refs.bib                  bibliography
 │   ├── photo_muzahid.jpg, photo_junayed.jpg   photographs of the authors
@@ -64,8 +65,9 @@ OutShine_Research/
 │   └── requirements-lock.txt     the full environment used for the article (pip freeze)
 ├── results/                      raw JSON results of every experiment
 ├── figures/                      all figures as PDF and PNG
-└── submission/                   cover letter, journal guide, highlights, graphical abstract,
-                                  instruction.md (brief for publishing through Muse)
+└── submission/                   journal guide, highlights, graphical abstract, cover letter for IEEE Access,
+    │                             instruction.md (brief for publishing through Muse)
+    └── blockchain-research-and-applications/   all files for the chosen journal, with HOW_TO_SUBMIT.md
 ```
 
 ## 3. Requirements
@@ -184,7 +186,7 @@ This repository is public at https://github.com/labibibnmuzahid/OutShine, and th
 
 | Part | Terms |
 |---|---|
-| Source code and its documentation: `code/`, `paper/assemble.py`, `paper/make_tables.py` and this README | MIT License ([`LICENSE`](LICENSE)) |
+| Source code and its documentation: `code/`, `paper/*.py` and this README | MIT License ([`LICENSE`](LICENSE)) |
 | Results, figures and the graphical abstract: `results/`, `figures/`, `paper/figures/`, `submission/graphical_abstract.*` | Creative Commons Attribution 4.0 International, CC BY 4.0 ([`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0)) |
 | The manuscript, the photographs of the authors and the other submission documents: the rest of `paper/` and `submission/` | Not licensed for reuse; all rights reserved by the authors |
 | IEEE Access template files: `paper/ieeeaccess.cls`, `paper/IEEEtran.cls`, `paper/logo.png`, `paper/notaglinelogo.png`, `paper/bullet.png` | IEEE's own terms; neither license applies |

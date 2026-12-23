@@ -105,11 +105,12 @@ All files are in the public repository https://github.com/labibibnmuzahid/OutShi
 
 | File | Use | Direct link |
 |---|---|---|
-| Manuscript PDF (19 pages) | the article | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/paper/outshine_ieee_access.pdf |
-| Supplementary material, PDF | Tasks A and B | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/paper/outshine_supplement.pdf |
-| Cover letter, text to paste | Task A | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/submission/cover_letter.txt |
-| Cover letter, PDF | Task A | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/submission/cover_letter.pdf |
-| Graphical abstract, PNG (2145 × 744 px) | Tasks A and D | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/submission/graphical_abstract.png |
+| Files for Blockchain: Research and Applications | Task A | https://github.com/labibibnmuzahid/OutShine/tree/main/submission/blockchain-research-and-applications |
+| Manuscript PDF (19 pages) | Task B | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/paper/outshine_ieee_access.pdf |
+| Supplementary material, PDF | Task B | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/paper/outshine_supplement.pdf |
+| Cover letter for IEEE Access, text | fallback only | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/submission/cover_letter.txt |
+| Cover letter for IEEE Access, PDF | fallback only | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/submission/cover_letter.pdf |
+| Graphical abstract, PNG (2145 × 744 px) | Task D | https://raw.githubusercontent.com/labibibnmuzahid/OutShine/main/submission/graphical_abstract.png |
 | LaTeX source and figures | only if a journal asks for source files | https://github.com/labibibnmuzahid/OutShine/tree/main/paper |
 | Whole repository as a ZIP (code, results, figures) | supplementary material | https://github.com/labibibnmuzahid/OutShine/archive/refs/heads/main.zip |
 | Journal and fee guide | background for Task A | https://github.com/labibibnmuzahid/OutShine/blob/main/submission/journal_guide.md |
@@ -118,32 +119,28 @@ If you cannot open a link, ask the user to upload the file. Do not work from mem
 
 ## 3. Tasks
 
-### Task A: submit the manuscript to IEEE Access
+### Task A: submit the manuscript to Blockchain: Research and Applications
+
+This is an open-access journal of Zhejiang University Press, published by Elsevier. The publisher pays the article charge, so the
+authors must not be charged. If any page asks for a payment, stop and tell the user.
 
 First ask the user to confirm each item below, and stop until every one is confirmed:
 
-- Both authors have read and approved the final manuscript and agree to submit it.
-- The user accepts the article processing charge: about US$2,075–2,160, charged only if the article is
-  accepted. No country discount applies, because one author is in the United States. Check the current fee
-  on the journal's website.
-- Each author's ORCID iD, if they have one.
+- Both authors have read, reworked and approved the final manuscript and agree to submit it.
+- The statements on the use of AI and on the authors' contributions in the manuscript are correct.
+- The manuscript is not under review anywhere else.
 - Who to suggest as reviewers, if the form asks. Never invent names.
 
 Then:
 
-1. Go to https://ieeeaccess.ieee.org and follow its link for submitting a manuscript. Let the user sign in, or
-   create an account only with their approval.
-2. Start a new submission of a regular research article.
-3. Enter the title, abstract, keywords, authors and affiliations from Section 1. Make Labib Ibn Muzahid the
-   corresponding author.
-4. Paste the cover letter from `cover_letter.txt`.
-5. Upload the manuscript PDF and the graphical abstract. If the form allows supplementary files, upload the
-   supplementary PDF and the repository ZIP. If it asks for LaTeX source, upload the files listed in Section 2 (LaTeX source and
-   figures), including the two author photos `photo_muzahid.jpg` and `photo_junayed.jpg`.
-6. Answer the declarations with Section 1: funding, competing interests, prior work, use of AI and data
-   availability.
-7. Show the user the summary or PDF proof that the site builds, and press Submit only after they approve.
-8. Report the manuscript ID and the date of submission to the user.
+1. Read https://github.com/labibibnmuzahid/OutShine/blob/main/submission/blockchain-research-and-applications/HOW_TO_SUBMIT.md
+   and follow its section "Steps". It lists every file to upload.
+2. Take the files from the folder `submission/blockchain-research-and-applications/` of the repository. Do not upload the graphical
+   abstract to this journal.
+3. If the form allows only six keywords, use: smart contracts; plagiarism detection; software similarity; conformal prediction;
+   Byzantine quorum; commit–reveal scheme.
+4. Show the user the PDF proof that the site builds, and press the final button only after they approve.
+5. Report the manuscript number and the date of submission to the user.
 
 ### Task B: post a preprint on TechRxiv
 

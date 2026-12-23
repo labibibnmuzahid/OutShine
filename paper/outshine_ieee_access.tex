@@ -171,7 +171,7 @@ OutShine involves six kinds of participants (Fig.~\ref{fig:arch}).
 We make the following assumptions.
 \begin{enumerate}
 \item[A1] SHA-256 is collision resistant, and ECDSA signatures are existentially unforgeable.
-\item[A2] At most $f<m/3$ verifiers are corrupt. Corrupt verifiers may sign anything, refuse to sign, and pass every submission they receive on to an adversary. The other verifiers follow the rules of Section~\ref{sec:protocol}-D.
+\item[A2] At most $f<m/3$ verifiers are corrupt. Corrupt verifiers may sign anything, refuse to sign, and pass every submission they receive on to an adversary. The other verifiers follow the rules of Section~\ref{sec:rules}.
 \item[A3] All honest verifiers read the same finalized ledger.
 \item[A4] A submission that an honest creator committed in block $b$ reaches every honest verifier before block $b+\Delta$, where $\Delta$ is the contest window of the contract.
 \end{enumerate}
@@ -299,7 +299,7 @@ Fig.~\ref{fig:seq} shows a registration together with the leak attack.
 
 \emph{1) Commit.} The client submits $c$, and the contract records the block $b_c$. A value can be committed only once, for ever.
 
-\emph{2) Submit.} After $c$ is on the ledger, the client opens it to the verifiers and sends the project or, for confidential work, only the sketch records (Section~\ref{sec:protocol}-E). Because the commitment comes first, whoever learns the project from this message can only commit later.
+\emph{2) Submit.} After $c$ is on the ledger, the client opens it to the verifiers and sends the project or, for confidential work, only the sketch records (Section~\ref{sec:audit}). Because the commitment comes first, whoever learns the project from this message can only commit later.
 
 \emph{3) Attest.} A verifier that accepts the work at snapshot block $b_s$ signs the EIP-712 typed message~\cite{eip712}
 \begin{equation}
@@ -369,6 +369,7 @@ The domain separator of EIP-712 fixes the contract, its version and the chain. T
 \end{figure}
 
 \subsection{Rules for Honest Verifiers}
+\label{sec:rules}
 The contract cannot see similarity, so uniqueness rests on what honest verifiers refuse to sign. A verifier follows four rules.
 \begin{enumerate}
 \item[R1] It evaluates a submission only if its commitment is on the ledger, and only at a snapshot $b_s\geq b_c+\Delta$.
@@ -384,6 +385,7 @@ The contract requires $t\leq m$ and
 after every change of the committee or of the threshold. Any two quorums then share more than $m/3$ members and hence at least one honest one. With $t=\lfloor 2m/3\rfloor+1$ the honest verifiers can still form a quorum on their own.
 
 \subsection{Private Projects and Sketch Audits}
+\label{sec:audit}
 A creator need not hand over a confidential project. The sketch records are sufficient for the comparison, but a creator could send made-up records for stolen files. The records are therefore committed through $s$, and each verifier spot-checks them: it privately draws $q$ files with probability proportional to their size, asks for these files only, recomputes their records and refuses to sign if one of them differs. The sizes are part of the leaves $\ell_i$; a creator who understates the size of a file could never prove that file against $R$ later. Proposition~\ref{prop:audit} bounds the chance of cheating. Sketches consist of hashes of short token sequences. They do not reveal the files directly, but common code can be guessed, so they stay with the committee.
 
 \subsection{Disputes, Revocation and Key Recovery}
@@ -649,11 +651,12 @@ Measured FPR & 0.0 & 2.6 & 2.0 & 1.2 & \textbf{1.4}\\
 
 Over 200 random splits of the independent modules, the measured FPR is 1.9\% on average with a standard deviation of 0.9 points, in agreement with Proposition~\ref{prop:fpr}.
 
-\emph{Documents.} All exact, reformatted, lightly paraphrased, shuffled and randomly edited copies are found, and 99.7\% of the 40\% excerpts, at an FPR of 1.6\%. Three attacks remain difficult: replacing 40\% of the content words by synonyms (49\% detected), 15\% excerpts (56\%), and a combination of all operators (66\%). Averaged over 200 random splits of the independent stories, these rates are only 37\%, 40\% and 62\%; with $\alpha=5\%$ they are 100\%, 90\% and 100\%. On the synonym attack, plain Jaccard similarity is better (76\%), and so is the oracle without its anchor view (91\%), since most of the anchors of a story are content words. The anchors pay for themselves when a language model does the rewriting (Section~\ref{sec:eval}-C). The loss at a small $\alpha$ is caused by recurring reports, for example on weekly bill auctions, which the agency produces from the text of the previous week. They are not independent of each other, but they are part of the calibration set and raise the evidence that the oracle demands. If the 38 stories that share ten consecutive words with a registered story are left out, the oracle finds all copies at $\alpha=2\%$ except 10\% of the 15\% excerpts. We made this analysis after we had seen the first results; Section~S2 of the supplementary material repeats it for other lengths of the passage. It shows that a registry should keep series of related works out of its calibration data.
+\emph{Documents.} All exact, reformatted, lightly paraphrased, shuffled and randomly edited copies are found, and 99.7\% of the 40\% excerpts, at an FPR of 1.6\%. Three attacks remain difficult: replacing 40\% of the content words by synonyms (49\% detected), 15\% excerpts (56\%), and a combination of all operators (66\%). Averaged over 200 random splits of the independent stories, these rates are only 37\%, 40\% and 62\%; with $\alpha=5\%$ they are 100\%, 90\% and 100\%. On the synonym attack, plain Jaccard similarity is better (76\%), and so is the oracle without its anchor view (91\%), since most of the anchors of a story are content words. The anchors pay for themselves when a language model does the rewriting (Section~\ref{sec:rq2}). The loss at a small $\alpha$ is caused by recurring reports, for example on weekly bill auctions, which the agency produces from the text of the previous week. They are not independent of each other, but they are part of the calibration set and raise the evidence that the oracle demands. If the 38 stories that share ten consecutive words with a registered story are left out, the oracle finds all copies at $\alpha=2\%$ except 10\% of the 15\% excerpts. We made this analysis after we had seen the first results; Section~S2 of the supplementary material repeats it for other lengths of the passage. It shows that a registry should keep series of related works out of its calibration data.
 
 \emph{Images.} With geometric verification, the oracle finds 99.9\% of the transformed photographs, and at least 98\% for each of the 16 attacks, at an FPR of 3.0\% (95\% interval 1.8\%--4.9\%; 2.0\% on average over 200 random splits). The perceptual fingerprint alone misses 26\% of the photographs that were rotated by $5^\circ$ and 69\% of the off-center crops. Rotations by up to $90^\circ$ do not hide a copy from the geometric test, but crops that keep 60\% of each side succeed in 42\% of the cases. Interface designs are harder. Our synthetic designs consist of similar buttons, cards and lines of text, so that keypoints also agree between independent designs. The oracle finds 78\% of their copies, but only 4\% of the off-center crops and framed screenshots, at an FPR of 6.0\% (1.9\% over random splits).
 
 \subsection{RQ2: Plagiarism by People and by a Language Model}
+\label{sec:rq2}
 \emph{Student programs.} The IR-Plag data set~\cite{karnalim2019source} contains 355 Java programs in which people disguised one of seven given programs at six levels~\cite{faidhi1987empirical}, from changed comments to changed decision logic, and 105 solutions that were written independently for the same tasks. The programs are short (27 lines in the median), and independent solutions resemble each other because they solve the same exercise. For each task, the oracle uses the other six tasks as background corpus and the 15 independent solutions as calibration set. A program is flagged if it has the smallest possible p-value, 1/16. JPlag and Dolos are calibrated in the same way.
 
 Fig.~\ref{fig:students} shows the result. OutShine detects 83.4\% of the plagiarized programs (95\% interval 79.2\%--86.9\%), Dolos 41.7\% and JPlag 18.9\%. JPlag with token sequence normalization~\cite{saglam2024detecting} finds 15.2\%. If each independent solution is tested against the other 14, OutShine flags 7 of 105, Dolos 6 and JPlag 2, as expected at this level. The difference in detection is largest at the higher levels: at levels 4--6 the oracle still finds 76\%, Dolos 26\% and JPlag a single one of 182 programs. The anchors make this difference. Without them, the oracle drops to 49.0\%. The area under the ROC curve, averaged over the tasks, is 0.91 for OutShine, 0.66 for Dolos and 0.53 for JPlag. Token-based tools compare control structure, which differs less between independent solutions of a short exercise than between an original and a disguised copy. Names of called methods, output strings and constants are more characteristic.

@@ -1,0 +1,775 @@
+\begin{thebibliography}{100}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{marlow2013activity}
+J.~Marlow, L.~Dabbish, Activity traces and signals in software developer
+  recruitment and hiring, in: Proc. 16th ACM Conf. Comput. Supported
+  Cooperative Work (CSCW), San Antonio, TX, USA, 2013, pp. 145--156.
+\newblock \href {https://doi.org/10.1145/2441776.2441794}
+  {\path{doi:10.1145/2441776.2441794}}.
+
+\bibitem{henle2019resume}
+C.~A. Henle, B.~R. Dineen, M.~K. Duffy, Assessing intentional resume deception:
+  {D}evelopment and nomological network of a resume fraud measure, J. Bus.
+  Psychol. 34~(1) (2019) 87--106.
+\newblock \href {https://doi.org/10.1007/s10869-017-9527-4}
+  {\path{doi:10.1007/s10869-017-9527-4}}.
+
+\bibitem{he2026fakestars}
+H.~He, H.~Yang, P.~Burckhardt, A.~Kapravelos, B.~Vasilescu, C.~K{\"a}stner, Six
+  million (suspected) fake stars on {GitHub}: {A} growing spiral of popularity
+  contests, spams, and malware, in: Proc. IEEE/ACM 48th Int. Conf. Softw. Eng.
+  (ICSE), Rio de Janeiro, Brazil, 2026, arXiv:2412.13459.
+\newblock \href {https://doi.org/10.1145/3744916.3764531}
+  {\path{doi:10.1145/3744916.3764531}}.
+
+\bibitem{novak2019source}
+M.~Novak, M.~Joy, D.~Kermek, Source-code similarity detection and detection
+  tools used in academia: {A} systematic review, ACM Trans. Comput. Educ.
+  19~(3) (2019) 27:1--27:37.
+\newblock \href {https://doi.org/10.1145/3313290} {\path{doi:10.1145/3313290}}.
+
+\bibitem{foltynek2019academic}
+T.~Folt{\'y}nek, N.~Meuschke, B.~Gipp, Academic plagiarism detection: {A}
+  systematic literature review, ACM Comput. Surv. 52~(6) (2019) 112:1--112:42.
+\newblock \href {https://doi.org/10.1145/3345317} {\path{doi:10.1145/3345317}}.
+
+\bibitem{park2026uncovering}
+S.~Park, S.~Han, S.~Woo, Uncovering similar but different packages in {PyPI}
+  and potential security threats, Proc. ACM Softw. Eng. (2026).
+\newblock \href {https://doi.org/10.1145/3808217} {\path{doi:10.1145/3808217}}.
+
+\bibitem{nakamoto2008bitcoin}
+S.~Nakamoto, \href{https://bitcoin.org/bitcoin.pdf}{Bitcoin: {A} peer-to-peer
+  electronic cash system}, White paper (2008).
+\newline\urlprefix\url{https://bitcoin.org/bitcoin.pdf}
+
+\bibitem{wood2014ethereum}
+G.~Wood, \href{https://ethereum.github.io/yellowpaper/paper.pdf}{Ethereum: {A}
+  secure decentralised generalised transaction ledger}, Ethereum Project Yellow
+  Paper (2014).
+\newline\urlprefix\url{https://ethereum.github.io/yellowpaper/paper.pdf}
+
+\bibitem{bonneau2015sok}
+J.~Bonneau, A.~Miller, J.~Clark, A.~Narayanan, J.~A. Kroll, E.~W. Felten,
+  {SoK}: {R}esearch perspectives and challenges for {Bitcoin} and
+  cryptocurrencies, in: Proc. IEEE Symp. Secur. Privacy (S\&P), San Jose, CA,
+  USA, 2015, pp. 104--121.
+\newblock \href {https://doi.org/10.1109/SP.2015.14}
+  {\path{doi:10.1109/SP.2015.14}}.
+
+\bibitem{gipp2015decentralized}
+B.~Gipp, N.~Meuschke, A.~Gernandt, Decentralized trusted timestamping using the
+  crypto currency {Bitcoin}, in: Proc. iConference, Newport Beach, CA, USA,
+  2015, arXiv:1502.04015.
+
+\bibitem{hepp2018originstamp}
+T.~Hepp, A.~Schoenhals, C.~Gondek, B.~Gipp, {OriginStamp}: {A}
+  blockchain-backed system for decentralized trusted timestamping, it -- Inf.
+  Technol. 60~(5--6) (2018) 273--281.
+\newblock \href {https://doi.org/10.1515/itit-2018-0020}
+  {\path{doi:10.1515/itit-2018-0020}}.
+
+\bibitem{turkanovic2018eductx}
+M.~Turkanovi{\'c}, M.~H{\"o}lbl, K.~Ko{\v{s}}i{\v{c}}, M.~Heri{\v{c}}ko,
+  A.~Kami{\v{s}}ali{\'c}, {EduCTX}: {A} blockchain-based higher education
+  credit platform, IEEE Access 6 (2018) 5112--5127.
+\newblock \href {https://doi.org/10.1109/ACCESS.2018.2789929}
+  {\path{doi:10.1109/ACCESS.2018.2789929}}.
+
+\bibitem{grech2017blockchain}
+A.~Grech, A.~F. Camilleri, Blockchain in education, JRC Science for Policy
+  Report EUR 28778 EN, Publications Office of the European Union, Luxembourg
+  (2017).
+\newblock \href {https://doi.org/10.2760/60649} {\path{doi:10.2760/60649}}.
+
+\bibitem{rustemi2023systematic}
+A.~Rustemi, F.~Dalipi, V.~Atanasovski, A.~Risteski, A systematic literature
+  review on blockchain-based systems for academic certificate verification,
+  IEEE Access 11 (2023) 64679--64696.
+\newblock \href {https://doi.org/10.1109/ACCESS.2023.3289598}
+  {\path{doi:10.1109/ACCESS.2023.3289598}}.
+
+\bibitem{savelyev2018copyright}
+A.~Savelyev, Copyright in the blockchain era: {P}romises and challenges,
+  Comput. Law Secur. Rev. 34~(3) (2018) 550--561.
+
+\bibitem{xiao2020blockchain}
+L.~Xiao, W.~Huang, Y.~Xie, W.~Xiao, K.-C. Li, A blockchain-based traceable {IP}
+  copyright protection algorithm, IEEE Access 8 (2020) 49532--49542.
+\newblock \href {https://doi.org/10.1109/ACCESS.2020.2969990}
+  {\path{doi:10.1109/ACCESS.2020.2969990}}.
+
+\bibitem{jing2021blockchain}
+N.~Jing, Q.~Liu, V.~Sugumaran, A blockchain-based code copyright management
+  system, Inf. Process. Manage. 58~(3) (2021) 102518.
+\newblock \href {https://doi.org/10.1016/j.ipm.2021.102518}
+  {\path{doi:10.1016/j.ipm.2021.102518}}.
+
+\bibitem{chen2020dcdchain}
+Z.~Chen, Y.~Wang, T.~Ni, H.~Zhong, {DCDChain}: {A} credible architecture of
+  digital copyright detection based on blockchain, arXiv:2010.01235 (2020).
+
+\bibitem{muzahid2024outshine}
+L.~I. Muzahid, A.~A. Junayed, Solving technology project theft through
+  {OutShine}, White paper, Team NFT Hunters, submitted to the Blockchain
+  Olympiad (Sep. 2024).
+
+\bibitem{prechelt2002jplag}
+L.~Prechelt, G.~Malpohl, M.~Philippsen, Finding plagiarisms among a set of
+  programs with {JPlag}, J. Universal Comput. Sci. 8~(11) (2002) 1016--1038.
+\newblock \href {https://doi.org/10.3217/jucs-008-11-1016}
+  {\path{doi:10.3217/jucs-008-11-1016}}.
+
+\bibitem{maertens2022dolos}
+R.~Maertens, C.~V. Petegem, N.~Strijbol, T.~Baeyens, A.~C. Jacobs, P.~Dawyndt,
+  B.~Mesuere, Dolos: {L}anguage-agnostic plagiarism detection in source code,
+  J. Comput. Assist. Learn. 38~(4) (2022) 1046--1061.
+\newblock \href {https://doi.org/10.1111/jcal.12662}
+  {\path{doi:10.1111/jcal.12662}}.
+
+\bibitem{berne1886}
+\href{https://www.wipo.int/treaties/en/ip/berne/}{Berne convention for the
+  protection of literary and artistic works (as amended on {September} 28,
+  1979)}, World Intellectual Property Organization (1979).
+\newline\urlprefix\url{https://www.wipo.int/treaties/en/ip/berne/}
+
+\bibitem{bdcopyright2023}
+{Government of the People's Republic of Bangladesh}, Copyright act, 2023,
+  Bangladesh Gazette (2023).
+
+\bibitem{karnalim2019source}
+O.~Karnalim, S.~Budi, H.~Toba, M.~Joy, Source code plagiarism detection in
+  academia with information retrieval: {D}ataset and the observation, Inform.
+  Educ. 18~(2) (2019) 321--344.
+\newblock \href {https://doi.org/10.15388/infedu.2019.15}
+  {\path{doi:10.15388/infedu.2019.15}}.
+
+\bibitem{haber1991time}
+S.~Haber, W.~S. Stornetta, How to time-stamp a digital document, J. Cryptol.
+  3~(2) (1991) 99--111.
+\newblock \href {https://doi.org/10.1007/BF00196791}
+  {\path{doi:10.1007/BF00196791}}.
+
+\bibitem{bayer1993improving}
+D.~Bayer, S.~Haber, W.~S. Stornetta, Improving the efficiency and reliability
+  of digital time-stamping, in: Sequences {II}: {M}ethods in Communication,
+  Security, and Computer Science, Springer, New York, NY, USA, 1993, pp.
+  329--334.
+\newblock \href {https://doi.org/10.1007/978-1-4613-9323-8_24}
+  {\path{doi:10.1007/978-1-4613-9323-8_24}}.
+
+\bibitem{rfc6962}
+B.~Laurie, A.~Langley, E.~Kasper, Certificate transparency, RFC 6962, Internet
+  Engineering Task Force (2013).
+\newblock \href {https://doi.org/10.17487/RFC6962}
+  {\path{doi:10.17487/RFC6962}}.
+
+\bibitem{rfc9162}
+B.~Laurie, E.~Messeri, R.~Stradling, Certificate transparency version 2.0, RFC
+  9162, Internet Engineering Task Force (2021).
+\newblock \href {https://doi.org/10.17487/RFC9162}
+  {\path{doi:10.17487/RFC9162}}.
+
+\bibitem{crosby2009efficient}
+S.~A. Crosby, D.~S. Wallach, Efficient data structures for tamper-evident
+  logging, in: Proc. 18th USENIX Secur. Symp., Montreal, QC, Canada, 2009, pp.
+  317--334.
+
+\bibitem{blockcerts2016}
+{Blockcerts}, \href{https://www.blockcerts.org}{Blockcerts: {T}he open standard
+  for blockchain credentials} (2016).
+\newline\urlprefix\url{https://www.blockcerts.org}
+
+\bibitem{alammary2019blockchain}
+A.~Alammary, S.~Alhazmi, M.~Almasri, S.~Gillani, Blockchain-based applications
+  in education: {A} systematic review, Appl. Sci. 9~(12) (2019) 2400.
+\newblock \href {https://doi.org/10.3390/app9122400}
+  {\path{doi:10.3390/app9122400}}.
+
+\bibitem{w3c2025vc}
+{World Wide Web Consortium},
+  \href{https://www.w3.org/TR/vc-data-model-2.0/}{Verifiable credentials data
+  model v2.0}, W3C Recommendation (May 2025).
+\newline\urlprefix\url{https://www.w3.org/TR/vc-data-model-2.0/}
+
+\bibitem{weyl2022decentralized}
+E.~G. Weyl, P.~Ohlhaver, V.~Buterin, Decentralized society: {F}inding {Web3}'s
+  soul, SSRN Working Paper 4105763 (2022).
+\newblock \href {https://doi.org/10.2139/ssrn.4105763}
+  {\path{doi:10.2139/ssrn.4105763}}.
+
+\bibitem{erc5192}
+T.~Daubensch{\"u}tz, Anders,
+  \href{https://eips.ethereum.org/EIPS/eip-5192}{{ERC-5192}: {M}inimal
+  soulbound {NFTs}}, Ethereum Improvement Proposals, no. 5192 (2022).
+\newline\urlprefix\url{https://eips.ethereum.org/EIPS/eip-5192}
+
+\bibitem{newman2022sigstore}
+Z.~Newman, J.~S. Meyers, S.~Torres-Arias, Sigstore: {S}oftware signing for
+  everybody, in: Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS), Los
+  Angeles, CA, USA, 2022, pp. 2353--2367.
+\newblock \href {https://doi.org/10.1145/3548606.3560596}
+  {\path{doi:10.1145/3548606.3560596}}.
+
+\bibitem{torresarias2019intoto}
+S.~Torres-Arias, H.~Afzali, T.~K. Kuppusamy, R.~Curtmola, J.~Cappos, in-toto:
+  {P}roviding farm-to-table guarantees for bits and bytes, in: Proc. 28th
+  USENIX Secur. Symp., Santa Clara, CA, USA, 2019, pp. 1393--1410.
+
+\bibitem{c2pa2025}
+{Coalition for Content Provenance and Authenticity},
+  \href{https://c2pa.org/specifications/specifications/2.2/index.html}{{C2PA}
+  technical specification, version 2.2} (May 2025).
+\newline\urlprefix\url{https://c2pa.org/specifications/specifications/2.2/index.html}
+
+\bibitem{dicosmo2017software}
+R.~D. Cosmo, S.~Zacchiroli, Software {Heritage}: {W}hy and how to preserve
+  software source code, in: Proc. 14th Int. Conf. Digit. Preservation (iPRES),
+  Kyoto, Japan, 2017.
+
+\bibitem{swhid2025}
+{ISO/IEC}, Information technology---{SoftWare Hash IDentifier} ({SWHID})
+  specification {V1.2}, International Standard ISO/IEC 18670:2025 (2025).
+
+\bibitem{finck2019copyright}
+M.~Finck, V.~Moscon, Copyright law on blockchains: {B}etween new forms of
+  rights administration and digital rights management 2.0, IIC -- Int. Rev.
+  Intellect. Prop. Compet. Law 50~(1) (2019) 77--108.
+\newblock \href {https://doi.org/10.1007/s40319-018-00776-8}
+  {\path{doi:10.1007/s40319-018-00776-8}}.
+
+\bibitem{bodo2018blockchain}
+B.~Bod{\'o}, D.~Gervais, J.~P. Quintais, Blockchain and smart contracts: {T}he
+  missing link in copyright licensing?, Int. J. Law Inf. Technol. 26~(4) (2018)
+  311--336.
+\newblock \href {https://doi.org/10.1093/ijlit/eay014}
+  {\path{doi:10.1093/ijlit/eay014}}.
+
+\bibitem{wang2021nft}
+Q.~Wang, R.~Li, Q.~Wang, S.~Chen, Non-fungible token ({NFT}): {O}verview,
+  evaluation, opportunities and challenges, arXiv:2105.07447 (2021).
+
+\bibitem{das2022understanding}
+D.~Das, P.~Bose, N.~Ruaro, C.~Kruegel, G.~Vigna, Understanding security issues
+  in the {NFT} ecosystem, in: Proc. ACM SIGSAC Conf. Comput. Commun. Secur.
+  (CCS), Los Angeles, CA, USA, 2022, pp. 667--681.
+\newblock \href {https://doi.org/10.1145/3548606.3559342}
+  {\path{doi:10.1145/3548606.3559342}}.
+
+\bibitem{story2025attestation}
+{Story Foundation},
+  \href{https://docs.story.foundation/concepts/story-attestation-service}{Story
+  attestation service} (2025).
+\newline\urlprefix\url{https://docs.story.foundation/concepts/story-attestation-service}
+
+\bibitem{daian2020flash}
+P.~Daian, S.~Goldfeder, T.~Kell, Y.~Li, X.~Zhao, I.~Bentov, L.~Breidenbach,
+  A.~Juels, Flash {Boys} 2.0: {F}rontrunning in decentralized exchanges, miner
+  extractable value, and consensus instability, in: Proc. IEEE Symp. Secur.
+  Privacy (S\&P), San Francisco, CA, USA, 2020, pp. 910--927.
+\newblock \href {https://doi.org/10.1109/SP40000.2020.00040}
+  {\path{doi:10.1109/SP40000.2020.00040}}.
+
+\bibitem{eskandari2019sok}
+S.~Eskandari, S.~Moosavi, J.~Clark, {SoK}: {T}ransparent dishonesty:
+  {F}ront-running attacks on blockchain, in: Financial Cryptography and Data
+  Security (FC 2019 Workshops), Vol. 11599 of Lecture Notes in Computer
+  Science, Springer, 2020, pp. 170--189.
+\newblock \href {https://doi.org/10.1007/978-3-030-43725-1_13}
+  {\path{doi:10.1007/978-3-030-43725-1_13}}.
+
+\bibitem{blum1983coin}
+M.~Blum, Coin flipping by telephone: {A} protocol for solving impossible
+  problems, ACM SIGACT News 15~(1) (1983) 23--27.
+\newblock \href {https://doi.org/10.1145/1008908.1008911}
+  {\path{doi:10.1145/1008908.1008911}}.
+
+\bibitem{breidenbach2018hydra}
+L.~Breidenbach, P.~Daian, F.~Tram{\`e}r, A.~Juels, Enter the {Hydra}: {T}owards
+  principled bug bounties and exploit-resistant smart contracts, in: Proc. 27th
+  USENIX Secur. Symp., 2018, pp. 1335--1352.
+
+\bibitem{kelkar2020order}
+M.~Kelkar, F.~Zhang, S.~Goldfeder, A.~Juels, Order-fairness for {Byzantine}
+  consensus, in: Proc. Adv. Cryptol. (CRYPTO), Vol. 12172 of Lecture Notes in
+  Computer Science, 2020, pp. 451--480.
+\newblock \href {https://doi.org/10.1007/978-3-030-56877-1_16}
+  {\path{doi:10.1007/978-3-030-56877-1_16}}.
+
+\bibitem{malkhi1998byzantine}
+D.~Malkhi, M.~Reiter, Byzantine quorum systems, Distrib. Comput. 11~(4) (1998)
+  203--213.
+\newblock \href {https://doi.org/10.1007/s004460050050}
+  {\path{doi:10.1007/s004460050050}}.
+
+\bibitem{castro1999pbft}
+M.~Castro, B.~Liskov, Practical {Byzantine} fault tolerance, in: Proc. 3rd
+  USENIX Symp. Operating Syst. Design Implement. (OSDI), New Orleans, LA, USA,
+  1999, pp. 173--186.
+
+\bibitem{yin2019hotstuff}
+M.~Yin, D.~Malkhi, M.~K. Reiter, G.~G. Gueta, I.~Abraham, {HotStuff}: {BFT}
+  consensus with linearity and responsiveness, in: Proc. ACM Symp. Princ.
+  Distrib. Comput. (PODC), Toronto, ON, Canada, 2019, pp. 347--356.
+\newblock \href {https://doi.org/10.1145/3293611.3331591}
+  {\path{doi:10.1145/3293611.3331591}}.
+
+\bibitem{luu2015demystifying}
+L.~Luu, J.~Teutsch, R.~Kulkarni, P.~Saxena, Demystifying incentives in the
+  consensus computer, in: Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS),
+  2015, pp. 706--719.
+
+\bibitem{albreiki2020trustworthy}
+H.~Al-Breiki, M.~H.~U. Rehman, K.~Salah, D.~Svetinovic, Trustworthy blockchain
+  oracles: {R}eview, comparison, and open research challenges, IEEE Access 8
+  (2020) 85675--85685.
+\newblock \href {https://doi.org/10.1109/ACCESS.2020.2992698}
+  {\path{doi:10.1109/ACCESS.2020.2992698}}.
+
+\bibitem{eskandari2021oracles}
+S.~Eskandari, M.~Salehi, W.~C. Gu, J.~Clark, {SoK}: {O}racles from the ground
+  truth to market manipulation, in: Proc. 3rd ACM Conf. Adv. Financial Technol.
+  (AFT), 2021, pp. 127--141.
+\newblock \href {https://doi.org/10.1145/3479722.3480994}
+  {\path{doi:10.1145/3479722.3480994}}.
+
+\bibitem{atzei2017survey}
+N.~Atzei, M.~Bartoletti, T.~Cimoli, A survey of attacks on {Ethereum} smart
+  contracts ({SoK}), in: Principles of Security and Trust (POST 2017), Vol.
+  10204 of Lecture Notes in Computer Science, Springer, 2017, pp. 164--186.
+\newblock \href {https://doi.org/10.1007/978-3-662-54455-6_8}
+  {\path{doi:10.1007/978-3-662-54455-6_8}}.
+
+\bibitem{luu2016making}
+L.~Luu, D.-H. Chu, H.~Olickel, P.~Saxena, A.~Hobor, Making smart contracts
+  smarter, in: Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS), Vienna,
+  Austria, 2016, pp. 254--269.
+\newblock \href {https://doi.org/10.1145/2976749.2978309}
+  {\path{doi:10.1145/2976749.2978309}}.
+
+\bibitem{boneh2018compact}
+D.~Boneh, M.~Drijvers, G.~Neven, Compact multi-signatures for smaller
+  blockchains, in: Proc. Adv. Cryptol. (ASIACRYPT), Vol. 11273 of Lecture Notes
+  in Computer Science, 2018, pp. 435--464.
+\newblock \href {https://doi.org/10.1007/978-3-030-03329-3_15}
+  {\path{doi:10.1007/978-3-030-03329-3_15}}.
+
+\bibitem{komlo2021frost}
+C.~Komlo, I.~Goldberg, {FROST}: {F}lexible round-optimized {Schnorr} threshold
+  signatures, in: Selected Areas in Cryptography (SAC 2020), Vol. 12804 of
+  Lecture Notes in Computer Science, Springer, 2021, pp. 34--65.
+\newblock \href {https://doi.org/10.1007/978-3-030-81652-0_2}
+  {\path{doi:10.1007/978-3-030-81652-0_2}}.
+
+\bibitem{rfc9591}
+D.~Connolly, C.~Komlo, I.~Goldberg, C.~A. Wood, The flexible round-optimized
+  {Schnorr} threshold ({FROST}) protocol for two-round {Schnorr} signatures,
+  RFC 9591, Internet Research Task Force (2024).
+\newblock \href {https://doi.org/10.17487/RFC9591}
+  {\path{doi:10.17487/RFC9591}}.
+
+\bibitem{boneh2022tapa}
+D.~Boneh, C.~Komlo, Threshold signatures with private accountability, in: Proc.
+  Adv. Cryptol. (CRYPTO), Vol. 13510 of Lecture Notes in Computer Science,
+  2022, pp. 551--581.
+\newblock \href {https://doi.org/10.1007/978-3-031-15985-5_19}
+  {\path{doi:10.1007/978-3-031-15985-5_19}}.
+
+\bibitem{roy2007survey}
+C.~K. Roy, J.~R. Cordy, A survey on software clone detection research, Tech.
+  Rep. 2007-541, School of Computing, Queen's University, Kingston, ON, Canada
+  (2007).
+
+\bibitem{roy2009comparison}
+C.~K. Roy, J.~R. Cordy, R.~Koschke, Comparison and evaluation of code clone
+  detection techniques and tools: {A} qualitative approach, Sci. Comput.
+  Program. 74~(7) (2009) 470--495.
+\newblock \href {https://doi.org/10.1016/j.scico.2009.02.007}
+  {\path{doi:10.1016/j.scico.2009.02.007}}.
+
+\bibitem{faidhi1987empirical}
+J.~A.~W. Faidhi, S.~K. Robinson, An empirical approach for detecting program
+  similarity and plagiarism within a university programming environment,
+  Comput. Educ. 11~(1) (1987) 11--19.
+
+\bibitem{schleimer2003winnowing}
+S.~Schleimer, D.~S. Wilkerson, A.~Aiken, Winnowing: {L}ocal algorithms for
+  document fingerprinting, in: Proc. ACM SIGMOD Int. Conf. Manage. Data, San
+  Diego, CA, USA, 2003, pp. 76--85.
+\newblock \href {https://doi.org/10.1145/872757.872770}
+  {\path{doi:10.1145/872757.872770}}.
+
+\bibitem{saglam2024detecting}
+T.~Sa{\u{g}}lam, M.~Br{\"o}del, L.~Schmid, S.~Hahner, Detecting automatic
+  software plagiarism via token sequence normalization, in: Proc. IEEE/ACM 46th
+  Int. Conf. Softw. Eng. (ICSE), 2024, pp. 1--13.
+\newblock \href {https://doi.org/10.1145/3597503.3639192}
+  {\path{doi:10.1145/3597503.3639192}}.
+
+\bibitem{saglam2025evaluating}
+T.~Sa{\u{g}}lam, L.~Schmid, Evaluating software plagiarism detection in the age
+  of {AI}: {A}utomated obfuscation and lessons for academic integrity,
+  arXiv:2505.20158 (2025).
+
+\bibitem{maisch2026same}
+R.~Maisch, L.~Schmid, T.~Sa{\u{g}}lam, N.~Niehues, Same same but different:
+  {P}reventing refactoring attacks on software plagiarism detection, in: Proc.
+  IEEE/ACM 48th Int. Conf. Softw. Eng. (ICSE), 2026, arXiv:2510.25057.
+
+\bibitem{fedorov2026detection}
+N.~Fedorov, A.~Monden, H.~Inayoshi, H.~Tamada, M.~Tsunoda, Detection of
+  {LLM}-assisted code plagiarism using k-gram software birthmarks,
+  arXiv:2607.03014 (2026).
+
+\bibitem{lopes2017dejavu}
+C.~V. Lopes, P.~Maj, P.~Martins, V.~Saini, D.~Yang, J.~Zitny, H.~Sajnani,
+  J.~Vitek, {D{\'e}j{\`a}Vu}: {A} map of code duplicates on {GitHub}, Proc. ACM
+  Program. Lang. 1~(OOPSLA), art. no. 84 (2017).
+\newblock \href {https://doi.org/10.1145/3133908} {\path{doi:10.1145/3133908}}.
+
+\bibitem{feng2020codebert}
+Z.~Feng, et~al., {CodeBERT}: {A} pre-trained model for programming and natural
+  languages, in: Findings of the Assoc. Comput. Linguistics: EMNLP 2020, 2020,
+  pp. 1536--1547.
+\newblock \href {https://doi.org/10.18653/v1/2020.findings-emnlp.139}
+  {\path{doi:10.18653/v1/2020.findings-emnlp.139}}.
+
+\bibitem{guo2021graphcodebert}
+D.~Guo, et~al., {GraphCodeBERT}: {P}re-training code representations with data
+  flow, in: Proc. Int. Conf. Learn. Represent. (ICLR), 2021.
+
+\bibitem{broder1997resemblance}
+A.~Z. Broder, On the resemblance and containment of documents, in: Proc.
+  Compression Complexity {SEQUENCES}, Salerno, Italy, 1997, pp. 21--29.
+\newblock \href {https://doi.org/10.1109/SEQUEN.1997.666900}
+  {\path{doi:10.1109/SEQUEN.1997.666900}}.
+
+\bibitem{broder1997syntactic}
+A.~Z. Broder, S.~C. Glassman, M.~S. Manasse, G.~Zweig, Syntactic clustering of
+  the {Web}, Comput. Netw. ISDN Syst. 29~(8--13) (1997) 1157--1166.
+\newblock \href {https://doi.org/10.1016/S0169-7552(97)00031-7}
+  {\path{doi:10.1016/S0169-7552(97)00031-7}}.
+
+\bibitem{indyk1998approximate}
+P.~Indyk, R.~Motwani, Approximate nearest neighbors: {T}owards removing the
+  curse of dimensionality, in: Proc. 30th ACM Symp. Theory Comput. (STOC),
+  Dallas, TX, USA, 1998, pp. 604--613.
+\newblock \href {https://doi.org/10.1145/276698.276876}
+  {\path{doi:10.1145/276698.276876}}.
+
+\bibitem{gionis1999similarity}
+A.~Gionis, P.~Indyk, R.~Motwani, Similarity search in high dimensions via
+  hashing, in: Proc. 25th Int. Conf. Very Large Data Bases (VLDB), Edinburgh,
+  U.K., 1999, pp. 518--529.
+
+\bibitem{charikar2002similarity}
+M.~S. Charikar, Similarity estimation techniques from rounding algorithms, in:
+  Proc. 34th ACM Symp. Theory Comput. (STOC), Montreal, QC, Canada, 2002, pp.
+  380--388.
+\newblock \href {https://doi.org/10.1145/509907.509965}
+  {\path{doi:10.1145/509907.509965}}.
+
+\bibitem{manku2007detecting}
+G.~S. Manku, A.~Jain, A.~D. Sarma, Detecting near-duplicates for web crawling,
+  in: Proc. 16th Int. Conf. World Wide Web (WWW), Banff, AB, Canada, 2007, pp.
+  141--150.
+\newblock \href {https://doi.org/10.1145/1242572.1242592}
+  {\path{doi:10.1145/1242572.1242592}}.
+
+\bibitem{potthast2010evaluation}
+M.~Potthast, B.~Stein, A.~Barr{\'o}n-Cede{\~n}o, P.~Rosso, An evaluation
+  framework for plagiarism detection, in: Proc. 23rd Int. Conf. Comput.
+  Linguistics (COLING): Posters, Beijing, China, 2010, pp. 997--1005.
+
+\bibitem{greiner2025overview}
+A.~Greiner-Petter, M.~Fr{\"o}be, J.~P. Wahle, T.~Ruas, B.~Gipp, A.~Aizawa,
+  M.~Potthast, Overview of the plagiarism detection task at {PAN} 2025, in:
+  Working Notes CLEF, Vol. 4038 of CEUR Workshop Proceedings, 2025, pp.
+  3575--3585.
+
+\bibitem{bevendorff2026overview}
+J.~Bevendorff, et~al., Overview of {PAN} 2026: {V}oight-{K}ampff generative
+  {AI} detection, text watermarking, multi-author writing style analysis,
+  generative plagiarism detection, and reasoning trajectory detection,
+  arXiv:2602.09147 (2026).
+
+\bibitem{krishna2023paraphrasing}
+K.~Krishna, Y.~Song, M.~Karpinska, J.~Wieting, M.~Iyyer, Paraphrasing evades
+  detectors of {AI}-generated text, but retrieval is an effective defense, in:
+  Proc. Adv. Neural Inf. Process. Syst. (NeurIPS), Vol.~36, 2023.
+
+\bibitem{zauner2010implementation}
+C.~Zauner, Implementation and benchmarking of perceptual image hash functions,
+  Master's thesis, Upper Austria Univ. Appl. Sci., Hagenberg, Austria (2010).
+
+\bibitem{monga2006perceptual}
+V.~Monga, B.~L. Evans, Perceptual image hashing via feature points:
+  {P}erformance evaluation and tradeoffs, IEEE Trans. Image Process. 15~(11)
+  (2006) 3452--3465.
+\newblock \href {https://doi.org/10.1109/TIP.2006.881948}
+  {\path{doi:10.1109/TIP.2006.881948}}.
+
+\bibitem{swaminathan2006robust}
+A.~Swaminathan, Y.~Mao, M.~Wu, Robust and secure image hashing, IEEE Trans.
+  Inf. Forensics Security 1~(2) (2006) 215--230.
+\newblock \href {https://doi.org/10.1109/TIFS.2006.873601}
+  {\path{doi:10.1109/TIFS.2006.873601}}.
+
+\bibitem{lowe2004distinctive}
+D.~G. Lowe, Distinctive image features from scale-invariant keypoints, Int. J.
+  Comput. Vis. 60~(2) (2004) 91--110.
+
+\bibitem{douze2009evaluation}
+M.~Douze, H.~J{\'e}gou, H.~Sandhawalia, L.~Amsaleg, C.~Schmid, Evaluation of
+  {GIST} descriptors for web-scale image search, in: Proc. ACM Int. Conf. Image
+  Video Retrieval (CIVR), Santorini, Greece, 2009, pp. 19:1--19:8.
+\newblock \href {https://doi.org/10.1145/1646396.1646421}
+  {\path{doi:10.1145/1646396.1646421}}.
+
+\bibitem{pizzi2022self}
+E.~Pizzi, S.~D. Roy, S.~N. Ravindra, P.~Goyal, M.~Douze, A self-supervised
+  descriptor for image copy detection, in: Proc. IEEE/CVF Conf. Comput. Vis.
+  Pattern Recognit. (CVPR), New Orleans, LA, USA, 2022, pp. 14532--14542.
+\newblock \href {https://doi.org/10.1109/CVPR52688.2022.01413}
+  {\path{doi:10.1109/CVPR52688.2022.01413}}.
+
+\bibitem{douze2021isc}
+M.~Douze, et~al., The 2021 image similarity dataset and challenge,
+  arXiv:2106.09672 (2021).
+
+\bibitem{struppek2022learning}
+L.~Struppek, D.~Hintersdorf, D.~Neider, K.~Kersting, Learning to break deep
+  perceptual hashing: {T}he use case {NeuralHash}, in: Proc. ACM Conf.
+  Fairness, Accountability, Transparency (FAccT), Seoul, South Korea, 2022, pp.
+  58--69.
+\newblock \href {https://doi.org/10.1145/3531146.3533073}
+  {\path{doi:10.1145/3531146.3533073}}.
+
+\bibitem{prokos2023squint}
+J.~Prokos, N.~Fendley, M.~Green, R.~Schuster, E.~Tromer, T.~Jois, Y.~Cao,
+  Squint hard enough: {A}ttacking perceptual hashing with adversarial machine
+  learning, in: Proc. 32nd USENIX Secur. Symp., Anaheim, CA, USA, 2023, pp.
+  211--228.
+
+\bibitem{vovk2005algorithmic}
+V.~Vovk, A.~Gammerman, G.~Shafer, Algorithmic Learning in a Random World,
+  Springer, New York, NY, USA, 2005.
+
+\bibitem{bates2023testing}
+S.~Bates, E.~Cand{\`e}s, L.~Lei, Y.~Romano, M.~Sesia, Testing for outliers with
+  conformal p-values, Ann. Statist. 51~(1) (2023) 149--178.
+\newblock \href {https://doi.org/10.1214/22-AOS2244}
+  {\path{doi:10.1214/22-AOS2244}}.
+
+\bibitem{zhu2025reliably}
+X.~Zhu, Y.~Ren, Y.~Cao, X.~Lin, F.~Fang, Y.~Li, Reliably bounding false
+  positives: {A} zero-shot machine-generated text detection framework via
+  multiscaled conformal prediction, in: Proc. 63rd Annu. Meeting Assoc. Comput.
+  Linguistics (ACL), 2025, pp. 12298--12319.
+\newblock \href {https://doi.org/10.18653/v1/2025.acl-long.601}
+  {\path{doi:10.18653/v1/2025.acl-long.601}}.
+
+\bibitem{benet2014ipfs}
+J.~Benet, {IPFS}---{C}ontent addressed, versioned, {P2P} file system,
+  arXiv:1407.3561 (2014).
+
+\bibitem{fips1804}
+{National Institute of Standards and Technology}, Secure hash standard ({SHS}),
+  Federal Information Processing Standards Publication FIPS PUB 180-4, NIST,
+  Gaithersburg, MD, USA (2015).
+\newblock \href {https://doi.org/10.6028/NIST.FIPS.180-4}
+  {\path{doi:10.6028/NIST.FIPS.180-4}}.
+
+\bibitem{eip712}
+R.~Bloemen, L.~Logvinov, J.~Evans,
+  \href{https://eips.ethereum.org/EIPS/eip-712}{{EIP-712}: {T}yped structured
+  data hashing and signing}, Ethereum Improvement Proposals, no. 712 (2017).
+\newline\urlprefix\url{https://eips.ethereum.org/EIPS/eip-712}
+
+\bibitem{eip721}
+W.~Entriken, D.~Shirley, J.~Evans, N.~Sachs,
+  \href{https://eips.ethereum.org/EIPS/eip-721}{{ERC-721}: {N}on-fungible token
+  standard}, Ethereum Improvement Proposals, no. 721 (2018).
+\newline\urlprefix\url{https://eips.ethereum.org/EIPS/eip-721}
+
+\bibitem{finck2018blockchains}
+M.~Finck, Blockchains and data protection in the {European Union}, Eur. Data
+  Prot. Law Rev. 4~(1) (2018) 17--35.
+
+\bibitem{gdpr2016}
+{European Parliament and Council of the European Union}, Regulation ({EU})
+  2016/679 ({General Data Protection Regulation}), Official Journal of the
+  European Union, L 119, pp. 1--88 (2016).
+
+\bibitem{kamiya2002ccfinder}
+T.~Kamiya, S.~Kusumoto, K.~Inoue, {CCFinder}: {A} multilinguistic token-based
+  code clone detection system for large scale source code, IEEE Trans. Softw.
+  Eng. 28~(7) (2002) 654--670.
+\newblock \href {https://doi.org/10.1109/TSE.2002.1019480}
+  {\path{doi:10.1109/TSE.2002.1019480}}.
+
+\bibitem{sajnani2016sourcerercc}
+H.~Sajnani, V.~Saini, J.~Svajlenko, C.~K. Roy, C.~V. Lopes, {SourcererCC}:
+  {S}caling code clone detection to big-code, in: Proc. 38th Int. Conf. Softw.
+  Eng. (ICSE), Austin, TX, USA, 2016, pp. 1157--1168.
+\newblock \href {https://doi.org/10.1145/2884781.2884877}
+  {\path{doi:10.1145/2884781.2884877}}.
+
+\bibitem{arandjelovic2012three}
+R.~Arandjelovi{\'c}, A.~Zisserman, Three things everyone should know to improve
+  object retrieval, in: Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR),
+  2012, pp. 2911--2918.
+
+\bibitem{douze2025faiss}
+M.~Douze, et~al., The {Faiss} library, IEEE Trans. Big DataEarly access (2025).
+\newblock \href {https://doi.org/10.1109/TBDATA.2025.3618474}
+  {\path{doi:10.1109/TBDATA.2025.3618474}}.
+
+\bibitem{fischler1981random}
+M.~A. Fischler, R.~C. Bolles, Random sample consensus: {A} paradigm for model
+  fitting with applications to image analysis and automated cartography,
+  Commun. ACM 24~(6) (1981) 381--395.
+
+\bibitem{merkle1988digital}
+R.~C. Merkle, A digital signature based on a conventional encryption function,
+  in: Advances in Cryptology---CRYPTO '87, Vol. 293 of Lecture Notes in
+  Computer Science, Springer, 1988, pp. 369--378.
+\newblock \href {https://doi.org/10.1007/3-540-48184-2_32}
+  {\path{doi:10.1007/3-540-48184-2_32}}.
+
+\bibitem{lamport2002specifying}
+L.~Lamport, Specifying Systems: The {TLA+} Language and Tools for Hardware and
+  Software Engineers, Addison-Wesley, Boston, MA, USA, 2002.
+
+\bibitem{yu1999model}
+Y.~Yu, P.~Manolios, L.~Lamport, Model checking {TLA+} specifications, in: Proc.
+  Correct Hardware Design Verification Methods (CHARME), Vol. 1703 of Lecture
+  Notes in Computer Science, 1999, pp. 54--66.
+\newblock \href {https://doi.org/10.1007/3-540-48153-2_6}
+  {\path{doi:10.1007/3-540-48153-2_6}}.
+
+\bibitem{openzeppelin5}
+{OpenZeppelin},
+  \href{https://docs.openzeppelin.com/contracts/5.x/}{{OpenZeppelin Contracts}
+  5.x documentation} (2025).
+\newline\urlprefix\url{https://docs.openzeppelin.com/contracts/5.x/}
+
+\bibitem{douceur2002sybil}
+J.~R. Douceur, The {Sybil} attack, in: Peer-to-Peer Systems (IPTPS 2002), Vol.
+  2429 of Lecture Notes in Computer Science, Springer, 2002, pp. 251--260.
+\newblock \href {https://doi.org/10.1007/3-540-45748-8_24}
+  {\path{doi:10.1007/3-540-45748-8_24}}.
+
+\bibitem{solidity0830}
+{Solidity Team}, \href{https://docs.soliditylang.org/en/v0.8.30/}{Solidity
+  documentation, release 0.8.30} (2025).
+\newline\urlprefix\url{https://docs.soliditylang.org/en/v0.8.30/}
+
+\bibitem{pyevm}
+{Ethereum Foundation}, \href{https://github.com/ethereum/py-evm}{py-evm: {A}
+  {Python} implementation of the {Ethereum Virtual Machine}} (2025).
+\newline\urlprefix\url{https://github.com/ethereum/py-evm}
+
+\bibitem{web3py}
+{Ethereum Foundation}, \href{https://github.com/ethereum/web3.py}{web3.py: {A}
+  {Python} library for interacting with {Ethereum}} (2025).
+\newline\urlprefix\url{https://github.com/ethereum/web3.py}
+
+\bibitem{foundry2026}
+{Foundry Contributors}, \href{https://github.com/foundry-rs/foundry}{Foundry:
+  {A} toolkit for {Ethereum} application development} (2026).
+\newline\urlprefix\url{https://github.com/foundry-rs/foundry}
+
+\bibitem{demillo1978hints}
+R.~A. DeMillo, R.~J. Lipton, F.~G. Sayward, Hints on test data selection:
+  {H}elp for the practicing programmer, Computer 11~(4) (1978) 34--41.
+
+\bibitem{feist2019slither}
+J.~Feist, G.~Grieco, A.~Groce, Slither: {A} static analysis framework for smart
+  contracts, in: Proc. IEEE/ACM 2nd Int. Workshop Emerg. Trends Softw. Eng.
+  Blockchain (WETSEB), Montreal, QC, Canada, 2019, pp. 8--15.
+\newblock \href {https://doi.org/10.1109/WETSEB.2019.00008}
+  {\path{doi:10.1109/WETSEB.2019.00008}}.
+
+\bibitem{wilson1927probable}
+E.~B. Wilson, Probable inference, the law of succession, and statistical
+  inference, J. Amer. Statist. Assoc. 22~(158) (1927) 209--212.
+\newblock \href {https://doi.org/10.1080/01621459.1927.10502953}
+  {\path{doi:10.1080/01621459.1927.10502953}}.
+
+\bibitem{lewis1997reuters}
+D.~D. Lewis, Reuters-21578 text categorization test collection, {D}istribution
+  1.0, AT\&T Labs--Research (1997).
+
+\bibitem{tfflowers2019}
+{The TensorFlow Team},
+  \href{http://download.tensorflow.org/example_images/flower_photos.tgz}{Flowers},
+  Dataset of 3,670 Creative Commons photographs (2019).
+\newline\urlprefix\url{http://download.tensorflow.org/example_images/flower_photos.tgz}
+
+\bibitem{coulthard2004author}
+M.~Coulthard, Author identification, idiolect, and linguistic uniqueness, Appl.
+  Linguistics 25~(4) (2004) 431--447.
+
+\bibitem{qwen2026qwen35}
+{Qwen Team}, \href{https://huggingface.co/Qwen/Qwen3.5-4B}{{Qwen3.5-4B} model
+  card} (2026).
+\newline\urlprefix\url{https://huggingface.co/Qwen/Qwen3.5-4B}
+
+\bibitem{wang2020minilm}
+W.~Wang, F.~Wei, L.~Dong, H.~Bao, N.~Yang, M.~Zhou, {MiniLM}: {D}eep
+  self-attention distillation for task-agnostic compression of pre-trained
+  transformers, in: Proc. Adv. Neural Inf. Process. Syst. (NeurIPS), Vol.~33,
+  2020, pp. 5776--5788.
+
+\bibitem{reimers2019sentence}
+N.~Reimers, I.~Gurevych, {Sentence-BERT}: {S}entence embeddings using {Siamese}
+  {BERT}-networks, in: Proc. Conf. Empirical Methods Natural Lang. Process.
+  (EMNLP-IJCNLP), Hong Kong, China, 2019, pp. 3982--3992.
+\newblock \href {https://doi.org/10.18653/v1/D19-1410}
+  {\path{doi:10.18653/v1/D19-1410}}.
+
+\bibitem{eip2537}
+A.~Vlasov, et~al., \href{https://eips.ethereum.org/EIPS/eip-2537}{{EIP-2537}:
+  {P}recompile for {BLS12-381} curve operations}, Ethereum Improvement
+  Proposals, no. 2537 (2020).
+\newline\urlprefix\url{https://eips.ethereum.org/EIPS/eip-2537}
+
+\bibitem{wust2018need}
+K.~W{\"u}st, A.~Gervais, Do you need a blockchain?, in: Proc. Crypto Valley
+  Conf. Blockchain Technol. (CVCBT), Zug, Switzerland, 2018, pp. 45--54.
+\newblock \href {https://doi.org/10.1109/CVCBT.2018.00011}
+  {\path{doi:10.1109/CVCBT.2018.00011}}.
+
+\bibitem{groth2016size}
+J.~Groth, On the size of pairing-based non-interactive arguments, in: Advances
+  in Cryptology---EUROCRYPT 2016, Vol. 9666 of Lecture Notes in Computer
+  Science, Springer, 2016, pp. 305--326.
+\newblock \href {https://doi.org/10.1007/978-3-662-49896-5_11}
+  {\path{doi:10.1007/978-3-662-49896-5_11}}.
+
+\bibitem{micali1999vrf}
+S.~Micali, M.~Rabin, S.~Vadhan, Verifiable random functions, in: Proc. 40th
+  IEEE Symp. Found. Comput. Sci. (FOCS), New York, NY, USA, 1999, pp. 120--130.
+\newblock \href {https://doi.org/10.1109/SFFCS.1999.814584}
+  {\path{doi:10.1109/SFFCS.1999.814584}}.
+
+\bibitem{gilad2017algorand}
+Y.~Gilad, R.~Hemo, S.~Micali, G.~Vlachos, N.~Zeldovich, {Algorand}: {S}caling
+  {Byzantine} agreements for cryptocurrencies, in: Proc. 26th ACM Symp.
+  Operating Syst. Princ. (SOSP), Shanghai, China, 2017, pp. 51--68.
+\newblock \href {https://doi.org/10.1145/3132747.3132757}
+  {\path{doi:10.1145/3132747.3132757}}.
+
+\bibitem{w3c2022did}
+{World Wide Web Consortium},
+  \href{https://www.w3.org/TR/did-core/}{Decentralized identifiers ({DIDs})
+  v1.0}, W3C Recommendation (Jul. 2022).
+\newline\urlprefix\url{https://www.w3.org/TR/did-core/}
+
+\end{thebibliography}

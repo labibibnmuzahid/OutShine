@@ -6,9 +6,15 @@ Prepared on 21 December 2026 and updated on 23 December 2026 for Labib Ibn Muzah
 
 ---
 
-## 1. First choice: IEEE Access
+## Chosen journal: Blockchain: Research and Applications
 
-The white paper does not name a target journal. IEEE Access was chosen because the white paper uses an IEEE-style layout and because the journal's scope covers every part of the work: cryptography, distributed ledgers, smart contracts and similarity detection. The manuscript in `paper/` already uses the official IEEE Access LaTeX template.
+The authors chose this journal on 23 December 2026: best fit, Scopus Q1, and free for the authors. All files are ready in [`blockchain-research-and-applications/`](blockchain-research-and-applications/), and [`HOW_TO_SUBMIT.md`](blockchain-research-and-applications/HOW_TO_SUBMIT.md) explains every step. The other journals below are fallbacks.
+
+---
+
+## 1. Fallback with a fee: IEEE Access
+
+The white paper does not name a target journal. IEEE Access was the first plan because the white paper uses an IEEE-style layout and because the journal's scope covers every part of the work: cryptography, distributed ledgers, smart contracts and similarity detection. The manuscript in `paper/` already uses the official IEEE Access LaTeX template.
 
 | Item | What was found | Source |
 |---|---|---|

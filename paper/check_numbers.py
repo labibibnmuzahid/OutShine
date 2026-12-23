@@ -254,14 +254,16 @@ def supplement():
 def main():
     norm = lambda s: re.sub(r"\s+", " ", s)
     bad = 0
-    for name, entries in (("outshine_ieee_access.tex", fragments()), ("outshine_supplement.tex", supplement())):
+    bcra = "../submission/blockchain-research-and-applications/latex_source/"
+    for name, entries in (("outshine_ieee_access.tex", fragments()), ("outshine_supplement.tex", supplement()),
+                          (bcra + "manuscript.tex", fragments()), (bcra + "supplement.tex", supplement())):
         tex, missing, n = norm((HERE / name).read_text()), 0, 0
         for f in entries:
             n += 1
             if norm(f) not in tex:
                 missing += 1
                 print("NOT FOUND:", f)
-        print(f"{name}: {n - missing} of {n} fragments found")
+        print(f"{name.split('/')[-1]}: {n - missing} of {n} fragments found")
         bad += missing
     return bad
 

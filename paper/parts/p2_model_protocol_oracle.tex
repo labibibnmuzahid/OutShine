@@ -15,7 +15,7 @@ OutShine involves six kinds of participants (Fig.~\ref{fig:arch}).
 We make the following assumptions.
 \begin{enumerate}
 \item[A1] SHA-256 is collision resistant, and ECDSA signatures are existentially unforgeable.
-\item[A2] At most $f<m/3$ verifiers are corrupt. Corrupt verifiers may sign anything, refuse to sign, and pass every submission they receive on to an adversary. The other verifiers follow the rules of Section~\ref{sec:protocol}-D.
+\item[A2] At most $f<m/3$ verifiers are corrupt. Corrupt verifiers may sign anything, refuse to sign, and pass every submission they receive on to an adversary. The other verifiers follow the rules of Section~\ref{sec:rules}.
 \item[A3] All honest verifiers read the same finalized ledger.
 \item[A4] A submission that an honest creator committed in block $b$ reaches every honest verifier before block $b+\Delta$, where $\Delta$ is the contest window of the contract.
 \end{enumerate}
@@ -143,7 +143,7 @@ Fig.~\ref{fig:seq} shows a registration together with the leak attack.
 
 \emph{1) Commit.} The client submits $c$, and the contract records the block $b_c$. A value can be committed only once, for ever.
 
-\emph{2) Submit.} After $c$ is on the ledger, the client opens it to the verifiers and sends the project or, for confidential work, only the sketch records (Section~\ref{sec:protocol}-E). Because the commitment comes first, whoever learns the project from this message can only commit later.
+\emph{2) Submit.} After $c$ is on the ledger, the client opens it to the verifiers and sends the project or, for confidential work, only the sketch records (Section~\ref{sec:audit}). Because the commitment comes first, whoever learns the project from this message can only commit later.
 
 \emph{3) Attest.} A verifier that accepts the work at snapshot block $b_s$ signs the EIP-712 typed message~\cite{eip712}
 \begin{equation}
@@ -213,6 +213,7 @@ The domain separator of EIP-712 fixes the contract, its version and the chain. T
 \end{figure}
 
 \subsection{Rules for Honest Verifiers}
+\label{sec:rules}
 The contract cannot see similarity, so uniqueness rests on what honest verifiers refuse to sign. A verifier follows four rules.
 \begin{enumerate}
 \item[R1] It evaluates a submission only if its commitment is on the ledger, and only at a snapshot $b_s\geq b_c+\Delta$.
@@ -228,6 +229,7 @@ The contract requires $t\leq m$ and
 after every change of the committee or of the threshold. Any two quorums then share more than $m/3$ members and hence at least one honest one. With $t=\lfloor 2m/3\rfloor+1$ the honest verifiers can still form a quorum on their own.
 
 \subsection{Private Projects and Sketch Audits}
+\label{sec:audit}
 A creator need not hand over a confidential project. The sketch records are sufficient for the comparison, but a creator could send made-up records for stolen files. The records are therefore committed through $s$, and each verifier spot-checks them: it privately draws $q$ files with probability proportional to their size, asks for these files only, recomputes their records and refuses to sign if one of them differs. The sizes are part of the leaves $\ell_i$; a creator who understates the size of a file could never prove that file against $R$ later. Proposition~\ref{prop:audit} bounds the chance of cheating. Sketches consist of hashes of short token sequences. They do not reveal the files directly, but common code can be guessed, so they stay with the committee.
 
 \subsection{Disputes, Revocation and Key Recovery}

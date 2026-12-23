@@ -1,0 +1,196 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{lewis1997reuters}
+D.~D. Lewis, Reuters-21578 text categorization test collection, {D}istribution
+  1.0, AT\&T Labs--Research (1997).
+
+\bibitem{bird2009nltk}
+S.~Bird, E.~Klein, E.~Loper, Natural Language Processing with {Python},
+  O'Reilly Media, Sebastopol, CA, USA, 2009.
+
+\bibitem{miller1995wordnet}
+G.~A. Miller, {WordNet}: {A} lexical database for {English}, Commun. ACM
+  38~(11) (1995) 39--41.
+\newblock \href {https://doi.org/10.1145/219717.219748}
+  {\path{doi:10.1145/219717.219748}}.
+
+\bibitem{tfflowers2019}
+{The TensorFlow Team},
+  \href{http://download.tensorflow.org/example_images/flower_photos.tgz}{Flowers},
+  Dataset of 3,670 Creative Commons photographs (2019).
+\newline\urlprefix\url{http://download.tensorflow.org/example_images/flower_photos.tgz}
+
+\bibitem{karnalim2019source}
+O.~Karnalim, S.~Budi, H.~Toba, M.~Joy, Source code plagiarism detection in
+  academia with information retrieval: {D}ataset and the observation, Inform.
+  Educ. 18~(2) (2019) 321--344.
+\newblock \href {https://doi.org/10.15388/infedu.2019.15}
+  {\path{doi:10.15388/infedu.2019.15}}.
+
+\bibitem{mann1947test}
+H.~B. Mann, D.~R. Whitney, On a test of whether one of two random variables is
+  stochastically larger than the other, Ann. Math. Statist. 18~(1) (1947)
+  50--60.
+\newblock \href {https://doi.org/10.1214/aoms/1177730491}
+  {\path{doi:10.1214/aoms/1177730491}}.
+
+\bibitem{hanley1982meaning}
+J.~A. Hanley, B.~J. McNeil, The meaning and use of the area under a receiver
+  operating characteristic ({ROC}) curve, Radiology 143~(1) (1982) 29--36.
+\newblock \href {https://doi.org/10.1148/radiology.143.1.7063747}
+  {\path{doi:10.1148/radiology.143.1.7063747}}.
+
+\bibitem{broder1997resemblance}
+A.~Z. Broder, On the resemblance and containment of documents, in: Proc.
+  Compression Complexity {SEQUENCES}, Salerno, Italy, 1997, pp. 21--29.
+\newblock \href {https://doi.org/10.1109/SEQUEN.1997.666900}
+  {\path{doi:10.1109/SEQUEN.1997.666900}}.
+
+\bibitem{indyk1998approximate}
+P.~Indyk, R.~Motwani, Approximate nearest neighbors: {T}owards removing the
+  curse of dimensionality, in: Proc. 30th ACM Symp. Theory Comput. (STOC),
+  Dallas, TX, USA, 1998, pp. 604--613.
+\newblock \href {https://doi.org/10.1145/276698.276876}
+  {\path{doi:10.1145/276698.276876}}.
+
+\bibitem{leskovec2020mining}
+J.~Leskovec, A.~Rajaraman, J.~D. Ullman, Mining of Massive Datasets, 3rd
+  Edition, Cambridge Univ. Press, Cambridge, U.K., 2020.
+\newblock \href {https://doi.org/10.1017/9781108684163}
+  {\path{doi:10.1017/9781108684163}}.
+
+\bibitem{qwen2026qwen35}
+{Qwen Team}, \href{https://huggingface.co/Qwen/Qwen3.5-4B}{{Qwen3.5-4B} model
+  card} (2026).
+\newline\urlprefix\url{https://huggingface.co/Qwen/Qwen3.5-4B}
+
+\bibitem{wang2020minilm}
+W.~Wang, F.~Wei, L.~Dong, H.~Bao, N.~Yang, M.~Zhou, {MiniLM}: {D}eep
+  self-attention distillation for task-agnostic compression of pre-trained
+  transformers, in: Proc. Adv. Neural Inf. Process. Syst. (NeurIPS), Vol.~33,
+  2020, pp. 5776--5788.
+
+\bibitem{reimers2019sentence}
+N.~Reimers, I.~Gurevych, {Sentence-BERT}: {S}entence embeddings using {Siamese}
+  {BERT}-networks, in: Proc. Conf. Empirical Methods Natural Lang. Process.
+  (EMNLP-IJCNLP), Hong Kong, China, 2019, pp. 3982--3992.
+\newblock \href {https://doi.org/10.18653/v1/D19-1410}
+  {\path{doi:10.18653/v1/D19-1410}}.
+
+\bibitem{micali1999vrf}
+S.~Micali, M.~Rabin, S.~Vadhan, Verifiable random functions, in: Proc. 40th
+  IEEE Symp. Found. Comput. Sci. (FOCS), New York, NY, USA, 1999, pp. 120--130.
+\newblock \href {https://doi.org/10.1109/SFFCS.1999.814584}
+  {\path{doi:10.1109/SFFCS.1999.814584}}.
+
+\bibitem{gilad2017algorand}
+Y.~Gilad, R.~Hemo, S.~Micali, G.~Vlachos, N.~Zeldovich, {Algorand}: {S}caling
+  {Byzantine} agreements for cryptocurrencies, in: Proc. 26th ACM Symp.
+  Operating Syst. Princ. (SOSP), Shanghai, China, 2017, pp. 51--68.
+\newblock \href {https://doi.org/10.1145/3132747.3132757}
+  {\path{doi:10.1145/3132747.3132757}}.
+
+\bibitem{luu2016secure}
+L.~Luu, V.~Narayanan, C.~Zheng, K.~Baweja, S.~Gilbert, P.~Saxena, A secure
+  sharding protocol for open blockchains, in: Proc. ACM SIGSAC Conf. Comput.
+  Commun. Secur. (CCS), Vienna, Austria, 2016, pp. 17--30.
+\newblock \href {https://doi.org/10.1145/2976749.2978389}
+  {\path{doi:10.1145/2976749.2978389}}.
+
+\bibitem{kokoris2018omniledger}
+E.~Kokoris-Kogias, P.~Jovanovic, L.~Gasser, N.~Gailly, E.~Syta, B.~Ford,
+  {OmniLedger}: {A} secure, scale-out, decentralized ledger via sharding, in:
+  Proc. IEEE Symp. Secur. Privacy (S\&P), San Francisco, CA, USA, 2018, pp.
+  583--598.
+\newblock \href {https://doi.org/10.1109/SP.2018.000-5}
+  {\path{doi:10.1109/SP.2018.000-5}}.
+
+\bibitem{castro1999pbft}
+M.~Castro, B.~Liskov, Practical {Byzantine} fault tolerance, in: Proc. 3rd
+  USENIX Symp. Operating Syst. Design Implement. (OSDI), New Orleans, LA, USA,
+  1999, pp. 173--186.
+
+\bibitem{buchman2018tendermint}
+E.~Buchman, J.~Kwon, Z.~Milosevic, The latest gossip on {BFT} consensus,
+  arXiv:1807.04938 (2018).
+
+\bibitem{yin2019hotstuff}
+M.~Yin, D.~Malkhi, M.~K. Reiter, G.~G. Gueta, I.~Abraham, {HotStuff}: {BFT}
+  consensus with linearity and responsiveness, in: Proc. ACM Symp. Princ.
+  Distrib. Comput. (PODC), Toronto, ON, Canada, 2019, pp. 347--356.
+\newblock \href {https://doi.org/10.1145/3293611.3331591}
+  {\path{doi:10.1145/3293611.3331591}}.
+
+\bibitem{androulaki2018fabric}
+E.~Androulaki, et~al., {Hyperledger Fabric}: {A} distributed operating system
+  for permissioned blockchains, in: Proc. 13th EuroSys Conf., Porto, Portugal,
+  2018, pp. 30:1--30:15.
+\newblock \href {https://doi.org/10.1145/3190508.3190538}
+  {\path{doi:10.1145/3190508.3190538}}.
+
+\bibitem{dwork1988consensus}
+C.~Dwork, N.~Lynch, L.~Stockmeyer, Consensus in the presence of partial
+  synchrony, J. ACM 35~(2) (1988) 288--323.
+\newblock \href {https://doi.org/10.1145/42282.42283}
+  {\path{doi:10.1145/42282.42283}}.
+
+\bibitem{vyzovitis2020gossipsub}
+D.~Vyzovitis, Y.~Napora, D.~McCormick, D.~Dias, Y.~Psaras, {GossipSub}:
+  {A}ttack-resilient message propagation in the {Filecoin} and {ETH2.0}
+  networks, arXiv:2007.02754 (2020).
+
+\bibitem{demers1987epidemic}
+A.~Demers, et~al., Epidemic algorithms for replicated database maintenance, in:
+  Proc. 6th ACM Symp. Princ. Distrib. Comput. (PODC), Vancouver, BC, Canada,
+  1987, pp. 1--12.
+\newblock \href {https://doi.org/10.1145/41840.41841}
+  {\path{doi:10.1145/41840.41841}}.
+
+\bibitem{karp2000randomized}
+R.~Karp, C.~Schindelhauer, S.~Shenker, B.~V{\"o}cking, Randomized rumor
+  spreading, in: Proc. 41st IEEE Symp. Found. Comput. Sci. (FOCS), Redondo
+  Beach, CA, USA, 2000, pp. 565--574.
+\newblock \href {https://doi.org/10.1109/SFCS.2000.892324}
+  {\path{doi:10.1109/SFCS.2000.892324}}.
+
+\bibitem{decker2013propagation}
+C.~Decker, R.~Wattenhofer, Information propagation in the {Bitcoin} network,
+  in: Proc. IEEE Int. Conf. Peer-to-Peer Comput. (P2P), Trento, Italy, 2013,
+  pp. 1--10.
+\newblock \href {https://doi.org/10.1109/P2P.2013.6688704}
+  {\path{doi:10.1109/P2P.2013.6688704}}.
+
+\bibitem{gervais2016security}
+A.~Gervais, G.~O. Karame, K.~W{\"u}st, V.~Glykantzis, H.~Ritzdorf, S.~Capkun,
+  On the security and performance of proof of work blockchains, in: Proc. ACM
+  SIGSAC Conf. Comput. Commun. Secur. (CCS), Vienna, Austria, 2016, pp. 3--16.
+\newblock \href {https://doi.org/10.1145/2976749.2978341}
+  {\path{doi:10.1145/2976749.2978341}}.
+
+\bibitem{heilman2015eclipse}
+E.~Heilman, A.~Kendler, A.~Zohar, S.~Goldberg, Eclipse attacks on {Bitcoin}'s
+  peer-to-peer network, in: Proc. 24th USENIX Secur. Symp., Washington, DC,
+  USA, 2015, pp. 129--144.
+
+\bibitem{eip1559}
+V.~Buterin, et~al., \href{https://eips.ethereum.org/EIPS/eip-1559}{{EIP-1559}:
+  {F}ee market change for {ETH} 1.0 chain}, Ethereum Improvement Proposals, no.
+  1559 (2019).
+\newline\urlprefix\url{https://eips.ethereum.org/EIPS/eip-1559}
+
+\bibitem{kalodner2018arbitrum}
+H.~Kalodner, S.~Goldfeder, X.~Chen, S.~M. Weinberg, E.~W. Felten, Arbitrum:
+  {S}calable, private smart contracts, in: Proc. 27th USENIX Secur. Symp.,
+  Baltimore, MD, USA, 2018, pp. 1353--1370.
+
+\bibitem{eip4844}
+V.~Buterin, et~al., \href{https://eips.ethereum.org/EIPS/eip-4844}{{EIP-4844}:
+  {S}hard blob transactions}, Ethereum Improvement Proposals, no. 4844 (2022).
+\newline\urlprefix\url{https://eips.ethereum.org/EIPS/eip-4844}
+
+\end{thebibliography}
